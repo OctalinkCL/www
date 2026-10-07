@@ -8,6 +8,7 @@ import "@fontsource-variable/geist-mono";
 
 import Header from "../components/layout/Header.astro";
 import Footer from "../components/layout/Footer.astro";
+import Intro from "../components/Intro.astro";
 
 interface Props {
   title?: string;
@@ -82,6 +83,7 @@ const schema = {
     </script>
   </head>
   <body class="body">
+    <Intro />
     <div class="page-wrapper">
       <Header />
       <slot />
@@ -110,9 +112,17 @@ const schema = {
         },
         { rootMargin: "0px 0px -10% 0px" },
       );
-      document
-        .querySelectorAll("[data-reveal]")
-        .forEach((el) => observer.observe(el));
+      const start = () =>
+        document
+          .querySelectorAll("[data-reveal]")
+          .forEach((el) => observer.observe(el));
+      // Con el splash activo (Intro.astro) se espera a que la cortina vaya a subir
+      const root = document.documentElement.classList;
+      if (root.contains("intro") && !root.contains("hero-in")) {
+        document.addEventListener("intro:wake", start, { once: true });
+      } else {
+        start();
+      }
     </script>
   </body>
 </html>
