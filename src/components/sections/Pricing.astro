@@ -1,8 +1,8 @@
 ---
-import { ArrowRight } from "@lucide/astro";
+import { CircleCheck } from "@lucide/astro";
 
 const whatsapp = "https://wa.me/56932393772?text=";
-const tag = "/ planes y precios";
+const tag = "/ Planes y precios";
 const title = "Simple y transparente.";
 const subtitle = "Sin sorpresas.";
 const description =
@@ -64,126 +64,116 @@ const terms = [
 ];
 ---
 
-<section id="planes" class="bg-neutral-100 lg:scroll-mt-12">
+<section id="planes" class="scroll-mt-13">
   <div
-    class="container mx-auto px-5 py-24 lg:max-w-330 lg:px-8 min-[1400px]:px-0"
+    class="container mx-auto px-5 py-20 | md:py-24 lg:max-w-330 lg:px-8 lg:py-30 min-[1400px]:px-0"
   >
-    <!-- header -->
-    <div class="grid gap-8 lg:grid-cols-12 lg:gap-9 lg:items-end">
-      <div class="lg:col-span-7" data-reveal>
-        <span class="font-mono text-neutral-600 text-xs uppercase">{tag}</span>
-        <h2 class="text-4xl mt-3 lg:text-5xl lg:mt-10">
-          {title}
-          <span class="block text-neutral-500">{subtitle}</span>
-        </h2>
-      </div>
-      <div class="lg:col-start-9 lg:col-span-4" data-reveal>
-        <p class="text-neutral-600">{description}</p>
-        <span class="block mt-4 font-mono text-neutral-600 text-xs uppercase">
-          {note}
-        </span>
-      </div>
+    <!-- encabezado -->
+    <div class="mb-8 flex max-w-225 flex-col gap-6 | md:mb-12 lg:mb-16" data-reveal>
+      <div class="text-sm text-ink/60">{tag}</div>
+      <h2
+        class="text-[36px] leading-[1.05] font-medium tracking-[-0.045em] text-balance | md:text-[48px]"
+      >
+        {title} <span class="text-ink/40">{subtitle}</span>
+      </h2>
+      <p class="max-w-160 text-lg/[1.4] text-ink/55">{description}</p>
     </div>
 
-    <!-- plans -->
-    <ul class="mt-10 grid gap-3 lg:grid-cols-2 lg:mt-16">
-      {
-        plans.map((plan) => (
-          <li
-            data-reveal
-            class:list={[
-              "p-6 bg-white rounded-xl border flex flex-col lg:p-10",
-              plan.featured ? "border-primary" : "border-neutral-200",
-            ]}
-          >
-            <div class="flex items-center justify-between gap-4 min-h-7">
-              <h3 class="flex items-center gap-2 font-mono text-xs uppercase font-medium">
-                <span class="size-1.5 rounded-full bg-primary" />
-                {plan.name}
-              </h3>
-              {plan.featured && (
-                <span class="font-mono text-xs uppercase bg-primary text-neutral-950 rounded-full px-3 py-1">
-                  {featuredLabel}
-                </span>
-              )}
-            </div>
-
-            <div class="mt-10 text-5xl lg:text-6xl">{plan.price}</div>
-            <div class="mt-3 font-mono text-xs uppercase text-neutral-500">
-              {plan.period}
-            </div>
-
-            <p class="mt-8 text-neutral-600 max-w-md">{plan.description}</p>
-
-            <ul class="mt-8 mb-10 border-t border-neutral-200 pt-8 flex flex-col gap-4">
-              {plan.features.map((feature) => (
-                <li class="flex items-baseline gap-4">
-                  <span class="size-1 shrink-0 rounded-full bg-primary -translate-y-1" />
-                  {feature}
-                </li>
-              ))}
-            </ul>
-
-            <a
-              href={whatsapp + encodeURIComponent(plan.message)}
-              target="_blank"
-              rel="noopener"
-              class:list={[
-                "btn mt-auto py-3",
-                plan.featured
-                  ? "bg-primary text-neutral-950 hover:bg-neutral-900 hover:text-white"
-                  : "bg-neutral-900 text-white hover:bg-primary hover:text-neutral-950",
-              ]}
-            >
-              {plan.cta}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-
-    <!-- custom -->
-    <div
-      data-reveal
-      class="mt-3 px-6 py-5 bg-white rounded-xl border border-neutral-200 flex flex-col gap-4 lg:px-10 lg:flex-row lg:items-center lg:gap-9"
-    >
-      <h3
-        class="flex items-center gap-2 shrink-0 font-mono text-xs uppercase font-medium"
+    <div class="flex flex-col gap-8 rounded-md bg-[#eee] p-8 | max-sm:p-5" data-reveal>
+      <!-- llamada -->
+      <div
+        class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-ink/6 bg-white/40 px-6 py-4 | max-sm:px-5"
       >
-        <span class="size-1.5 rounded-full bg-primary"></span>
-        {custom.name}
-      </h3>
-      <p class="text-neutral-600 lg:flex-1">{custom.description}</p>
-      <a
-        href={whatsapp + encodeURIComponent(custom.message)}
-        target="_blank"
-        rel="noopener"
-        class="shrink-0 inline-flex items-center gap-3 font-mono text-sm font-medium uppercase transition-colors duration-300 hover:text-primary"
-      >
-        {custom.cta}
-        <ArrowRight class="text-primary size-5" stroke-width={1} />
-      </a>
-    </div>
-
-    <!-- call -->
-    <div
-      data-reveal
-      class="mt-10 border-t border-neutral-200 pt-8 grid gap-8 lg:grid-cols-12 lg:gap-9 lg:mt-16"
-    >
-      <div class="lg:col-span-5">
-        <h3 class="text-2xl">{call.title}</h3>
-        <p class="mt-2 text-neutral-600">{call.description}</p>
+        <div class="flex flex-col gap-1">
+          <h3 class="text-base/[1.4]">{call.title}</h3>
+          <p class="max-w-160 text-sm/[1.4] opacity-55">{call.description}</p>
+        </div>
         <a
           href={whatsapp + encodeURIComponent(call.message)}
           target="_blank"
           rel="noopener"
-          class="mt-6 inline-flex items-center gap-3 font-mono text-sm font-medium uppercase transition-colors duration-300 hover:text-primary"
+          class="pill pill-outline"
         >
           {call.cta}
-          <ArrowRight class="text-primary size-5" stroke-width={1} />
         </a>
       </div>
-      <div class="flex flex-col gap-3 text-sm text-neutral-600 lg:col-start-9 lg:col-span-4">
+
+      <!-- planes: subgrid para alinear las filas entre tarjetas -->
+      <ul class="grid grid-cols-1 gap-3 | md:grid-cols-2 lg:grid-cols-3">
+        {
+          plans.map((plan) => (
+            <li
+              class:list={[
+                "row-span-4 grid grid-rows-subgrid gap-8 rounded-xl border p-6 | max-sm:p-5",
+                plan.featured
+                  ? "border-primary bg-primary/5"
+                  : "border-ink/6 bg-white/40",
+              ]}
+            >
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <h3 class="text-lg/[1.1]">{plan.name}</h3>
+                  {plan.featured && (
+                    <span class="rounded-sm bg-primary/15 p-1.25 text-xs leading-none text-ink">
+                      {featuredLabel}
+                    </span>
+                  )}
+                </div>
+                <p class="mt-1 text-sm/[1.4] opacity-55">{plan.description}</p>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <div class="text-2xl/[1.1] tracking-[-0.02em] | md:text-[32px]">
+                  {plan.price}
+                </div>
+                <p class="text-xs opacity-55">{plan.period}</p>
+              </div>
+
+              <ul class="flex flex-col gap-2 self-start">
+                {plan.features.map((feature) => (
+                  <li class="flex items-start gap-2">
+                    <CircleCheck class="mt-0.5 size-4 flex-none" stroke-width={1.5} />
+                    <span class="text-sm/[1.4] opacity-75">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href={whatsapp + encodeURIComponent(plan.message)}
+                target="_blank"
+                rel="noopener"
+                class:list={[
+                  "pill self-end",
+                  plan.featured ? "pill-dark" : "pill-outline",
+                ]}
+              >
+                {plan.cta}
+              </a>
+            </li>
+          ))
+        }
+
+        <!-- a medida: tarjeta oscura -->
+        <li
+          class="row-span-4 grid grid-rows-subgrid gap-8 rounded-xl bg-ink/80 max-md:row-span-3 p-6 text-white | max-sm:p-5"
+        >
+          <h3 class="text-lg/[1.1]">{custom.name}</h3>
+          <p class="text-sm/[1.4] opacity-75">{custom.description}</p>
+          <div class="max-md:hidden"></div>
+          <a
+            href={whatsapp + encodeURIComponent(custom.message)}
+            target="_blank"
+            rel="noopener"
+            class="pill pill-white self-end"
+          >
+            {custom.cta}
+          </a>
+        </li>
+      </ul>
+
+      <!-- condiciones -->
+      <div class="flex flex-col gap-2 px-6 text-xs/[1.5] opacity-55 | max-sm:px-0">
+        <p>{note}.</p>
         {terms.map((term) => <p>{term}</p>)}
       </div>
     </div>

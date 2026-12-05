@@ -1,5 +1,5 @@
 ---
-import LogoIcon from "../LogoIcon.astro";
+import Logo from "../Logo.astro";
 
 const whatsapp =
   "https://wa.me/56932393772?text=" +
@@ -36,9 +36,12 @@ const lists = [
     <div class="grid gap-14 lg:grid-cols-[1.2fr_2fr]">
       <!-- left -->
       <div class="max-w-sm">
-        <a href="/" class="flex items-center gap-2 text-white">
-          <LogoIcon class="size-5" />
-          <span class="text-lg">OCTALINK</span>
+        <a
+          href="/"
+          aria-label="Octalink"
+          class="inline-flex items-center text-white"
+        >
+          <Logo class="h-6 w-auto" />
         </a>
         <p class="mt-6 text-sm">
           Tu sitio web, hosting, dominio y correo, a cargo de un solo equipo.

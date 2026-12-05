@@ -1,22 +1,73 @@
 ---
-
+const whatsapp =
+  "https://wa.me/56932393772?text=Hola%2C%20quiero%20agendar%20una%20llamada%20de%2015%20minutos.";
 ---
 
-<section id="section-hero" class="h-svh min-h-160">
-  <div class="bg-neutral-950 size-full relative overflow-hidden">
-    <!-- multimedia -->
-    <div class="absolute inset-0">
-      <img
-        src="/assets/cover_mobile_o.webp"
-        alt=""
-        width="1080"
-        height="1920"
-        fetchpriority="high"
-        class="size-full object-cover opacity-40 lg:hidden"
-      />
+<!-- texto -->
+<section
+  id="section-hero"
+  class="bg-smoke px-5 pt-20 pb-16 tracking-[-0.01em] text-ink | md:px-10 md:pb-12"
+>
+  <div
+    class="mx-auto max-w-220 text-center | max-md:mx-0 max-md:text-left max-sm:max-w-80"
+  >
+    <h1
+      class="mb-3 text-[40px] leading-[1.1] font-medium tracking-[-0.04em] | md:text-[46px] lg:text-[52px]"
+      data-reveal
+    >
+      Tú llevas el negocio.<br class="max-md:hidden" /> Nosotros llevamos la tecnología.
+    </h1>
+    <p
+      class="mx-auto mb-8 max-w-104 text-lg/[1.5] font-light text-ink/55 | max-md:ml-0"
+      data-reveal
+    >
+      Tu página web con hosting, dominio .cl, correo y soporte, por un valor
+      mensual fijo. Sin agencias que desaparecen ni proveedores separados.
+    </p>
+    <div
+      class="flex flex-wrap items-center justify-center gap-3 | max-md:justify-start"
+      data-reveal
+    >
+      <a
+        href="#planes"
+        class="pill pill-dark"
+      >
+        Ver planes
+      </a>
+      <a
+        href={whatsapp}
+        target="_blank"
+        rel="noopener"
+        class="pill pill-outline"
+      >
+        Agenda una llamada
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- multimedia -->
+<section class="bg-smoke | md:px-10">
+  <div class="mx-auto max-w-308">
+    <div
+      class="relative aspect-video overflow-hidden bg-[#eee] | md:rounded-xl max-md:aspect-[4/5] max-md:max-h-112 max-sm:aspect-[5/7] max-sm:max-h-180"
+      data-reveal
+    >
+      <!-- móvil: imagen vertical; tablet: la horizontal, porque el marco ya es 16:9 -->
+      <picture class="block size-full lg:hidden">
+        <source media="(min-width: 768px)" srcset="/assets/cover_o.webp" />
+        <img
+          src="/assets/cover_mobile_o.webp"
+          alt=""
+          width="1080"
+          height="1920"
+          fetchpriority="high"
+          class="size-full object-cover"
+        />
+      </picture>
       <!-- el video solo se carga en escritorio (ver script) -->
       <video
-        class="hidden lg:block size-full object-cover opacity-40"
+        class="hidden size-full object-cover lg:block"
         data-hero-video
         data-src="/assets/video.webm"
         data-poster="/assets/cover_o.webp"
@@ -24,43 +75,6 @@
         muted
         loop
         playsinline></video>
-    </div>
-    <!-- overlay -->
-    <div class="absolute inset-0 bg-neutral-900 opacity-50"></div>
-    <!-- content -->
-    <div
-      class="relative size-full text-white flex flex-col justify-end px-5 pb-10 gap-10 | lg:container lg:mx-auto lg:max-w-330 lg:px-8 min-[1400px]:px-0 lg:pb-30"
-    >
-      <!-- first -->
-      <div class="flex flex-col gap-6 | lg:flex-row justify-between">
-        <h1 class="text-4xl lg:w-175 lg:text-6xl" data-reveal>
-          Tú llevas el negocio. Nosotros llevamos la tecnología.
-        </h1>
-        <div class="flex flex-col gap-5 | lg:w-90 lg:justify-end lg:gap-8">
-          <p class="font-mono text-xs text-orange-200/90 hidden lg:block" data-reveal>
-            / WEB POR SUSCRIPCIÓN PARA PYMES
-          </p>
-          <p class="text-sm" data-reveal>
-            Tu página web con hosting, dominio .cl, correo y soporte, por un
-            valor mensual fijo. Sin agencias que desaparecen ni proveedores
-            separados.
-          </p>
-          <div class="flex gap-4" data-reveal>
-            <a href="#planes" class="btn btn-primary py-3 lg:py-2">Ver planes</a>
-            <a
-              href="https://wa.me/56932393772?text=Hola%2C%20quiero%20agendar%20una%20llamada%20de%2015%20minutos."
-              target="_blank"
-              rel="noopener"
-              class="btn btn-white py-3 lg:py-2"
-            >
-              Agenda una llamada
-            </a>
-          </div>
-        </div>
-      </div>
-      <p class="font-mono text-[10px]" data-reveal>
-        PÁGINA WEB + HOSTING + DOMINIO .CL + CORREO + SOPORTE POR WHATSAPP
-      </p>
     </div>
   </div>
 </section>

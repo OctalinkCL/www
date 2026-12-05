@@ -1,10 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Manrope Variable", sans-serif;
+  /* Provisional: Langdock usa STK Bureau Sans (comercial). Con licencia, cargarla con @font-face y reemplazar aquí */
+  --font-sans: "Geist Variable", sans-serif;
   --font-mono: "Geist Mono Variable", monospace;
 
   --color-primary: #f45212;
+
+  /* Paleta de la referencia (langdock.com) */
+  --color-ink: #1a1c21;
+  --color-smoke: #f4f4f5;
+  --color-graphite: #2f2f2f;
 }
 
 /* Global */
@@ -19,16 +25,21 @@ body {
 
 /* en la capa components para que las utilidades (py-3, colores) puedan sobrescribir */
 @layer components {
-  .btn {
-    @apply font-mono text-sm font-medium uppercase px-5 py-2 flex items-center justify-center rounded-sm transition-all duration-300;
+  /* Botones pill (referencia langdock.com, tamaño de hero y secciones) */
+  .pill {
+    @apply inline-flex items-center justify-center rounded-full border px-4.5 py-2.5 text-sm/[21px] transition-all duration-250;
   }
 
-  .btn-primary {
-    @apply bg-primary text-neutral-950 hover:bg-white hover:text-black;
+  .pill-dark {
+    @apply border-transparent bg-ink text-white outline-2 outline-transparent hover:bg-graphite hover:outline-graphite/50;
   }
 
-  .btn-white {
-    @apply bg-white text-black hover:bg-primary hover:text-neutral-950;
+  .pill-outline {
+    @apply border-ink/10 text-ink hover:border-ink/50;
+  }
+
+  .pill-white {
+    @apply border-transparent bg-white text-ink outline-2 outline-transparent hover:bg-white/85 hover:outline-white/30;
   }
 }
 

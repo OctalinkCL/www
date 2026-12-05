@@ -3,7 +3,7 @@ import Analytics from "@vercel/analytics/astro";
 
 import "../styles/global.css";
 
-import "@fontsource-variable/manrope";
+import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 
 import Header from "../components/layout/Header.astro";
@@ -82,7 +82,7 @@ const schema = {
       document.documentElement.classList.add("js");
     </script>
   </head>
-  <body class="body">
+  <body class="body bg-smoke text-ink">
     <Intro />
     <div class="page-wrapper">
       <Header />
@@ -93,7 +93,7 @@ const schema = {
     <script>
       // Reveal: los elementos que entran juntos a pantalla se escalonan en orden
       // En la primera pasada se revela todo lo que ya está en pantalla, incluso
-      // en la franja inferior que el rootMargin excluye (el hero va pegado abajo)
+      // en la franja inferior que el rootMargin excluye (p. ej. el video del hero)
       let first = true;
       const observer = new IntersectionObserver(
         (entries) => {

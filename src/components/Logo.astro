@@ -1,0 +1,80 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import {
+  LOGO_FULL_VIEWBOX,
+  LOGO_ICON_PATH,
+  LOGO_ICON_TRANSFORM,
+  LOGO_ICON_VIEWBOX,
+  LOGO_WORDMARK_PATHS,
+  LOGO_WORDMARK_TRANSFORM,
+} from "./logoPaths";
+
+interface Props extends HTMLAttributes<"svg"> {
+  /** Muestra el logo completo ("full") o solo el isotipo ("icon"). */
+  variant?: "full" | "icon";
+  /** Color general del logo (isotipo + texto). Por defecto usa currentColor. */
+  color?: string;
+  /** Color específico para el isotipo. Sobrescribe `color`. */
+  iconColor?: string;
+  /** Color específico para el texto. Sobrescribe `color`. */
+  textColor?: string;
+  /** Clases CSS adicionales para el grupo del isotipo. */
+  iconClass?: string;
+  /** Clases CSS adicionales para el grupo del texto. */
+  textClass?: string;
+}
+
+const {
+  variant = "full",
+  color = "currentColor",
+  iconColor,
+  textColor,
+  iconClass,
+  textClass,
+  class: className,
+  width,
+  height,
+  ...rest
+} = Astro.props;
+
+const isIcon = variant === "icon";
+const viewBox = isIcon ? LOGO_ICON_VIEWBOX : LOGO_FULL_VIEWBOX;
+
+const hasExplicitSize =
+  width !== undefined ||
+  height !== undefined ||
+  /\b(?:w-|h-|size-|min-w-|max-w-|min-h-|max-h-)/.test(String(className ?? ""));
+
+const svgWidth = hasExplicitSize ? width : isIcon ? 32 : 176;
+const svgHeight = hasExplicitSize ? height : isIcon ? 38 : 40;
+const ariaHidden =
+  rest["aria-label"] || rest["aria-labelledby"] ? rest["aria-hidden"] : "true";
+---
+
+<svg
+  width={svgWidth}
+  height={svgHeight}
+  viewBox={viewBox}
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  class={className}
+  aria-hidden={ariaHidden}
+  {...rest}
+>
+  <g class={iconClass} fill={iconColor ?? color}>
+    <g transform={LOGO_ICON_TRANSFORM}>
+      <path fill-rule="evenodd" clip-rule="evenodd" d={LOGO_ICON_PATH}></path>
+    </g>
+  </g>
+  {
+    !isIcon && (
+      <g class={textClass} fill={textColor ?? color} fill-rule="nonzero">
+        <g transform={LOGO_WORDMARK_TRANSFORM}>
+          {LOGO_WORDMARK_PATHS.map((d) => (
+            <path d={d} />
+          ))}
+        </g>
+      </g>
+    )
+  }
+</svg>

@@ -8,16 +8,10 @@ import {
   ShieldCheck,
 } from "@lucide/astro";
 
-const tag = "LO QUE INCLUYE";
+const tag = "/ Lo que incluye";
 const title = "Lo que tu empresa espera de su web.";
 const subtitle =
   "Que funcione, que acompañe el crecimiento del negocio y que deje de ser una preocupación.";
-const figure = {
-  src: "/assets/cover_mobile_o.webp",
-  alt: "Equipo Octalink",
-  name: "Equipo Octalink",
-  role: "Tu infraestructura digital",
-};
 const benefits = [
   {
     icon: Package,
@@ -53,51 +47,36 @@ const benefits = [
 ];
 ---
 
-<section id="beneficios" class="bg-neutral-900 text-white lg:scroll-mt-12">
+<section id="beneficios" class="scroll-mt-13 bg-white">
   <div
-    class="container grid gap-12 mx-auto px-5 py-24 lg:max-w-330 lg:px-8 min-[1400px]:px-0 lg:grid-cols-3 lg:gap-16"
+    class="container mx-auto px-5 py-20 | md:py-24 lg:max-w-330 lg:px-8 lg:py-30 min-[1400px]:px-0"
   >
-    <!-- figure -->
-    <figure class="hidden lg:block" data-reveal>
-      <img
-        src={figure.src}
-        alt={figure.alt}
-        class="w-full aspect-4/5 object-cover rounded-3xl"
-        loading="lazy"
-        width={1080}
-        height={1920}
-      />
-      <figcaption class="mt-6 flex flex-col gap-1">
-        <span class="text-lg">{figure.name}</span>
-        <span class="font-mono text-neutral-400 text-xs uppercase">
-          / {figure.role}
-        </span>
-      </figcaption>
-    </figure>
-
-    <!-- content -->
-    <div class="lg:col-span-2 flex flex-col gap-12 lg:gap-16">
-      <div data-reveal>
-        <span class="font-mono text-neutral-400 text-xs uppercase">
-          / {tag}
-        </span>
-        <h2 class="text-4xl font-medium mt-3 lg:text-5xl lg:mt-10">
-          {title}
-          <span class="text-neutral-500">{subtitle}</span>
-        </h2>
-      </div>
-
-      <ul class="grid gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:mt-auto">
-        {
-          benefits.map((benefit) => (
-            <li class="border-l border-white/10 px-6 flex flex-col" data-reveal>
-              <benefit.icon class="text-primary size-6" stroke-width={1} />
-              <h3 class="text-lg mt-8 mb-2">{benefit.title}</h3>
-              <p class="text-sm text-neutral-400">{benefit.description}</p>
-            </li>
-          ))
-        }
-      </ul>
+    <div class="mb-8 max-w-225 | md:mb-12 lg:mb-16" data-reveal>
+      <div class="mb-4 text-sm text-ink/60">{tag}</div>
+      <h2 class="text-2xl/[1.1] tracking-[-0.02em] | md:text-[32px]">
+        <span>{title}</span><br class="max-md:hidden" />
+        <span class="text-ink/55">{subtitle}</span>
+      </h2>
     </div>
+
+    <ul class="grid grid-cols-1 gap-5 | md:grid-cols-3">
+      {
+        benefits.map((benefit, index) => (
+          <li
+            class:list={[
+              "flex min-h-48 flex-col justify-between gap-8 rounded-xl p-5 | md:min-h-65 md:p-6 lg:p-11",
+              index % 2 ? "bg-[#d8d5cb]/50" : "bg-[#eee]",
+            ]}
+            data-reveal
+          >
+            <div class="flex items-center gap-3">
+              <benefit.icon class="size-6 shrink-0" stroke-width={1} />
+              <h3 class="text-xl/[1.5]">{benefit.title}</h3>
+            </div>
+            <p class="opacity-55">{benefit.description}</p>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>

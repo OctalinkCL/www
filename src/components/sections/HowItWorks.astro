@@ -1,57 +1,64 @@
 ---
-import { Search, PenTool, Rocket, MessageCircle } from "@lucide/astro";
-
-const tag = "/ CÓMO FUNCIONA";
+const tag = "/ Cómo funciona";
 const text =
   "Nuestro método es simple y eficiente, de diagnóstico a soporte continuo.";
 const steps = [
   {
     number: "01",
-    icon: Search,
     title: "Diagnóstico",
     description: "Entendemos tu negocio antes de tocar una línea de código.",
   },
   {
     number: "02",
-    icon: PenTool,
     title: "Diseño y desarrollo",
     description: "Tu sitio web a medida, listo en 2 a 3 semanas.",
   },
   {
     number: "03",
-    icon: Rocket,
     title: "Lanzamiento",
     description: "Dominio, hosting, correo y analítica de resultados.",
   },
   {
     number: "04",
-    icon: MessageCircle,
     title: "Soporte continuo",
     description: "WhatsApp y correo, con plazo de respuesta según tu plan.",
   },
 ];
 ---
 
-<section id="como-funciona" class="pb-24 scroll-mt-36 lg:pb-32">
-  <div class="container mx-auto px-5 lg:max-w-330 lg:px-8 min-[1400px]:px-0">
-    <span class="font-mono text-neutral-500 text-xs uppercase" data-reveal>{tag}</span>
-    <h2 class="text-4xl mt-3 max-w-5xl lg:text-5xl lg:mt-10" data-reveal>{text}</h2>
-    <ul
-      class="mt-10 border-t border-neutral-200 pt-8 grid gap-6 lg:grid-cols-4 lg:gap-9"
-    >
+<!-- línea de tiempo (referencia: "Milestones" de langdock.com/about-us) -->
+<section id="como-funciona" class="scroll-mt-13">
+  <div
+    class="container mx-auto px-5 py-20 | md:py-24 lg:max-w-330 lg:px-8 lg:py-30 min-[1400px]:px-0"
+  >
+    <div class="mb-8 max-w-225 | md:mb-12 lg:mb-16" data-reveal>
+      <h2 class="mb-4 text-base opacity-55">{tag}</h2>
+      <p class="text-2xl/[1.1] tracking-[-0.02em] text-balance | md:text-[32px]">
+        {text}
+      </p>
+    </div>
+
+    <ol class="grid grid-cols-1 | sm:grid-cols-4" data-reveal>
       {
         steps.map((step) => (
-          <li class="flex lg:flex-col gap-4" data-reveal>
-            <step.icon class="text-primary size-6 lg:size-9" stroke-width={1} />
-            <div>
-              <h3 class="font-mono uppercase text-sm font-medium">
-                {step.title}
-              </h3>
-              <p class="text-sm text-neutral-600">{step.description}</p>
+          <li class="flex gap-8 | max-sm:min-h-40 sm:flex-col sm:gap-4">
+            <!-- regla: marca mayor + marcas menores -->
+            <div
+              aria-hidden="true"
+              class="flex h-15 w-full items-end bg-[repeating-linear-gradient(to_right,#1a1c2126_0_2px,transparent_2px_8px)] | max-sm:h-auto max-sm:w-15 max-sm:shrink-0 max-sm:flex-col max-sm:items-stretch max-sm:bg-[repeating-linear-gradient(to_bottom,#1a1c2126_0_2px,transparent_2px_8px)]"
+            >
+              <div class="h-18 w-0.5 rounded-full bg-ink | max-sm:h-0.5 max-sm:w-18" />
+            </div>
+            <div class="pr-8 | max-sm:-mt-2 max-sm:pb-8">
+              <div class="mb-1 text-xs opacity-55">{step.number}</div>
+              <h3 class="text-sm">{step.title}</h3>
+              <p class="mt-0.5 text-sm font-light opacity-55">
+                {step.description}
+              </p>
             </div>
           </li>
         ))
       }
-    </ul>
+    </ol>
   </div>
 </section>
