@@ -63,3 +63,55 @@ body {
     translate: none;
   }
 }
+
+/* Animación de entrada de las maquetas (una sola vez, sin loop).
+   Corre cuando la tarjeta con [data-reveal] recibe .is-visible;
+   --d es el retraso de cada pieza. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js [data-anim="in"],
+  .js [data-anim="pop"] {
+    opacity: 0;
+  }
+
+  .js .is-visible [data-anim="in"] {
+    animation: anim-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) forwards;
+  }
+
+  .js .is-visible [data-anim="pop"] {
+    animation: anim-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0ms) forwards;
+  }
+
+  /* parte con colores vivos y se apaga hasta su estilo final */
+  .js .is-visible [data-anim="age"] {
+    animation: anim-age 1.6s ease-in-out var(--d, 0ms) backwards;
+  }
+}
+
+@keyframes anim-in {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@keyframes anim-pop {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes anim-age {
+  from {
+    opacity: 1;
+    filter: none;
+  }
+}

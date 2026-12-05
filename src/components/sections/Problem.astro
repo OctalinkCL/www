@@ -80,18 +80,32 @@ const shadow =
                     <span class="text-xs text-ink/40">Últ. vez hace 5 días</span>
                   </div>
                   <div class="flex flex-col gap-3">
-                    {messages.map((message) => (
-                      <div class="flex flex-col items-end gap-1">
+                    {messages.map((message, index) => (
+                      <div
+                        class="flex flex-col items-end gap-1"
+                        data-anim="in"
+                        style={`--d: ${500 + index * 700}ms`}
+                      >
                         <span class="pr-1 text-[11px] text-ink/40">
                           {message.time}
                         </span>
                         <p class="max-w-60 rounded-2xl rounded-tr-md border border-ink/8 bg-ink/3 px-3.5 py-2.5">
                           {message.text}
                         </p>
-                        <span class="pr-1 text-[11px] text-ink/40">✓ Enviado</span>
+                        <span
+                          class="pr-1 text-[11px] text-ink/40"
+                          data-anim="in"
+                          style={`--d: ${800 + index * 700}ms`}
+                        >
+                          ✓ Enviado
+                        </span>
                       </div>
                     ))}
-                    <div class="mt-1 flex items-center gap-1.5 pb-8 text-xs text-[#e5484d]">
+                    <div
+                      class="mt-1 flex items-center gap-1.5 pb-8 text-xs text-[#e5484d]"
+                      data-anim="pop"
+                      style="--d: 2700ms"
+                    >
                       <span class="size-1.5 rounded-full bg-[#e5484d]"></span>
                       Sin respuesta
                     </div>
@@ -116,22 +130,34 @@ const shadow =
                       </tr>
                     </thead>
                     <tbody>
-                      {services.map((service) => (
-                        <tr class="border-t border-ink/8">
+                      {services.map((service, index) => (
+                        <tr
+                          class="border-t border-ink/8"
+                          data-anim="in"
+                          style={`--d: ${400 + index * 180}ms`}
+                        >
                           <td class="px-3 py-3.5">{service.name}</td>
                           <td class="border-l border-ink/8 px-3 py-3.5">
                             {service.provider ?? (
-                              <span class="text-ink/40">Sin asignar</span>
+                              <span class="inline-block text-ink/40" data-anim="pop" style="--d: 1500ms">
+                                Sin asignar
+                              </span>
                             )}
                           </td>
                           <td class="border-l border-ink/8 px-3 py-3.5 whitespace-nowrap">
                             {service.due ?? (
-                              <span class="text-[#e5484d]">Vencido</span>
+                              <span class="inline-block text-[#e5484d]" data-anim="pop" style="--d: 1700ms">
+                                Vencido
+                              </span>
                             )}
                           </td>
                         </tr>
                       ))}
-                      <tr class="border-t border-ink/8 text-ink/40">
+                      <tr
+                        class="border-t border-ink/8 text-ink/40"
+                        data-anim="in"
+                        style="--d: 1120ms"
+                      >
                         <td class="px-3 py-3.5">3 cuentas</td>
                         <td class="border-l border-ink/8 px-3 py-3.5">
                           3 cobros
@@ -145,7 +171,11 @@ const shadow =
 
               {item.key === "actualiza" && (
                 <div class="relative mb-10 rounded-xl bg-ink/5 p-6 pb-10 | max-md:mb-6">
-                  <div class={`overflow-hidden rounded-lg bg-white ${shadow}`}>
+                  <div
+                    class={`overflow-hidden rounded-lg bg-white ${shadow}`}
+                    data-anim="in"
+                    style="--d: 400ms"
+                  >
                     <div class="flex items-center gap-2 border-b border-ink/6 px-3 py-2">
                       <span class="flex gap-1">
                         <span class="size-1.5 rounded-full bg-ink/15"></span>
@@ -156,7 +186,11 @@ const shadow =
                         tuempresa.cl
                       </span>
                     </div>
-                    <div class="flex flex-col gap-2 p-4 opacity-80 saturate-50">
+                    <div
+                      class="flex flex-col gap-2 p-4 opacity-80 saturate-50"
+                      data-anim="age"
+                      style="--d: 1100ms"
+                    >
                       <p class="font-serif text-base text-[#2b4fa8] underline">
                         Bienvenidos a nuestro sitio web
                       </p>
@@ -168,7 +202,11 @@ const shadow =
                       </span>
                     </div>
                   </div>
-                  <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/60 p-1">
+                  <div
+                    class="absolute -bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/60 p-1"
+                    data-anim="pop"
+                    style="--d: 2500ms"
+                  >
                     <div class={`flex items-center gap-2 rounded-full bg-white px-4 py-2 whitespace-nowrap ${shadow}`}>
                       <span class="size-2 rounded-full bg-[#f5a524]"></span>
                       Última actualización: hace 3 años
