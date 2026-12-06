@@ -29,6 +29,11 @@ body {
 
 /* en la capa components para que las utilidades (py-3, colores) puedan sobrescribir */
 @layer components {
+  /* Títulos de sección: un solo nivel en todo el sitio (el h1 del hero va aparte) */
+  .section-title {
+    @apply text-[32px] leading-[1.05] font-medium tracking-[-0.04em] text-balance md:text-[44px];
+  }
+
   /* Botones pill (referencia langdock.com, tamaño de hero y secciones) */
   .pill {
     @apply inline-flex items-center justify-center rounded-full border px-4.5 py-2.5 text-sm/[21px] transition-all duration-250 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink;

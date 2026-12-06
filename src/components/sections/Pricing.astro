@@ -15,12 +15,12 @@ const plans = [
     name: "Inicio",
     goal: "Que te encuentren y te contacten",
     price: "$69.000",
-    period: "al mes",
+    period: "al mes + impuesto",
     description: "Para independientes y negocios chicos que quieren verse serios.",
     featured: false,
     features: [
       "Una página con tus servicios, precios, fotos y contacto",
-      "Plantilla Octalink adaptada a tu marca",
+      "Plantilla Octalink, adaptada a tu negocio",
       "1 correo con tu dominio (ej.: hola@tunegocio.cl)",
       "1 cambio al mes",
     ],
@@ -32,12 +32,12 @@ const plans = [
     name: "Presencia",
     goal: "Mostrar lo que haces y vendes",
     price: "$129.000",
-    period: "al mes",
+    period: "al mes + impuesto",
     description: "Para pymes que quieren sus productos o servicios a la vista.",
     featured: true,
     features: [
       "Diseño a medida, hasta 5 secciones",
-      "Hasta 30 productos o servicios con sus precios",
+      "Hasta 30 productos o servicios con precios y botón de WhatsApp en cada uno",
       "3 correos con tu dominio",
       "2 cambios al mes",
       "Resumen mensual de visitas",
@@ -50,7 +50,7 @@ const plans = [
     name: "Negocio",
     goal: "Recibir pedidos y crecer",
     price: "$199.000",
-    period: "al mes",
+    period: "al mes + impuesto",
     description: "Para empresas que quieren recibir cotizaciones desde su web.",
     featured: false,
     features: [
@@ -79,11 +79,16 @@ const custom = {
     "Integraciones, automatizaciones o un catálogo más grande. Te enviamos una propuesta formal por correo, con contrato de servicio.",
   cta: "Pedir propuesta formal",
   mailto: `mailto:${email}?subject=${encodeURIComponent("Propuesta formal")}`,
+  call: "o agenda una reunión",
   secondary: "o escríbenos por WhatsApp",
   message: "Hola, quiero cotizar un plan a medida.",
 };
+// agenda de 15 minutos: alternativa a WhatsApp en los momentos de duda
+const calendar = "https://cal.com/octalink/15min";
 const help = {
-  text: "¿No sabes cuál elegir? Te ayudamos a decidir",
+  question: "¿No sabes cuál elegir?",
+  write: "Escríbenos",
+  call: "agenda una llamada",
   message: "Hola, no sé qué plan elegir. ¿Me ayudan?",
 };
 const terms = {
@@ -94,20 +99,20 @@ const terms = {
 
 <section id="planes">
   <div
-    class="container mx-auto px-5 py-20 | md:py-24 lg:max-w-330 lg:px-8 lg:py-30 min-[1400px]:px-0"
+    class="container mx-auto px-5 py-20 | md:py-24 lg:max-w-330 lg:px-8 lg:py-24 min-[1400px]:px-0"
   >
     <!-- encabezado -->
     <div class="mb-8 flex max-w-225 flex-col gap-6 | md:mb-12 lg:mb-16" data-reveal>
       <div class="text-sm text-ink/70">{tag}</div>
       <h2
-        class="text-[36px] leading-[1.05] font-medium tracking-[-0.045em] text-balance | md:text-[48px]"
+        class="section-title"
       >
         {title} <span class="text-ink/55">{subtitle}</span>
       </h2>
       <p class="max-w-160 text-lg/[1.4] text-ink/70">{description}</p>
     </div>
 
-    <div class="flex flex-col gap-6 rounded-md bg-[#eee] p-8 | max-sm:p-5" data-reveal>
+    <div class="flex flex-col gap-6 rounded-2xl bg-[#eee] p-8 | max-sm:bg-transparent max-sm:p-0" data-reveal>
       <!-- planes: subgrid para alinear las filas entre tarjetas -->
       <ul class="grid grid-cols-1 gap-3 | md:grid-cols-2 lg:grid-cols-3">
         {
@@ -117,8 +122,8 @@ const terms = {
               class:list={[
                 "row-span-4 grid grid-rows-subgrid gap-8 rounded-xl border p-6 | max-sm:p-5",
                 plan.featured
-                  ? "border-mint bg-mint/20"
-                  : "border-ink/6 bg-white/40",
+                  ? "border-mint bg-mint/20 max-md:order-first"
+                  : "border-ink/10 bg-white/50",
               ]}
             >
               <div class="flex flex-col gap-1">
@@ -189,23 +194,31 @@ const terms = {
         </ul>
       </div>
 
-      <!-- a medida: franja oscura, con vía formal para empresas -->
+      <!-- a medida: franja clara, con vía formal para empresas -->
       <div
-        class="flex flex-wrap items-center justify-between gap-6 rounded-xl bg-ink/85 p-6 text-white | max-sm:p-5"
+        class="flex flex-wrap items-center justify-between gap-6 rounded-xl border border-ink/10 bg-white/50 p-6 | max-sm:p-5"
       >
         <div class="flex max-w-160 flex-col gap-1">
           <h3 class="text-lg/[1.1]">{custom.name}</h3>
-          <p class="text-sm/[1.4] text-white/80">{custom.description}</p>
+          <p class="text-sm/[1.4] text-ink/70">{custom.description}</p>
         </div>
         <div class="flex flex-col items-start gap-2 | md:items-end">
-          <a href={custom.mailto} class="pill pill-white">
+          <a href={custom.mailto} class="pill pill-outline">
             {custom.cta}<span class="sr-only"> (por correo a {email})</span>
+          </a>
+          <a
+            href={calendar}
+            target="_blank"
+            rel="noopener"
+            class="text-sm text-ink/70 underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+          >
+            {custom.call}<span class="sr-only"> (se abre en una pestaña nueva)</span>
           </a>
           <a
             href={whatsapp + encodeURIComponent(custom.message)}
             target="_blank"
             rel="noopener"
-            class="text-sm text-white/80 underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white"
+            class="text-sm text-ink/70 underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
           >
             {custom.secondary}<span class="sr-only"> (se abre WhatsApp)</span>
           </a>
@@ -214,14 +227,26 @@ const terms = {
 
       <!-- ayuda y condiciones (las condiciones viven en su propia página) -->
       <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 text-sm/[1.4] | max-sm:px-0">
-        <a
-          href={whatsapp + encodeURIComponent(help.message)}
-          target="_blank"
-          rel="noopener"
-          class="underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
-        >
-          {help.text}<span class="sr-only"> (se abre WhatsApp)</span>
-        </a>
+        <p>
+          {help.question}
+          <a
+            href={whatsapp + encodeURIComponent(help.message)}
+            target="_blank"
+            rel="noopener"
+            class="underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
+          >
+            {help.write}<span class="sr-only"> (se abre WhatsApp)</span></a
+          >
+          o
+          <a
+            href={calendar}
+            target="_blank"
+            rel="noopener"
+            class="underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
+          >
+            {help.call}<span class="sr-only"> (se abre en una pestaña nueva)</span></a
+          >.
+        </p>
         <a
           href={terms.href}
           class="text-ink/70 underline decoration-ink/20 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"

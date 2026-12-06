@@ -15,17 +15,19 @@ const items = [
     title: "¿Quién ayuda?",
     description: "Nadie contesta cuando algo falla el fin de semana.",
     bg: "bg-white",
-  },
-  {
-    key: "gestiona",
-    title: "¿Quién gestiona?",
-    description: "Hosting, dominio y correo, cada uno con un proveedor distinto.",
-    bg: "bg-white",
+    wide: true,
   },
   {
     key: "actualiza",
     title: "¿Quién actualiza?",
     description: "La información queda vieja y nadie la cambia.",
+    bg: "bg-white",
+    wide: true,
+  },
+  {
+    key: "gestiona",
+    title: "¿Quién gestiona?",
+    description: "Tu web, tu dirección y tu correo, cada uno pagado a una empresa distinta.",
     bg: "bg-[#e2e2e2]",
   },
 ];
@@ -42,10 +44,10 @@ const messages = [
   { time: "Lun 09:30", text: "Seguimos sin web y ya es lunes." },
 ];
 const services = [
-  { name: "Hosting", provider: "Proveedor A", due: "12 mar" },
-  { name: "Dominio .cl", provider: "NIC Chile", due: "3 ago" },
-  { name: "Correo", provider: "Proveedor B", due: "21 nov" },
-  { name: "Certificado SSL", provider: null, due: null },
+  { name: "Donde vive tu web", provider: "Empresa A", due: "12 mar" },
+  { name: "Tu dirección .cl", provider: "NIC Chile", due: "3 ago" },
+  { name: "Tu correo", provider: "Empresa B", due: "21 nov" },
+  { name: "Candado de seguridad", provider: null, due: null },
 ];
 const shadow =
   "shadow-[0_1px_2px_rgba(26,28,33,0.06),0_8px_24px_rgba(26,28,33,0.06)]";
@@ -53,36 +55,48 @@ const shadow =
 
 <section>
   <div
-    class="container mx-auto px-5 py-20 | md:py-24 lg:max-w-330 lg:px-8 lg:py-30 min-[1400px]:px-0"
+    class="container mx-auto px-5 py-20 | md:py-24 lg:max-w-330 lg:px-8 lg:py-24 min-[1400px]:px-0"
   >
     <div class="mb-8 max-w-225 | md:mb-12 lg:mb-16" data-reveal>
       <div class="mb-4 text-sm text-ink/70">{tag}</div>
       <h2
-        class="text-[36px] leading-[1.05] font-medium tracking-[-0.045em] text-balance | md:text-[48px]"
+        class="section-title"
       >
         {title}
       </h2>
       <p class="mt-6 max-w-160 text-lg/[1.4] text-ink/70">{intro}</p>
     </div>
 
-    <ul class="grid grid-cols-1 gap-5 | md:grid-cols-2">
+    <!-- en escritorio, grilla de 5 columnas: cada fila tiene una tarjeta ancha (3)
+         y una angosta (2), alternadas; en las anchas la maqueta va a la derecha -->
+    <ul class="grid grid-cols-1 gap-5 | md:grid-cols-2 lg:grid-cols-5">
       {
         items.map((item) => (
           <li
             class:list={[
-              "flex flex-col overflow-hidden rounded-xl px-10 pt-10 | max-md:px-6 max-md:pt-6 md:min-h-120",
+              "relative flex flex-col overflow-hidden rounded-xl px-10 pt-10 | max-md:px-6 max-md:pt-6 lg:h-108",
+              item.wide ? "lg:col-span-3" : "lg:col-span-2",
               item.bg,
             ]}
             data-reveal
           >
-            <div class="mb-10 max-w-80">
+            <div
+              class:list={[
+                "mb-10 max-w-80 | lg:mb-8",
+                item.wide && "lg:max-w-[min(20rem,42%)]",
+              ]}
+            >
               <h3 class="text-xl/[1.2] tracking-[-0.02em]">{item.title}</h3>
               <p class="mt-2 text-lg/[1.45] text-ink/70">{item.description}</p>
             </div>
 
             <div
               aria-hidden="true"
-              class="mt-auto text-[13px] leading-snug tracking-[-0.005em]"
+              class:list={[
+                "mt-auto text-[13px] leading-snug tracking-[-0.005em]",
+                item.wide &&
+                  "lg:absolute lg:top-10 lg:right-0 lg:bottom-0 lg:mt-0 lg:flex lg:w-[52%] lg:flex-col lg:justify-end",
+              ]}
             >
               {item.key === "responde" && (
                 <div
@@ -166,11 +180,11 @@ const shadow =
                   <table class="w-full text-left">
                     <thead class="bg-ink/3 text-ink/70">
                       <tr>
-                        <th class="px-3 py-3 font-normal">Servicio</th>
-                        <th class="border-l border-ink/8 px-3 py-3 font-normal">
-                          Proveedor
+                        <th class="px-3 py-3 font-normal lg:py-2.5">Qué pagas</th>
+                        <th class="border-l border-ink/8 px-3 py-3 font-normal lg:py-2.5">
+                          A quién
                         </th>
-                        <th class="border-l border-ink/8 px-3 py-3 font-normal">
+                        <th class="border-l border-ink/8 px-3 py-3 font-normal lg:py-2.5">
                           Vence
                         </th>
                       </tr>
@@ -182,15 +196,15 @@ const shadow =
                           data-anim="in"
                           style={`--d: ${400 + index * 180}ms`}
                         >
-                          <td class="px-3 py-3.5">{service.name}</td>
-                          <td class="border-l border-ink/8 px-3 py-3.5">
+                          <td class="px-3 py-3.5 lg:py-3">{service.name}</td>
+                          <td class="border-l border-ink/8 px-3 py-3.5 lg:py-3">
                             {service.provider ?? (
                               <span class="inline-block text-ink/40" data-anim="pop" style="--d: 1500ms">
                                 Sin asignar
                               </span>
                             )}
                           </td>
-                          <td class="border-l border-ink/8 px-3 py-3.5 whitespace-nowrap">
+                          <td class="border-l border-ink/8 px-3 py-3.5 lg:py-3 whitespace-nowrap">
                             {service.due ?? (
                               <span class="inline-block text-[#e5484d]" data-anim="pop" style="--d: 1700ms">
                                 Vencido
@@ -204,11 +218,11 @@ const shadow =
                         data-anim="in"
                         style="--d: 1120ms"
                       >
-                        <td class="px-3 py-3.5">3 cuentas</td>
-                        <td class="border-l border-ink/8 px-3 py-3.5">
+                        <td class="px-3 py-3.5 lg:py-3">3 claves</td>
+                        <td class="border-l border-ink/8 px-3 py-3.5 lg:py-3">
                           3 cobros
                         </td>
-                        <td class="border-l border-ink/8 px-3 py-3.5">—</td>
+                        <td class="border-l border-ink/8 px-3 py-3.5 lg:py-3">—</td>
                       </tr>
                     </tbody>
                   </table>
@@ -216,7 +230,7 @@ const shadow =
               )}
 
               {item.key === "actualiza" && (
-                <div class="relative mb-10 rounded-xl bg-ink/5 p-6 pb-10 | max-md:mb-6">
+                <div class="relative mb-10 rounded-xl bg-ink/5 p-6 pb-10 | max-md:mb-6 lg:mr-10">
                   <div
                     class={`overflow-hidden rounded-lg bg-white ${shadow}`}
                     data-anim="in"

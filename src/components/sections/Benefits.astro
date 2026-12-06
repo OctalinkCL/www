@@ -19,11 +19,11 @@ const card = "shadow-[0_1px_2px_rgba(26,28,33,0.06),0_4px_10px_rgba(26,28,33,0.0
 <!-- carrusel horizontal en todos los tamaños: se desliza con el dedo, la rueda
      o las flechas; la página nunca se ancla -->
 <section id="beneficios" class="overflow-x-clip" data-benefits>
-  <div class="container mx-auto px-5 py-20 | md:py-24 lg:max-w-330 lg:px-8 lg:py-30 min-[1400px]:px-0" data-benefits-inner>
+  <div class="container mx-auto px-5 py-20 | md:py-24 lg:max-w-330 lg:px-8 lg:py-24 min-[1400px]:px-0" data-benefits-inner>
     <div class="mb-8 | md:mb-12 lg:mb-16" data-reveal>
       <div class="mb-4 text-sm text-ink/70">{tag}</div>
-      <h2 class="text-2xl/[1.1] tracking-[-0.02em] | md:text-[32px]">
-        <span>{title}</span><br class="max-md:hidden" />
+      <h2 class="section-title max-w-225">
+        <span>{title}</span>
         <span class="text-ink/55">{subtitle}</span>
       </h2>
     </div>
@@ -33,7 +33,7 @@ const card = "shadow-[0_1px_2px_rgba(26,28,33,0.06),0_4px_10px_rgba(26,28,33,0.0
       class="mx-[calc(50%-50vw)] -my-3 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-[var(--bleed,calc(50vw-50%))] py-3 scroll-px-[var(--bleed,0px)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden | md:gap-5"
     >
       {benefits.map((b) => (
-        <li class="h-140 w-[min(85vw,24rem)] shrink-0 snap-start | sm:h-131 md:w-96" data-reveal>
+        <li class="h-128 w-[min(80vw,24rem)] shrink-0 snap-start | sm:h-131 md:w-96" data-reveal>
           <a
             href={b.href}
             class:list={[
