@@ -98,6 +98,7 @@ const contact = [
                 class="self-start transition-opacity hover:opacity-55"
               >
                 {item.text}
+                {item.external && <span class="sr-only"> (se abre WhatsApp)</span>}
               </a>
             ) : (
               <span>{item.text}</span>

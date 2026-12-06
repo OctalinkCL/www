@@ -11,8 +11,8 @@ const actions = {
       encodeURIComponent("Hola, quiero saber más sobre Octalink."),
   },
   secondary: {
-    text: "hola@octalink.cl",
-    href: "mailto:hola@octalink.cl",
+    text: "Ver planes",
+    href: "#planes",
   },
 };
 ---
@@ -40,7 +40,7 @@ const actions = {
           rel="noopener"
           class="pill pill-dark"
         >
-          {actions.primary.text}
+          {actions.primary.text}<span class="sr-only"> (se abre WhatsApp)</span>
         </a>
         <a href={actions.secondary.href} class="pill pill-outline">
           {actions.secondary.text}

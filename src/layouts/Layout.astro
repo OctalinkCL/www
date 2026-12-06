@@ -4,6 +4,8 @@ import Analytics from "@vercel/analytics/astro";
 import "../styles/global.css";
 
 import "@fontsource-variable/geist";
+// se precarga la fuente del texto: el LCP es el h1 y así no hay salto al cargarla
+import geist from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
 
 import Header from "../components/layout/Header.astro";
 import Footer from "../components/layout/Footer.astro";
@@ -16,7 +18,7 @@ interface Props {
 
 const {
   title = "Página web para pymes en Chile, con hosting y soporte | Octalink",
-  description = "Diseñamos y mantenemos la web de tu pyme: hosting, dominio .cl, correo y soporte por WhatsApp, siempre disponible. Desde $69.000 al mes, sin contrato de permanencia.",
+  description = "Diseñamos y mantenemos la web de tu pyme: hosting, dominio .cl, correo y soporte por WhatsApp. Desde $69.000 al mes, sin permanencia.",
   image = "/og-octalink.jpg",
 } = Astro.props;
 
@@ -46,6 +48,7 @@ const schema = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#f4f4f5" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
@@ -63,7 +66,7 @@ const schema = {
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Octalink: tu presencia digital siempre al día. Somos tu partner tecnológico, desde $69.000 al mes y sin contrato de permanencia"
+      content="Octalink, páginas web para pymes: tu web siempre al día, nosotros nos hacemos cargo. Somos tu partner tecnológico, desde $69.000 al mes y sin contrato de permanencia"
     />
     <meta property="og:site_name" content="Octalink" />
     <meta property="og:locale" content="es_CL" />

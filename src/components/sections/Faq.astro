@@ -12,7 +12,7 @@ const faqs = [
   {
     question: "¿Qué incluye la suscripción?",
     answer:
-      "Todo lo necesario para que tu web funcione: diseño del sitio, hosting, dominio .cl, correo con tu dominio, certificado de seguridad, cambios mensuales y soporte por WhatsApp. Sin cobros extra.",
+      "Todo lo necesario para que tu web funcione: diseño del sitio, hosting, dominio .cl, correo con tu dominio, certificado de seguridad, cambios mensuales y soporte por WhatsApp. Lo que no está en tu plan te lo cotizamos antes de hacerlo.",
   },
   {
     question: "No tengo web, solo redes sociales. ¿Me sirve?",
@@ -27,7 +27,7 @@ const faqs = [
   {
     question: "¿Cuántos cambios incluye?",
     answer:
-      "1 al mes en Inicio, 2 en Presencia y 4 en Negocio. Un cambio es modificar algo que ya existe: un texto, una foto, un precio o una promoción. Tus datos de contacto, horarios y redes los actualizamos sin límite. Lo nuevo, como una página o una sección, es una mejora y se cotiza aparte.",
+      "1 al mes en Inicio, 2 en Presencia y 4 en Negocio. Un cambio es modificar algo que ya existe: un texto, una foto, un precio o una promoción. Varios ajustes en una misma página, pedidos juntos, cuentan como uno solo; por ejemplo, actualizar todos tus precios. Tus datos de contacto, horarios y redes los actualizamos sin límite. Lo nuevo, como una página o una sección, es una mejora y se cotiza aparte.",
   },
   {
     question: "¿Qué pasa si algo falla?",
@@ -57,12 +57,12 @@ const faqs = [
   {
     question: "¿Hay contrato? ¿Qué pasa si quiero cancelar?",
     answer:
-      "No hay contrato de permanencia. Avisas con 30 días de anticipación y te llevas tu dominio y tu contenido. El diseño es parte del servicio; en Presencia y Negocio puedes comprarlo si quieres quedarte con él.",
+      "No hay contrato de permanencia. Avisas con 30 días de anticipación y te llevas tu dominio y tu contenido; tu web sigue activa 15 días más para que tengas tiempo de mudarte. El diseño es parte del servicio: en Presencia y Negocio puedes comprarlo por el valor de 6 mensualidades de tu plan. En Inicio la plantilla no se vende.",
   },
 ];
 ---
 
-<section id="faq" class="scroll-mt-13">
+<section id="faq">
   <div
     class="container mx-auto grid grid-cols-1 items-start gap-10 px-5 py-20 | md:grid-cols-2 md:gap-5 md:py-24 lg:max-w-330 lg:px-8 lg:py-30 min-[1400px]:px-0"
   >
@@ -89,7 +89,7 @@ const faqs = [
             aria-hidden="true"
           />
         </span>
-        {contact.text}
+        {contact.text}<span class="sr-only"> (se abre WhatsApp)</span>
       </a>
     </div>
 

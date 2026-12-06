@@ -18,13 +18,12 @@ const cta = {
 };
 
 const announcement = {
-  text: "Tu web lista en 2 a 3 semanas, sin contrato de permanencia.",
+  text: "Sin pago inicial. Tu web lista en 2 a 3 semanas.",
   link: { href: "#planes", label: "Ver planes" },
 };
 ---
 
 <header
-  id="site-header"
   class="fixed inset-x-0 top-0 z-50 bg-smoke text-ink tracking-[-0.01em]"
 >
   <!-- barra principal -->
@@ -60,16 +59,17 @@ const announcement = {
       href={cta.href}
       target="_blank"
       rel="noopener"
+      aria-label="Escríbenos por WhatsApp"
       class="inline-flex items-center rounded-full bg-ink px-3 py-1.5 text-sm/[21px] text-white transition-all duration-250 hover:bg-graphite hover:outline-2 hover:outline-graphite/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
     >
       <span class="lg:hidden">{cta.mobileText}</span>
       <span class="max-lg:hidden">{cta.text}</span>
-      <span class="sr-only"> (se abre WhatsApp)</span>
     </a>
   </div>
 </header>
 
 <!-- anuncio: en el flujo de la página, bajo el header fijo; se va con el scroll -->
+<aside aria-label="Anuncio">
 <a
   href={announcement.link.href}
   class="mt-13 flex h-10 items-center justify-center gap-2 bg-[#e9e9ea] text-sm/[1.4] tracking-[-0.01em] text-graphite transition-colors hover:bg-[#e5e5e6] | max-md:h-auto max-md:flex-col max-md:items-start max-md:px-5 max-md:py-4"
@@ -91,3 +91,4 @@ const announcement = {
     </svg>
   </span>
 </a>
+</aside>

@@ -1,7 +1,8 @@
 ---
 const tag = "/ El problema";
-const title =
-  "Pagaste por una web. Nadie te dijo quién se hace cargo de que funcione.";
+const title = "Tener web es fácil. Lo difícil es que alguien se haga cargo.";
+const intro =
+  "Ya sea que hoy vendas solo por redes sociales o tengas una web que nadie cuida, las preguntas son las mismas.";
 const items = [
   {
     key: "ayuda",
@@ -12,13 +13,13 @@ const items = [
   {
     key: "gestiona",
     title: "¿Quién gestiona?",
-    description: "Hosting, dominio y correo con tres proveedores distintos.",
+    description: "Hosting, dominio, correo y diseño, cada uno con un proveedor distinto.",
     bg: "bg-white",
   },
   {
     key: "actualiza",
     title: "¿Quién actualiza?",
-    description: "El diseño envejece y nadie lo actualiza.",
+    description: "La información queda vieja y nadie la cambia.",
     bg: "bg-[#e2e2e2]",
   },
 ];
@@ -50,6 +51,7 @@ const shadow =
       >
         {title}
       </h2>
+      <p class="mt-6 max-w-160 text-lg/[1.4] text-ink/70">{intro}</p>
     </div>
 
     <ul class="grid grid-cols-1 gap-5 | lg:grid-cols-3">

@@ -13,7 +13,7 @@ const cases = [
       "RHL Real Estate publicaba cada propiedad dos veces a mano. Automatizamos el proceso y hoy todo se publica solo. Además, reciben un informe mensual de visitas.",
     metrics: [
       { value: "1 vez", label: "Se publica cada propiedad (antes, dos a mano)" },
-      { value: "0", label: "Publicaciones repetidas a mano" },
+      { value: "Mensual", label: "Informe de visitas" },
     ],
     plan: "Plan Negocio + desarrollo a medida",
     domain: "rhlrealestate.cl",
@@ -27,10 +27,10 @@ const cases = [
     industry: "Restaurante",
     headline: "Ahora sí se usa la web.",
     description:
-      "Lomo Alemán tenía web, pero no le sacaba provecho. Automatizamos su carta para que esté siempre al día y hoy los clientes la consultan ahí. Las visitas aumentaron más de un 30%.",
+      "Lomo Alemán tenía web, pero no le sacaba provecho. Pusimos su carta en la web y la mantenemos siempre al día: hoy los clientes la consultan ahí. Las visitas aumentaron más de un 30%.",
     metrics: [
       { value: "+30%", label: "Visitas a la web" },
-      { value: "Automática", label: "Carta siempre al día" },
+      { value: "Al día", label: "Carta en la web, siempre actualizada" },
     ],
     plan: "Plan Presencia",
     domain: "lomoaleman.cl",
@@ -43,7 +43,7 @@ const cases = [
 const total = String(cases.length).padStart(2, "0");
 ---
 
-<section id="casos" class="scroll-mt-13 bg-[#f1f0ed]">
+<section id="casos" class="bg-[#f1f0ed]">
   <div
     class="container mx-auto px-5 py-20 | md:py-24 lg:max-w-330 lg:px-8 lg:py-40 min-[1400px]:px-0"
     data-cases
@@ -64,9 +64,10 @@ const total = String(cases.length).padStart(2, "0");
 
       <!-- controles -->
       <div class="flex shrink-0 items-center gap-3">
-        <span class="mr-2 text-sm text-ink/70" aria-live="polite">
+        <span class="mr-2 text-sm text-ink/70" aria-hidden="true">
           <span class="text-ink" data-cases-current>01</span> / {total}
         </span>
+        <span class="sr-only" aria-live="polite" data-cases-status></span>
         <button
           type="button"
           class="flex size-10 cursor-pointer items-center justify-center rounded-full bg-ink/4 transition-[color,background-color] duration-200 hover:bg-ink/10 aria-disabled:pointer-events-none aria-disabled:text-ink/35"
@@ -90,7 +91,7 @@ const total = String(cases.length).padStart(2, "0");
 
     <!-- slides -->
     <ul
-      class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      class="flex snap-x snap-mandatory overflow-x-auto motion-safe:scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       data-reveal
       aria-label="Proyectos"
       data-cases-track
@@ -158,6 +159,7 @@ const total = String(cases.length).padStart(2, "0");
     const prev = root.querySelector("[data-cases-prev]") as HTMLButtonElement;
     const next = root.querySelector("[data-cases-next]") as HTMLButtonElement;
     const current = root.querySelector("[data-cases-current]") as HTMLElement;
+    const status = root.querySelector("[data-cases-status]") as HTMLElement;
     const last = track.children.length - 1;
     let target = 0;
 
@@ -170,7 +172,11 @@ const total = String(cases.length).padStart(2, "0");
     // aria-disabled en vez de disabled: el botón no pierde el foco del teclado
     const update = () => {
       const index = getIndex();
-      current.textContent = String(index + 1).padStart(2, "0");
+      const value = String(index + 1).padStart(2, "0");
+      // solo se escribe si cambió: el lector de pantalla lo anuncia una vez
+      if (current.textContent === value) return;
+      current.textContent = value;
+      status.textContent = `Caso ${index + 1} de ${last + 1}`;
       prev.setAttribute("aria-disabled", String(index <= 0));
       next.setAttribute("aria-disabled", String(index >= last));
     };

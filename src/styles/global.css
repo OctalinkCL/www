@@ -11,6 +11,11 @@
 }
 
 /* Global */
+/* el header fijo mide 52px: anclas y foco no quedan tapados (WCAG 2.4.11) */
+html {
+  scroll-padding-top: 4rem;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
