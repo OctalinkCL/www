@@ -8,9 +8,9 @@ const year = new Date().getFullYear();
 const lists = [
   {
     title: "Método Octalink",
-    href: "#como-funciona",
+    href: "/#como-funciona",
     items: [
-      "Diagnóstico",
+      "Conversamos",
       "Diseño y desarrollo",
       "Lanzamiento",
       "Acompañamiento continuo",
@@ -18,19 +18,19 @@ const lists = [
   },
   {
     title: "Beneficios",
-    href: "#beneficios",
+    href: "/#beneficios",
     items: [
       "Todo incluido",
       "Soporte directo",
       "Actualización continua",
       "Valor mensual fijo",
       "Sin ataduras",
-      "Tu partner tecnológico",
+      "Un equipo que se queda contigo",
     ],
   },
   {
     title: "Planes",
-    href: "#planes",
+    href: "/#planes",
     items: ["Inicio", "Presencia", "Negocio", "A medida"],
   },
 ];
@@ -53,9 +53,9 @@ const contact = [
           <Logo class="h-6 w-auto" />
         </a>
         <p class="mt-6 text-sm/[1.5] text-ink/70">
-          Tu sitio web, hosting, dominio y correo, a cargo de un solo equipo.
-          Diseñamos, lanzamos y mantenemos la web de tu pyme por un valor
-          mensual fijo.
+          Tu web, dominio y correo, a cargo de un solo equipo. Diseñamos,
+          lanzamos y mantenemos la web de tu negocio con una suscripción
+          mensual fija.
         </p>
       </div>
 
@@ -109,8 +109,13 @@ const contact = [
     </ul>
 
     <!-- abajo -->
-    <p class="mt-16 border-t border-ink/10 pt-6 text-xs text-ink/70">
-      © {year} Octalink. Todos los derechos reservados.
-    </p>
+    <div
+      class="mt-16 flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-ink/10 pt-6 text-xs text-ink/70"
+    >
+      <p>© {year} Octalink. Todos los derechos reservados.</p>
+      <a href="/condiciones" class="transition-opacity hover:opacity-55">
+        Condiciones del servicio
+      </a>
+    </div>
   </div>
 </footer>

@@ -2,91 +2,94 @@
 import { CircleCheck } from "@lucide/astro";
 
 const whatsapp = "https://wa.me/56932393772?text=";
+const email = "hola@octalink.cl";
 const tag = "/ Planes y precios";
 const title = "Planes de página web para pymes.";
 const subtitle = "Precio fijo, sin sorpresas.";
 const description =
-  "Tu web, hosting, dominio, correo, cambios y soporte en una sola suscripción mensual. Sin pago inicial.";
+  "Elige según lo que quieres lograr. Los planes son el punto de partida: en una conversación de 15 minutos los ajustamos a lo que necesitas.";
 const featuredLabel = "Recomendado";
 const plans = [
   {
+    id: "plan-inicio",
     name: "Inicio",
+    goal: "Que te encuentren y te contacten",
     price: "$69.000",
     period: "al mes",
-    description:
-      "Para negocios que quieren estar en internet con lo esencial, sin complicarse.",
+    description: "Para independientes y negocios chicos que quieren verse serios.",
     featured: false,
     features: [
-      "Una página con la información de tu negocio",
-      "Diseño sobre plantilla Octalink, adaptada a tu marca",
-      "Dominio .cl, hosting y certificado de seguridad (SSL)",
-      "1 correo con tu dominio",
+      "Una página con tus servicios, precios, fotos y contacto",
+      "Plantilla Octalink adaptada a tu marca",
+      "1 correo con tu dominio (ej.: hola@tunegocio.cl)",
       "1 cambio al mes",
-      "Soporte por WhatsApp, siempre disponible",
     ],
-    cta: "Quiero Inicio",
-    message: "Hola, quiero el plan Inicio.",
+    cta: "Me interesa Inicio",
+    message: "Hola, me interesa el plan Inicio.",
   },
   {
+    id: "plan-presencia",
     name: "Presencia",
+    goal: "Mostrar lo que haces y vendes",
     price: "$129.000",
     period: "al mes",
-    description:
-      "Para pymes que necesitan una web profesional, diseñada a su medida.",
+    description: "Para pymes que quieren sus productos o servicios a la vista.",
     featured: true,
     features: [
-      "Diseño a medida de tu sitio",
-      "Hasta 4 páginas",
-      "Dominio .cl, hosting y certificado de seguridad (SSL)",
-      "2 correos con tu dominio",
+      "Diseño a medida, hasta 5 secciones",
+      "Hasta 30 productos o servicios con sus precios",
+      "3 correos con tu dominio",
       "2 cambios al mes",
-      "Soporte por WhatsApp, siempre disponible",
+      "Resumen mensual de visitas",
     ],
-    cta: "Quiero Presencia",
-    message: "Hola, quiero el plan Presencia.",
+    cta: "Me interesa Presencia",
+    message: "Hola, me interesa el plan Presencia.",
   },
   {
+    id: "plan-negocio",
     name: "Negocio",
+    goal: "Recibir pedidos y crecer",
     price: "$199.000",
     period: "al mes",
-    description:
-      "Para empresas que usan su web para conseguir clientes y quieren saber qué funciona.",
+    description: "Para empresas que quieren recibir cotizaciones desde su web.",
     featured: false,
     features: [
-      "Todo lo del plan Presencia",
-      "Hasta 8 páginas",
+      "Todo lo de Presencia, hasta 10 secciones",
+      "Catálogo de hasta 100 productos con carro de cotización, o formulario de cotización para servicios",
       "5 correos con tu dominio",
       "4 cambios al mes",
-      "Catálogo y galería para mostrar lo que vendes",
-      "Estadísticas e informe mensual de visitas",
-      "Soporte por WhatsApp con prioridad",
+      "Revisión mensual con propuesta de mejoras",
     ],
-    cta: "Quiero Negocio",
-    message: "Hola, quiero el plan Negocio.",
+    cta: "Me interesa Negocio",
+    message: "Hola, me interesa el plan Negocio.",
   },
 ];
-const allPlans =
-  "En todos los planes: tus datos de contacto, horarios y redes, siempre al día y sin límite.";
+// lo común va una sola vez, fuera de las tarjetas
+const allPlans = [
+  "Tu dirección web (ej.: tunegocio.cl) a tu nombre; lo técnico lo pagamos y renovamos nosotros",
+  "Botón de WhatsApp y formulario de contacto",
+  "Contacto, horarios y redes al día, sin límite",
+  "Soporte por WhatsApp: siempre te responde una persona del equipo",
+  "Nos cuentas tu negocio, incluso por audio, y lo armamos",
+  "¿Ya tienes correos o necesitas más cuentas? Los mantenemos o migramos, con cualquier plan",
+];
 const custom = {
   name: "A medida",
   description:
-    "¿Necesitas integraciones, automatizaciones o algo distinto? Armamos un plan a la medida de tu empresa.",
-  cta: "Cotiza a medida",
+    "Integraciones, automatizaciones o un catálogo más grande. Te enviamos una propuesta formal por correo, con contrato de servicio.",
+  cta: "Pedir propuesta formal",
+  mailto: `mailto:${email}?subject=${encodeURIComponent("Propuesta formal")}`,
+  secondary: "o escríbenos por WhatsApp",
   message: "Hola, quiero cotizar un plan a medida.",
 };
 const help = {
-  text: "¿No sabes cuál elegir? Escríbenos y te ayudamos a decidir.",
+  text: "¿No sabes cuál elegir? Te ayudamos a decidir",
   message: "Hola, no sé qué plan elegir. ¿Me ayudan?",
 };
-const termsTitle = "Condiciones claras";
-const terms = [
-  "Sin contrato de permanencia: avisas con 30 días de anticipación.",
-  "Sin pago inicial: no cobramos implementación en los planes Inicio, Presencia y Negocio. Los proyectos a medida se cotizan según su alcance.",
-  "Un cambio es modificar algo que ya existe en tu web: un texto, una foto, un precio o una promoción. Varios ajustes en una misma página, pedidos juntos, cuentan como un solo cambio (por ejemplo, actualizar todos tus precios). Lo nuevo (una página, una sección o una funcionalidad) es una mejora y se cotiza aparte, siempre antes de hacerla. Los cambios no se acumulan de un mes a otro y los hacemos en 1 a 2 días hábiles.",
-  "Al cancelar te llevas tu dominio y tu contenido, y tu web sigue activa 15 días más para que tengas tiempo de mudarte. El diseño es parte del servicio: en Presencia y Negocio puedes comprarlo por el valor de 6 mensualidades de tu plan; en Inicio la plantilla no se vende.",
-  "Los textos y las fotos los pones tú. Si lo necesitas, te ayudamos con redacción y fotografía como servicio adicional.",
-  "Valores en pesos chilenos, fijos cada mes.",
-];
+const terms = {
+  text: "Sin pago inicial y sin permanencia mínima. Lee las condiciones del servicio",
+  href: "/condiciones",
+};
 ---
 
 <section id="planes">
@@ -110,6 +113,7 @@ const terms = [
         {
           plans.map((plan) => (
             <li
+              id={plan.id}
               class:list={[
                 "row-span-4 grid grid-rows-subgrid gap-8 rounded-xl border p-6 | max-sm:p-5",
                 plan.featured
@@ -118,6 +122,7 @@ const terms = [
               ]}
             >
               <div class="flex flex-col gap-1">
+                <p class="mb-2 text-sm text-ink/70">{plan.goal}</p>
                 <div class="flex items-center gap-2">
                   <h3 class="text-lg/[1.1]">{plan.name}</h3>
                   {plan.featured && (
@@ -165,9 +170,26 @@ const terms = [
         }
       </ul>
 
-      <p class="px-6 text-sm/[1.4] text-ink/80 | max-sm:px-0">{allPlans}</p>
+      <!-- en todos los planes: una sola lista, en columnas -->
+      <div class="px-6 | max-sm:px-0">
+        <h3 class="mb-3 text-sm text-ink">En todos los planes</h3>
+        <ul class="grid gap-x-8 gap-y-2 text-sm/[1.4] text-ink/80 | md:grid-cols-2 lg:grid-cols-3">
+          {
+            allPlans.map((item) => (
+              <li class="flex items-start gap-2">
+                <CircleCheck
+                  class="mt-0.5 size-4 flex-none"
+                  stroke-width={1.5}
+                  aria-hidden="true"
+                />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
 
-      <!-- a medida: franja oscura -->
+      <!-- a medida: franja oscura, con vía formal para empresas -->
       <div
         class="flex flex-wrap items-center justify-between gap-6 rounded-xl bg-ink/85 p-6 text-white | max-sm:p-5"
       >
@@ -175,31 +197,37 @@ const terms = [
           <h3 class="text-lg/[1.1]">{custom.name}</h3>
           <p class="text-sm/[1.4] text-white/80">{custom.description}</p>
         </div>
-        <a
-          href={whatsapp + encodeURIComponent(custom.message)}
-          target="_blank"
-          rel="noopener"
-          class="pill pill-white"
-        >
-          {custom.cta}<span class="sr-only"> (se abre WhatsApp)</span>
-        </a>
+        <div class="flex flex-col items-start gap-2 | md:items-end">
+          <a href={custom.mailto} class="pill pill-white">
+            {custom.cta}<span class="sr-only"> (por correo a {email})</span>
+          </a>
+          <a
+            href={whatsapp + encodeURIComponent(custom.message)}
+            target="_blank"
+            rel="noopener"
+            class="text-sm text-white/80 underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white"
+          >
+            {custom.secondary}<span class="sr-only"> (se abre WhatsApp)</span>
+          </a>
+        </div>
       </div>
 
-      <a
-        href={whatsapp + encodeURIComponent(help.message)}
-        target="_blank"
-        rel="noopener"
-        class="self-start px-6 text-sm/[1.4] underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink | max-sm:px-0"
-      >
-        {help.text}<span class="sr-only"> (se abre WhatsApp)</span>
-      </a>
-
-      <!-- condiciones -->
-      <div class="flex flex-col gap-2 border-t border-ink/10 px-6 pt-6 text-xs/[1.5] text-ink/70 | max-sm:px-0">
-        <h3 class="text-sm text-ink">{termsTitle}</h3>
-        <ul class="flex list-disc flex-col gap-1.5 pl-4">
-          {terms.map((term) => <li>{term}</li>)}
-        </ul>
+      <!-- ayuda y condiciones (las condiciones viven en su propia página) -->
+      <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 text-sm/[1.4] | max-sm:px-0">
+        <a
+          href={whatsapp + encodeURIComponent(help.message)}
+          target="_blank"
+          rel="noopener"
+          class="underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
+        >
+          {help.text}<span class="sr-only"> (se abre WhatsApp)</span>
+        </a>
+        <a
+          href={terms.href}
+          class="text-ink/70 underline decoration-ink/20 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+        >
+          {terms.text}
+        </a>
       </div>
     </div>
   </div>

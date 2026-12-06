@@ -6,28 +6,11 @@ const title = "Empresas que ya dejaron de preocuparse por su web.";
 const subtitle = "Esto es lo que hicimos con ellas.";
 const cases = [
   {
-    client: "RHL Real Estate",
-    industry: "Corretaje de propiedades",
-    headline: "La web trabaja sola.",
-    description:
-      "RHL Real Estate publicaba cada propiedad dos veces a mano. Automatizamos el proceso y hoy todo se publica solo. Además, reciben un informe mensual de visitas.",
-    metrics: [
-      { value: "1 vez", label: "Se publica cada propiedad (antes, dos a mano)" },
-      { value: "Mensual", label: "Informe de visitas" },
-    ],
-    plan: "Plan Negocio + desarrollo a medida",
-    domain: "rhlrealestate.cl",
-    image: {
-      src: "/assets/case_rhl.webp",
-      alt: "Sitio web de RHL Real Estate",
-    },
-  },
-  {
     client: "Lomo Alemán",
     industry: "Restaurante",
-    headline: "Ahora sí se usa la web.",
+    headline: "La carta, siempre al día en la web.",
     description:
-      "Lomo Alemán tenía web, pero no le sacaba provecho. Pusimos su carta en la web y la mantenemos siempre al día: hoy los clientes la consultan ahí. Las visitas aumentaron más de un 30%.",
+      "Lomo Alemán tenía web, pero sus clientes no la usaban. Pusimos su carta en línea y nosotros la mantenemos: hoy es ahí donde la consultan.",
     metrics: [
       { value: "+30%", label: "Visitas a la web" },
       { value: "Al día", label: "Carta en la web, siempre actualizada" },
@@ -37,6 +20,23 @@ const cases = [
     image: {
       src: "/assets/case_lomoaleman.webp",
       alt: "Sitio web de Lomo Alemán",
+    },
+  },
+  {
+    client: "RHL Real Estate",
+    industry: "Corretaje de propiedades",
+    headline: "La web trabaja sola.",
+    description:
+      "RHL Real Estate perdía horas repitiendo el mismo trabajo en cada publicación. Automatizamos el proceso para que su equipo se dedique a vender.",
+    metrics: [
+      { value: "1 vez", label: "Carga por propiedad (antes, dos a mano)" },
+      { value: "Mensual", label: "Informe de visitas" },
+    ],
+    plan: "Plan Negocio + desarrollo a medida",
+    domain: "rhlrealestate.cl",
+    image: {
+      src: "/assets/case_rhl.webp",
+      alt: "Sitio web de RHL Real Estate",
     },
   },
 ];
@@ -174,9 +174,10 @@ const total = String(cases.length).padStart(2, "0");
       const index = getIndex();
       const value = String(index + 1).padStart(2, "0");
       // solo se escribe si cambió: el lector de pantalla lo anuncia una vez
-      if (current.textContent === value) return;
-      current.textContent = value;
-      status.textContent = `Caso ${index + 1} de ${last + 1}`;
+      if (current.textContent !== value) {
+        current.textContent = value;
+        status.textContent = `Caso ${index + 1} de ${last + 1}`;
+      }
       prev.setAttribute("aria-disabled", String(index <= 0));
       next.setAttribute("aria-disabled", String(index >= last));
     };

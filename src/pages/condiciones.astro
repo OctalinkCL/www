@@ -1,0 +1,144 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const whatsapp =
+  "https://wa.me/56932393772?text=" +
+  encodeURIComponent("Hola, tengo una duda sobre las condiciones del servicio.");
+const updated = "diciembre de 2026";
+
+// frases cortas y en simple: es lo que el cliente lee antes de escribirnos
+const sections = [
+  {
+    id: "pago",
+    title: "Suscripción y pago",
+    items: [
+      "No hay pago inicial ni costo de implementación: pagas una mensualidad fija según tu plan.",
+      "La primera mensualidad se paga al empezar el trabajo. Tu web está lista en 2 a 3 semanas.",
+      "Los valores están en pesos chilenos y son fijos cada mes. Lo que no está en tu plan te lo cotizamos antes de hacerlo.",
+    ],
+  },
+  {
+    id: "termino",
+    title: "Permanencia y término",
+    items: [
+      "No hay permanencia mínima. Para terminar el servicio, avisas con 30 días de anticipación.",
+      "Al terminar, tu web sigue activa 15 días más, sin costo, para que hagas el cambio con calma.",
+    ],
+  },
+  {
+    id: "propiedad",
+    title: "Qué es tuyo",
+    items: [
+      "Tu web funciona como un arriendo con mantención incluida: mientras estés con nosotros, funciona y está al día.",
+      "Tu dirección web (dominio) está a tu nombre, y su renovación va incluida en tu plan.",
+      "Tus correos, tus textos y tus fotos son tuyos y se van contigo.",
+      "El diseño es parte del servicio. En Presencia y Negocio puedes quedarte con él: lo compras por 6 mensualidades de tu plan. En Inicio, tu web usa una plantilla Octalink; si quieres un diseño propio, puedes pasarte a Presencia.",
+    ],
+  },
+  {
+    id: "cambios",
+    title: "Cambios y mejoras",
+    items: [
+      "Cada plan incluye cambios al mes: 1 en Inicio, 2 en Presencia y 4 en Negocio.",
+      "Un cambio es modificar o agregar contenido en lo que ya existe: un texto, una foto, un precio, una promoción o un producto nuevo en tu lista.",
+      "Varios ajustes en una misma sección, pedidos juntos, cuentan como uno; por ejemplo, actualizar toda tu lista de precios. Un producto con sus variantes, como tamaños o colores, es un solo producto.",
+      "Tus datos de contacto, horarios y redes los actualizamos sin límite.",
+      "Lo nuevo, como una sección o una función, es una mejora: te la cotizamos antes de hacerla.",
+      "Los cambios no se acumulan de un mes a otro y los hacemos en 1 a 2 días hábiles.",
+    ],
+  },
+  {
+    id: "traspaso",
+    title: "Si ya tienes web o correos",
+    items: [
+      "Nos encargamos del traspaso. Antes revisamos tu caso, sin costo, para confirmar que se puede hacer.",
+      "Tus correos siguen funcionando durante el cambio. Si están en Google, Microsoft u otro proveedor, los mantenemos o los migramos, como prefieras.",
+      "Si son muchas cuentas de correo, te cotizamos la migración antes.",
+    ],
+  },
+  {
+    id: "contenido",
+    title: "Contenido y soporte",
+    items: [
+      "Nos cuentas tu negocio, por escrito o por audio, y nos mandas tus fotos. Nosotros lo ordenamos y lo adaptamos a tu web.",
+      "Si necesitas textos o fotos profesionales, te los cotizamos antes.",
+      "El soporte es por WhatsApp y siempre te responde una persona del equipo. Además, respaldamos tu web periódicamente.",
+    ],
+  },
+];
+---
+
+<Layout
+  title="Condiciones del servicio | Octalink"
+  description="Cómo trabajamos, en simple: sin pago inicial, sin permanencia mínima, qué es tuyo, qué cuenta como cambio y cómo hacemos el traspaso."
+>
+  <main id="contenido" class="tracking-[-0.01em]">
+    <article class="mx-auto max-w-170 px-5 pt-16 pb-24 | md:pt-24 md:pb-30">
+      <header class="flex flex-col gap-5 border-b border-ink/10 pb-10">
+        <a
+          href="/#planes"
+          class="self-start text-sm text-ink/70 transition-colors hover:text-ink"
+        >
+          ← Volver a los planes
+        </a>
+        <h1
+          class="text-[36px] leading-[1.05] font-medium tracking-[-0.045em] | md:text-[48px]"
+        >
+          Condiciones del servicio
+        </h1>
+        <p class="text-lg/[1.5] text-ink/70">
+          Cómo trabajamos, en simple. Al empezar, lo firmamos en un contrato de
+          servicio, sin permanencia mínima.
+        </p>
+        <p class="text-sm text-ink/70">Actualizado en {updated}.</p>
+      </header>
+
+      {
+        sections.map((section) => (
+          <section
+            id={section.id}
+            class="border-b border-ink/10 py-10"
+            aria-labelledby={`${section.id}-titulo`}
+          >
+            <h2
+              id={`${section.id}-titulo`}
+              class="mb-4 text-xl/[1.2] tracking-[-0.02em]"
+            >
+              {section.title}
+            </h2>
+            <ul class="flex list-disc flex-col gap-2.5 pl-5 text-ink/80 marker:text-ink/40">
+              {section.items.map((item) => (
+                <li class="pl-1">{item}</li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+
+      <footer class="flex flex-col gap-2 pt-10 text-sm/[1.5] text-ink/70">
+        <p>
+          Si algo de esta página no coincide con tu contrato, vale lo que dice
+          tu contrato.
+        </p>
+        <p>
+          ¿Dudas?
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener"
+            class="text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
+          >
+            Escríbenos por WhatsApp<span class="sr-only"> (se abre WhatsApp)</span>
+          </a>
+          o a
+          <a
+            href="mailto:hola@octalink.cl"
+            class="text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
+          >
+            hola@octalink.cl</a
+          >.
+        </p>
+      </footer>
+    </article>
+  </main>
+</Layout>

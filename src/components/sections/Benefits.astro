@@ -1,25 +1,25 @@
 ---
 const tag = "/ Lo que incluye";
-const title = "Lo que tu empresa espera de su web.";
-const subtitle = "Que funcione, que acompañe el crecimiento del negocio y que deje de ser una preocupación.";
+const title = "Lo que esperas de tu página web.";
+const subtitle = "Que funcione, que crezca con tu negocio y que deje de ser una preocupación.";
 
 const benefits = [
-  { key: "incluido",     title: "Todo incluido",          description: "Web, hosting, dominio, correo y soporte en una sola suscripción.", href: "#planes",        bg: "bg-[#4d473c]", dark: true },
-  { key: "soporte",      title: "Soporte directo",        description: "Nos escribes por WhatsApp y siempre te respondemos, también el fin de semana.", href: "#faq", bg: "bg-[#d5e3d8]" },
-  { key: "actualizacion",title: "Actualización continua", description: "Cambios incluidos cada mes. Tus datos de contacto y horarios, siempre al día.",            href: "#como-funciona", bg: "bg-[#dde4fe]" },
+  { key: "incluido",     title: "Todo incluido",          description: "Tu web, dominio, correo, cambios y soporte en una sola suscripción.", href: "#planes",        bg: "bg-[#4d473c]", dark: true },
+  { key: "soporte",      title: "Soporte directo",        description: "Nos escribes por WhatsApp y te responde una persona del equipo, también el fin de semana.", href: "#faq", bg: "bg-[#d5e3d8]" },
+  { key: "actualizacion",title: "Actualización continua", description: "Cambios incluidos cada mes. Tus datos de contacto, horarios y redes, siempre al día.",            href: "#como-funciona", bg: "bg-[#dde4fe]" },
   { key: "fijo",         title: "Valor mensual fijo",     description: "El mismo valor todos los meses. Lo adicional siempre se cotiza antes.",        href: "#planes",        bg: "bg-[#d8d5cb]" },
-  { key: "ataduras",     title: "Sin ataduras",           description: "Sin contrato de permanencia. Avisas con 30 días y te llevas tu dominio y tu contenido.",       href: "#faq",           bg: "bg-graphite", dark: true },
-  { key: "siempre",      title: "Tu partner tecnológico", description: "No desaparecemos después del lanzamiento: te acompañamos mientras tu negocio crece.", href: "#como-funciona", bg: "bg-[#dde3e2]" },
+  { key: "ataduras",     title: "Sin ataduras",           description: "Sin permanencia mínima. Avisas con 30 días y te llevas tu dominio y tu contenido.",       href: "#faq",           bg: "bg-graphite", dark: true },
+  { key: "siempre",      title: "Un equipo que se queda contigo", description: "No desaparecemos después del lanzamiento: seguimos contigo mientras tu negocio crece.", href: "#como-funciona", bg: "bg-[#dde3e2]" },
 ];
 const arrowPath = "M4.3125 10.3535H16.3901M16.3901 10.3535L11.214 15.5296M16.3901 10.3535L11.214 5.17737";
 const check = "M5 12l5 5l10 -10";
 const card = "shadow-[0_1px_2px_rgba(26,28,33,0.06),0_4px_10px_rgba(26,28,33,0.05)]";
 ---
 
-<!-- en escritorio, si cabe en la ventana, la sección se ancla y el scroll vertical
-     mueve el carrusel (data-pinned lo pone el script) -->
-<section id="beneficios" class="group/benefits overflow-x-clip" data-benefits>
-  <div class="container mx-auto px-5 py-20 | md:py-24 lg:max-w-330 lg:px-8 lg:py-30 min-[1400px]:px-0 group-data-pinned/benefits:sticky group-data-pinned/benefits:top-13 group-data-pinned/benefits:flex group-data-pinned/benefits:flex-col group-data-pinned/benefits:justify-center group-data-pinned/benefits:py-0!" data-benefits-inner>
+<!-- carrusel horizontal en todos los tamaños: se desliza con el dedo, la rueda
+     o las flechas; la página nunca se ancla -->
+<section id="beneficios" class="overflow-x-clip" data-benefits>
+  <div class="container mx-auto px-5 py-20 | md:py-24 lg:max-w-330 lg:px-8 lg:py-30 min-[1400px]:px-0" data-benefits-inner>
     <div class="mb-8 | md:mb-12 lg:mb-16" data-reveal>
       <div class="mb-4 text-sm text-ink/70">{tag}</div>
       <h2 class="text-2xl/[1.1] tracking-[-0.02em] | md:text-[32px]">
@@ -30,16 +30,15 @@ const card = "shadow-[0_1px_2px_rgba(26,28,33,0.06),0_4px_10px_rgba(26,28,33,0.0
 
     <ul
       data-benefits-track
-      class="flex flex-col gap-5 | md:mx-[calc(50%-50vw)] md:-my-3 md:flex-row md:snap-x md:snap-mandatory md:overflow-x-auto md:overscroll-x-contain md:px-[var(--bleed,calc(50vw-50%))] md:py-3 md:scroll-px-[var(--bleed,0px)] md:[scrollbar-width:none] md:[&::-webkit-scrollbar]:hidden group-data-pinned/benefits:overflow-x-hidden! group-data-pinned/benefits:snap-none!"
+      class="mx-[calc(50%-50vw)] -my-3 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-[var(--bleed,calc(50vw-50%))] py-3 scroll-px-[var(--bleed,0px)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden | md:gap-5"
     >
       {benefits.map((b) => (
-        <li class="md:h-[var(--card-h,32.75rem)] md:w-96 md:shrink-0 md:snap-start" data-reveal>
+        <li class="h-140 w-[min(85vw,24rem)] shrink-0 snap-start | sm:h-131 md:w-96" data-reveal>
           <a
             href={b.href}
             class:list={[
-              "group/card relative isolate block size-full overflow-hidden max-md:min-h-130 rounded-xl p-10 transition-transform | max-sm:p-6 md:hover:scale-101",
+              "group/card relative isolate block size-full overflow-hidden rounded-xl p-10 transition-transform | max-sm:p-6 md:hover:scale-101",
               b.dark && "text-white",
-              b.key === "soporte" && "max-sm:min-h-140",
             ]}
           >
             <div class="mb-2"><h3 class="text-lg/[1.1] tracking-[-0.02em]">{b.title}</h3></div>
@@ -60,7 +59,7 @@ const card = "shadow-[0_1px_2px_rgba(26,28,33,0.06),0_4px_10px_rgba(26,28,33,0.0
                     <div class="flex min-h-[94px] flex-col justify-between gap-4 rounded-[12px] bg-white p-[11px] text-[13px] text-ink">
                       <div class="flex flex-wrap items-center gap-2">
                         <span class="inline-flex h-[17px] items-center rounded-[4.6px] bg-ink/6 px-1.5 text-[11px] font-medium" data-anim="pop" style="--d: 400ms">Tu suscripción</span>
-                        <span class="text-ink/35" data-anim="in" style="--d: 600ms">Web, hosting, dominio, correo y soporte</span>
+                        <span class="text-ink/35" data-anim="in" style="--d: 600ms">Web, dominio, correo y soporte</span>
                       </div>
                       <div class="flex items-center gap-1">
                         <span class="flex size-[21.5px] items-center justify-center rounded-full border-[0.77px] border-black/10 text-black/55"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="size-3"><path d="M12 5v14M5 12h14" /></svg></span>
@@ -116,14 +115,14 @@ const card = "shadow-[0_1px_2px_rgba(26,28,33,0.06),0_4px_10px_rgba(26,28,33,0.0
               {b.key === "fijo" && (
                 <div class="mb-10 flex flex-col items-center gap-5 px-10 text-ink | max-sm:mb-8 max-sm:px-6">
                   <div class="flex flex-col items-center" data-anim="in" style="--d: 400ms">
-                    <span class="text-[30px] leading-none font-medium tabular-nums">$129.000</span>
-                    <span class="mt-1.5 text-xs text-ink/55">Plan Presencia · al mes</span>
+                    <span class="text-[30px] leading-none font-medium tabular-nums">$69.000</span>
+                    <span class="mt-1.5 text-xs text-ink/55">Plan Inicio · al mes</span>
                   </div>
                   <div class={`w-full rounded-xl bg-white p-1.5 text-[13px] ${card}`}>
                     {["Enero", "Febrero", "Marzo", "Abril"].map((month, index) => (
                       <div class="flex items-center gap-2.5 rounded-lg px-2.5 py-2" data-anim="in" style={`--d: ${800 + index * 180}ms`}>
                         <span class="min-w-0 flex-1 truncate">{month}</span>
-                        <span class="tabular-nums">$129.000</span>
+                        <span class="tabular-nums">$69.000</span>
                       </div>
                     ))}
                   </div>
@@ -133,7 +132,7 @@ const card = "shadow-[0_1px_2px_rgba(26,28,33,0.06),0_4px_10px_rgba(26,28,33,0.0
               {b.key === "ataduras" && (
                 <div class="absolute inset-x-10 top-60 bottom-0 overflow-hidden rounded-t-2xl bg-[#1c1d21] p-6 text-[13px] leading-snug text-white | max-sm:inset-x-6 max-sm:p-5">
                   <p class="rounded-xl bg-white/7 px-3.5 py-2.5 text-white/90" data-anim="in" style="--d: 400ms">Quiero cancelar mi suscripción.</p>
-                  <div class="mt-4 text-white/45" data-anim="in" style="--d: 900ms">Sin contrato de permanencia</div>
+                  <div class="mt-4 text-white/45" data-anim="in" style="--d: 900ms">Sin permanencia mínima</div>
                   {["Aviso con 30 días de anticipación", "Tu dominio sigue siendo tuyo", "Te llevas tu contenido"].map((line, index) => (
                     <div class="mt-2 flex items-center gap-2 text-white/85" data-anim="in" style={`--d: ${1200 + index * 250}ms`}>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 flex-none text-[#3dd68c]"><path d={check} /></svg>
@@ -146,7 +145,7 @@ const card = "shadow-[0_1px_2px_rgba(26,28,33,0.06),0_4px_10px_rgba(26,28,33,0.0
               {b.key === "siempre" && (
                 <div class="mb-22 flex justify-center | max-sm:mb-10">
                   <ol class="flex w-56 flex-col text-[13px] text-[#52575B]">
-                    {["Diagnóstico", "Diseño y desarrollo", "Lanzamiento"].map((step, index) => (
+                    {["Conversamos", "Diseño y desarrollo", "Lanzamiento"].map((step, index) => (
                       <li data-anim="in" style={`--d: ${400 + index * 300}ms`} class="relative flex items-center gap-3.5 pb-6 before:absolute before:top-6 before:bottom-1 before:left-[9px] before:w-[2px] before:rounded-full before:bg-[#52575B]">
                         <span class="flex size-5 flex-none items-center justify-center rounded-full bg-[#52575B] text-white">
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="size-3"><path d={check} /></svg>
@@ -169,7 +168,7 @@ const card = "shadow-[0_1px_2px_rgba(26,28,33,0.06),0_4px_10px_rgba(26,28,33,0.0
       ))}
     </ul>
 
-    <div class="mt-8 flex items-center justify-end gap-3 | max-md:hidden" data-benefits-controls>
+    <div class="mt-6 flex items-center justify-end gap-3 | md:mt-8" data-benefits-controls>
       <button type="button" data-benefits-prev aria-label="Anterior" aria-disabled="true"
         class="flex size-10 cursor-pointer items-center justify-center rounded-full bg-ink/4 transition-[color,background-color] duration-200 hover:bg-ink/10 aria-disabled:cursor-default aria-disabled:text-ink/35 aria-disabled:hover:bg-ink/4">
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M11.25 4.5L6.75 9L11.25 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -184,32 +183,13 @@ const card = "shadow-[0_1px_2px_rgba(26,28,33,0.06),0_4px_10px_rgba(26,28,33,0.0
 
 <script>
   // Carrusel: scroll-snap nativo, una tarjeta por clic, botones desactivados en
-  // los extremos. En escritorio, si la sección cabe en la ventana, se ancla
-  // (sticky) y el scroll vertical de la página mueve el carrusel; al terminar,
-  // la página sigue bajando. Funciona igual al subir.
-  const HEADER = 52; // alto del header fijo (h-13)
-  const BREATHING = 48; // aire arriba y abajo cuando está anclada
-  const MIN_BREATHING = 16; // aire mínimo en ventanas bajas
-  const CARD = 524; // alto normal de las tarjetas (h-131)
-  const MIN_CARD = 400; // las tarjetas se achican hasta aquí para que la sección quepa
-
-  // Alto visible real (svh): el mismo valor para el CSS y para el cálculo,
-  // para que no haya zonas muertas en tablets donde innerHeight ≠ svh
-  const probe = document.createElement("div");
-  probe.setAttribute("aria-hidden", "true");
-  probe.style.cssText =
-    "position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none";
-  document.body.append(probe);
-
+  // los extremos
   document.querySelectorAll<HTMLElement>("[data-benefits]").forEach((root) => {
     const inner = root.querySelector<HTMLElement>("[data-benefits-inner]")!;
     const track = root.querySelector<HTMLElement>("[data-benefits-track]")!;
     const prev = root.querySelector<HTMLButtonElement>("[data-benefits-prev]")!;
     const next = root.querySelector<HTMLButtonElement>("[data-benefits-next]")!;
-    const desktop = window.matchMedia("(min-width: 48rem)");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let pinned = false;
-    let distance = 0;
 
     // El carrusel ocupa todo el ancho: el margen izquierdo del contenedor se usa
     // como padding y scroll-padding para que la primera tarjeta quede alineada
@@ -221,59 +201,8 @@ const card = "shadow-[0_1px_2px_rgba(26,28,33,0.06),0_4px_10px_rgba(26,28,33,0.0
         parseFloat(getComputedStyle(inner).paddingLeft) -
         track.getBoundingClientRect().left;
       track.style.setProperty("--bleed", `${left}px`);
-    };
-
-    // alto del contenido (título + carrusel + flechas), con sus márgenes
-    const contentHeight = () =>
-      Array.from(inner.children).reduce((sum, el) => {
-        const style = getComputedStyle(el);
-        return (
-          sum +
-          el.getBoundingClientRect().height +
-          parseFloat(style.marginTop) +
-          parseFloat(style.marginBottom)
-        );
-      }, 0);
-
-    const layout = () => {
-      measure();
-      const available = probe.offsetHeight - HEADER;
-      // en ventanas bajas las tarjetas se achican para que todo quepa anclado;
-      // solo si ni así cabe, queda como carrusel normal
-      root.style.removeProperty("--card-h");
-      let cardHeight = CARD;
-      const content = contentHeight();
-      if (content + BREATHING * 2 > available) {
-        cardHeight = Math.max(MIN_CARD, CARD - (content + BREATHING * 2 - available));
-      }
-      pinned =
-        desktop.matches &&
-        !reduce.matches &&
-        content - (CARD - cardHeight) + MIN_BREATHING * 2 <= available;
-      if (pinned && cardHeight < CARD) root.style.setProperty("--card-h", `${cardHeight}px`);
-      root.toggleAttribute("data-pinned", pinned);
-      distance = Math.max(0, track.scrollWidth - track.clientWidth);
-      // la sección dura lo que la ventana + el recorrido horizontal
-      inner.style.height = pinned ? `${available}px` : "";
-      root.style.height = pinned ? `${available + distance}px` : "";
-      sync();
       update();
     };
-
-    // posición vertical dentro de la sección → desplazamiento horizontal
-    const sectionTop = () => root.getBoundingClientRect().top + window.scrollY;
-    const sync = () => {
-      if (!pinned || !distance) return;
-      const top = root.getBoundingClientRect().top;
-      const progress = Math.min(1, Math.max(0, (HEADER - top) / distance));
-      track.scrollLeft = progress * distance;
-    };
-    // posición de la página que deja el carrusel en `left`
-    const scrollToLeft = (left: number, behavior: ScrollBehavior) =>
-      window.scrollTo({
-        top: sectionTop() - HEADER + Math.min(distance, Math.max(0, left)),
-        behavior,
-      });
 
     const step = () => {
       const first = track.firstElementChild as HTMLElement | null;
@@ -289,46 +218,27 @@ const card = "shadow-[0_1px_2px_rgba(26,28,33,0.06),0_4px_10px_rgba(26,28,33,0.0
     };
     // a la tarjeta anterior/siguiente (posición absoluta, sin quedar a medias)
     const go = (dir: number) => {
-      const behavior = reduce.matches ? "auto" : "smooth";
       const size = step();
       if (!size) return;
       const index = Math.round(track.scrollLeft / size) + dir;
-      if (pinned) scrollToLeft(index * size, behavior);
-      else track.scrollTo({ left: index * size, behavior });
+      track.scrollTo({ left: index * size, behavior: reduce.matches ? "auto" : "smooth" });
     };
 
     prev.addEventListener("click", () => prev.getAttribute("aria-disabled") !== "true" && go(-1));
     next.addEventListener("click", () => next.getAttribute("aria-disabled") !== "true" && go(1));
     track.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("scroll", sync, { passive: true });
 
-    // anclada: al recorrer con Tab, la página baja hasta la tarjeta con foco
-    // (si no, el navegador movería solo el carrusel y el scroll lo devolvería)
-    track.addEventListener("focusin", (event) => {
-      if (!pinned) return;
-      const card = (event.target as HTMLElement).closest("li");
-      if (!card) return;
-      const index = Array.from(track.children).indexOf(card);
-      scrollToLeft(index * step(), "instant");
-      requestAnimationFrame(sync);
-    });
-
-    // solo se recalcula si cambia el ancho o el alto visible real: en tablets
-    // la barra del navegador dispara resize y no debe mover la página
+    // solo se recalcula si cambia el ancho: en móvil la barra del navegador
+    // dispara resize al hacer scroll
     let lastWidth = 0;
-    let lastHeight = 0;
     const onResize = () => {
       const width = document.documentElement.clientWidth;
-      const height = probe.offsetHeight;
-      if (width === lastWidth && height === lastHeight) return;
+      if (width === lastWidth) return;
       lastWidth = width;
-      lastHeight = height;
-      layout();
+      measure();
     };
     window.addEventListener("resize", onResize);
-    window.addEventListener("load", layout);
-    desktop.addEventListener("change", layout);
-    reduce.addEventListener("change", layout);
+    window.addEventListener("load", measure);
     onResize();
   });
 </script>

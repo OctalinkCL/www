@@ -2,18 +2,24 @@
 const tag = "/ El problema";
 const title = "Tener web es fácil. Lo difícil es que alguien se haga cargo.";
 const intro =
-  "Ya sea que hoy vendas solo por redes sociales o tengas una web que nadie cuida, las preguntas son las mismas.";
+  "Si vendes por redes, respondes lo mismo todos los días. Si ya tienes web, nadie la cuida. En los dos casos falta lo mismo: alguien que se haga cargo.";
 const items = [
+  {
+    key: "responde",
+    title: "¿Quién responde?",
+    description: "Contestas cien veces lo mismo por WhatsApp: precios, horarios y dónde estás.",
+    bg: "bg-[#e2e2e2]",
+  },
   {
     key: "ayuda",
     title: "¿Quién ayuda?",
     description: "Nadie contesta cuando algo falla el fin de semana.",
-    bg: "bg-[#e2e2e2]",
+    bg: "bg-white",
   },
   {
     key: "gestiona",
     title: "¿Quién gestiona?",
-    description: "Hosting, dominio, correo y diseño, cada uno con un proveedor distinto.",
+    description: "Hosting, dominio y correo, cada uno con un proveedor distinto.",
     bg: "bg-white",
   },
   {
@@ -25,6 +31,11 @@ const items = [
 ];
 
 // maquetas ilustrativas (no son datos reales)
+const questions = [
+  { time: "10:12", text: "Hola, ¿cuánto sale?" },
+  { time: "10:40", text: "¿Atienden el domingo?" },
+  { time: "11:05", text: "¿Dónde están ubicados?" },
+];
 const messages = [
   { time: "Sáb 22:14", text: "Hola, la web no carga." },
   { time: "Dom 10:02", text: "¿Alguien me puede ayudar?" },
@@ -54,12 +65,12 @@ const shadow =
       <p class="mt-6 max-w-160 text-lg/[1.4] text-ink/70">{intro}</p>
     </div>
 
-    <ul class="grid grid-cols-1 gap-5 | lg:grid-cols-3">
+    <ul class="grid grid-cols-1 gap-5 | md:grid-cols-2">
       {
         items.map((item) => (
           <li
             class:list={[
-              "flex min-h-120 flex-col overflow-hidden rounded-xl px-10 pt-10 | max-md:px-6 max-md:pt-6 lg:min-h-130",
+              "flex flex-col overflow-hidden rounded-xl px-10 pt-10 | max-md:px-6 max-md:pt-6 md:min-h-120",
               item.bg,
             ]}
             data-reveal
@@ -73,6 +84,39 @@ const shadow =
               aria-hidden="true"
               class="mt-auto text-[13px] leading-snug tracking-[-0.005em]"
             >
+              {item.key === "responde" && (
+                <div
+                  class={`-mr-10 rounded-tl-2xl border-t border-l border-ink/8 bg-white p-5 pr-10 mask-b-from-75% | max-md:-mr-6 max-md:pr-6 ${shadow}`}
+                >
+                  <div class="mb-4 flex items-center justify-between">
+                    <span class="font-medium">Tu negocio</span>
+                    <span
+                      class="rounded-full bg-[#30a46c] px-2 py-0.5 text-[11px] text-white"
+                      data-anim="pop"
+                      style="--d: 2400ms"
+                    >
+                      23 sin leer
+                    </span>
+                  </div>
+                  <div class="flex flex-col gap-3 pb-8">
+                    {questions.map((message, index) => (
+                      <div
+                        class="flex flex-col items-start gap-1"
+                        data-anim="in"
+                        style={`--d: ${500 + index * 600}ms`}
+                      >
+                        <span class="pl-1 text-[11px] text-ink/40">
+                          Cliente · {message.time}
+                        </span>
+                        <p class="max-w-60 rounded-2xl rounded-tl-md border border-ink/8 bg-ink/3 px-3.5 py-2.5">
+                          {message.text}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {item.key === "ayuda" && (
                 <div
                   class={`-mr-10 rounded-tl-2xl border-t border-l border-ink/8 bg-white p-5 pr-10 mask-b-from-75% | max-md:-mr-6 max-md:pr-6 ${shadow}`}

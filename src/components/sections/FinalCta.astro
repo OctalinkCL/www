@@ -2,7 +2,9 @@
 const tag = "/ Hablemos";
 const title = "Nosotros nos encargamos de la tecnología.";
 const subtitle = "Tú de tu negocio.";
-const note = "Siempre te respondemos. Si prefieres, coordinamos una llamada de 15 minutos, sin compromiso.";
+// sin nombres propios: lo que importa es que responde una persona del equipo
+const note =
+  "Al otro lado siempre hay una persona de nuestro equipo, que conoce tu negocio. Si prefieres, coordinamos una llamada de 15 minutos, sin compromiso.";
 const actions = {
   primary: {
     text: "Escríbenos por WhatsApp",
@@ -46,7 +48,12 @@ const actions = {
           {actions.secondary.text}
         </a>
       </div>
-      <p class="text-sm text-ink/75" data-reveal>{note}</p>
+      <div class="flex flex-col gap-1 text-sm text-ink/75" data-reveal>
+        <p>{note}</p>
+        <p>
+          ¿Prefieres correo? <a href="mailto:hola@octalink.cl" class="underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink">hola@octalink.cl</a>
+        </p>
+      </div>
     </div>
   </div>
 </section>
