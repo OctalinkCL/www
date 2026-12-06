@@ -3,64 +3,89 @@ import { CircleCheck } from "@lucide/astro";
 
 const whatsapp = "https://wa.me/56932393772?text=";
 const tag = "/ Planes y precios";
-const title = "Simple y transparente.";
-const subtitle = "Sin sorpresas.";
+const title = "Planes de página web para pymes.";
+const subtitle = "Precio fijo, sin sorpresas.";
 const description =
-  "Dos planes de sitio web para pymes. Web, hosting, dominio, correo y soporte en una sola suscripción — sin cobros extra.";
-const note = "Valores en pesos chilenos, fijos cada mes";
+  "Tu web, hosting, dominio, correo, cambios y soporte en una sola suscripción mensual. Sin cobros extra.";
 const featuredLabel = "Recomendado";
 const plans = [
+  {
+    name: "Inicio",
+    price: "$69.000",
+    period: "al mes",
+    description:
+      "Para negocios que quieren estar en internet con lo esencial, sin complicarse.",
+    featured: false,
+    features: [
+      "Una página con la información de tu negocio",
+      "Diseño sobre plantilla Octalink, adaptada a tu marca",
+      "Dominio .cl, hosting y certificado de seguridad (SSL)",
+      "1 correo con tu dominio",
+      "1 cambio al mes",
+      "Soporte por WhatsApp, siempre disponible",
+    ],
+    cta: "Quiero Inicio",
+    message: "Hola, quiero el plan Inicio.",
+  },
   {
     name: "Presencia",
     price: "$129.000",
     period: "al mes",
     description:
-      "Para empresas que necesitan estar en internet de forma profesional, sin complicarse.",
+      "Para pymes que necesitan una web profesional, diseñada a su medida.",
     featured: false,
     features: [
-      "Hasta 4 páginas web",
-      "Dominio .cl + Hosting + SSL",
-      "1 correo corporativo",
-      "Soporte por WhatsApp — respuesta en menos de 48 h",
+      "Diseño a medida de tu sitio",
+      "Hasta 4 páginas",
+      "Dominio .cl, hosting y certificado de seguridad (SSL)",
+      "2 correos con tu dominio",
+      "2 cambios al mes",
+      "Soporte por WhatsApp, siempre disponible",
     ],
-    cta: "Elegir Presencia",
-    message: "Hola, quiero elegir el Plan Presencia.",
+    cta: "Quiero Presencia",
+    message: "Hola, quiero el plan Presencia.",
   },
   {
     name: "Negocio",
     price: "$199.000",
     period: "al mes",
     description:
-      "Para empresas que muestran sus productos o servicios en la web y necesitan más páginas, correos y respuesta más rápida.",
+      "Para empresas que venden con su web y quieren saber qué funciona.",
     featured: true,
     features: [
       "Todo lo del plan Presencia",
-      "Hasta 8 páginas web",
-      "Hasta 3 correos corporativos",
-      "Galería, catálogo y estadísticas",
-      "Soporte por WhatsApp — respuesta en menos de 24 h",
+      "Hasta 8 páginas",
+      "5 correos con tu dominio",
+      "4 cambios al mes",
+      "Catálogo y galería para mostrar lo que vendes",
+      "Estadísticas e informe mensual de visitas",
+      "Soporte por WhatsApp con prioridad",
     ],
-    cta: "Elegir Negocio",
-    message: "Hola, quiero elegir el Plan Negocio.",
+    cta: "Quiero Negocio",
+    message: "Hola, quiero el plan Negocio.",
   },
 ];
+const allPlans =
+  "En todos los planes: tus datos de contacto, horarios y redes, siempre al día y sin límite.";
 const custom = {
   name: "A medida",
   description:
-    "¿Necesitas más páginas, integraciones o algo distinto? Armamos un plan a la medida de tu empresa.",
-  cta: "Cotizar a medida",
+    "¿Necesitas integraciones, automatizaciones o algo distinto? Armamos un plan a la medida de tu empresa.",
+  cta: "Cotiza a medida",
   message: "Hola, quiero cotizar un plan a medida.",
 };
-const call = {
-  title: "¿No sabes cuál elegir?",
-  description:
-    "Agenda una llamada de 15 minutos. Nos presentamos, entendemos tu negocio y te decimos si podemos ayudarte.",
-  cta: "Agendar llamada",
-  message: "Hola, quiero agendar una llamada de 15 minutos.",
+const help = {
+  text: "¿No sabes cuál elegir? Escríbenos y te ayudamos a decidir.",
+  message: "Hola, no sé qué plan elegir. ¿Me ayudan?",
 };
+const termsTitle = "Condiciones claras";
 const terms = [
-  "Sin contrato de permanencia — 30 días de aviso para cancelar. Al cancelar, te llevas tu dominio y contenido.",
-  "Los planes Presencia y Negocio no tienen costo de implementación. Los proyectos a medida (integraciones, sistemas o funcionalidades avanzadas) se cotizan aparte según el alcance.",
+  "Sin contrato de permanencia: avisas con 30 días de anticipación.",
+  "Sin costo de implementación en los planes Inicio, Presencia y Negocio. Los proyectos a medida se cotizan según su alcance.",
+  "Un cambio es modificar algo que ya existe en tu web: un texto, una foto, un precio o una promoción. Lo nuevo (una página, una sección o una funcionalidad) es una mejora y se cotiza aparte. Los cambios no se acumulan de un mes a otro y los hacemos en 1 a 2 días hábiles.",
+  "Al cancelar te llevas tu dominio y tu contenido. El diseño es parte del servicio: en los planes Presencia y Negocio puedes comprarlo por el valor de 6 mensualidades de tu plan.",
+  "Los textos y las fotos los pones tú. Si lo necesitas, te ayudamos con redacción y fotografía como servicio adicional.",
+  "Valores en pesos chilenos, fijos cada mes.",
 ];
 ---
 
@@ -70,34 +95,16 @@ const terms = [
   >
     <!-- encabezado -->
     <div class="mb-8 flex max-w-225 flex-col gap-6 | md:mb-12 lg:mb-16" data-reveal>
-      <div class="text-sm text-ink/60">{tag}</div>
+      <div class="text-sm text-ink/70">{tag}</div>
       <h2
         class="text-[36px] leading-[1.05] font-medium tracking-[-0.045em] text-balance | md:text-[48px]"
       >
-        {title} <span class="text-ink/40">{subtitle}</span>
+        {title} <span class="text-ink/55">{subtitle}</span>
       </h2>
-      <p class="max-w-160 text-lg/[1.4] text-ink/55">{description}</p>
+      <p class="max-w-160 text-lg/[1.4] text-ink/70">{description}</p>
     </div>
 
-    <div class="flex flex-col gap-8 rounded-md bg-[#eee] p-8 | max-sm:p-5" data-reveal>
-      <!-- llamada -->
-      <div
-        class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-ink/6 bg-white/40 px-6 py-4 | max-sm:px-5"
-      >
-        <div class="flex flex-col gap-1">
-          <h3 class="text-base/[1.4]">{call.title}</h3>
-          <p class="max-w-160 text-sm/[1.4] opacity-55">{call.description}</p>
-        </div>
-        <a
-          href={whatsapp + encodeURIComponent(call.message)}
-          target="_blank"
-          rel="noopener"
-          class="pill pill-outline"
-        >
-          {call.cta}
-        </a>
-      </div>
-
+    <div class="flex flex-col gap-6 rounded-md bg-[#eee] p-8 | max-sm:p-5" data-reveal>
       <!-- planes: subgrid para alinear las filas entre tarjetas -->
       <ul class="grid grid-cols-1 gap-3 | md:grid-cols-2 lg:grid-cols-3">
         {
@@ -119,21 +126,25 @@ const terms = [
                     </span>
                   )}
                 </div>
-                <p class="mt-1 text-sm/[1.4] opacity-55">{plan.description}</p>
+                <p class="mt-1 text-sm/[1.4] text-ink/70">{plan.description}</p>
               </div>
 
               <div class="flex flex-col gap-1.5">
                 <div class="text-2xl/[1.1] tracking-[-0.02em] | md:text-[32px]">
                   {plan.price}
                 </div>
-                <p class="text-xs opacity-55">{plan.period}</p>
+                <p class="text-xs text-ink/70">{plan.period}</p>
               </div>
 
               <ul class="flex flex-col gap-2 self-start">
                 {plan.features.map((feature) => (
                   <li class="flex items-start gap-2">
-                    <CircleCheck class="mt-0.5 size-4 flex-none" stroke-width={1.5} />
-                    <span class="text-sm/[1.4] opacity-75">{feature}</span>
+                    <CircleCheck
+                      class="mt-0.5 size-4 flex-none"
+                      stroke-width={1.5}
+                      aria-hidden="true"
+                    />
+                    <span class="text-sm/[1.4] text-ink/80">{feature}</span>
                   </li>
                 ))}
               </ul>
@@ -152,29 +163,43 @@ const terms = [
             </li>
           ))
         }
-
-        <!-- a medida: tarjeta oscura -->
-        <li
-          class="row-span-4 grid grid-rows-subgrid gap-8 rounded-xl bg-ink/80 max-md:row-span-3 p-6 text-white | max-sm:p-5"
-        >
-          <h3 class="text-lg/[1.1]">{custom.name}</h3>
-          <p class="text-sm/[1.4] opacity-75">{custom.description}</p>
-          <div class="max-md:hidden"></div>
-          <a
-            href={whatsapp + encodeURIComponent(custom.message)}
-            target="_blank"
-            rel="noopener"
-            class="pill pill-white self-end"
-          >
-            {custom.cta}
-          </a>
-        </li>
       </ul>
 
+      <p class="px-6 text-sm/[1.4] text-ink/80 | max-sm:px-0">{allPlans}</p>
+
+      <!-- a medida: franja oscura -->
+      <div
+        class="flex flex-wrap items-center justify-between gap-6 rounded-xl bg-ink/85 p-6 text-white | max-sm:p-5"
+      >
+        <div class="flex max-w-160 flex-col gap-1">
+          <h3 class="text-lg/[1.1]">{custom.name}</h3>
+          <p class="text-sm/[1.4] text-white/80">{custom.description}</p>
+        </div>
+        <a
+          href={whatsapp + encodeURIComponent(custom.message)}
+          target="_blank"
+          rel="noopener"
+          class="pill pill-white"
+        >
+          {custom.cta}
+        </a>
+      </div>
+
+      <a
+        href={whatsapp + encodeURIComponent(help.message)}
+        target="_blank"
+        rel="noopener"
+        class="self-start px-6 text-sm/[1.4] underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink | max-sm:px-0"
+      >
+        {help.text}
+      </a>
+
       <!-- condiciones -->
-      <div class="flex flex-col gap-2 px-6 text-xs/[1.5] opacity-55 | max-sm:px-0">
-        <p>{note}.</p>
-        {terms.map((term) => <p>{term}</p>)}
+      <div class="flex flex-col gap-2 border-t border-ink/10 px-6 pt-6 text-xs/[1.5] text-ink/70 | max-sm:px-0">
+        <h3 class="text-sm text-ink">{termsTitle}</h3>
+        <ul class="flex list-disc flex-col gap-1.5 pl-4">
+          {terms.map((term) => <li>{term}</li>)}
+        </ul>
       </div>
     </div>
   </div>

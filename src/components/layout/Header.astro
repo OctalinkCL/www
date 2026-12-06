@@ -1,31 +1,31 @@
 ---
 import Logo from "../Logo.astro";
 
+// en móvil no hay menú: la página es corta y se recorre con scroll
 const items = [
-  { href: "#", label: "Inicio" },
-  { href: "#como-funciona", label: "Cómo" },
+  { href: "#como-funciona", label: "Cómo funciona" },
   { href: "#casos", label: "Casos" },
   { href: "#planes", label: "Planes" },
   { href: "#faq", label: "FAQ" },
 ];
 
 const cta = {
-  text: "Iniciar proyecto",
-  mobileText: "Hablemos",
+  text: "Escríbenos",
+  mobileText: "WhatsApp",
   href:
     "https://wa.me/56932393772?text=" +
-    encodeURIComponent("Hola, quiero iniciar un proyecto con Octalink."),
+    encodeURIComponent("Hola, quiero saber más sobre Octalink."),
 };
 
 const announcement = {
-  text: "Web, hosting, dominio .cl, correo y soporte por un valor mensual fijo.",
+  text: "Tu web lista en 2 a 3 semanas, sin contrato de permanencia.",
   link: { href: "#planes", label: "Ver planes" },
 };
 ---
 
 <header
   id="site-header"
-  class="group fixed inset-x-0 top-0 z-50 bg-smoke text-ink tracking-[-0.01em]"
+  class="fixed inset-x-0 top-0 z-50 bg-smoke text-ink tracking-[-0.01em]"
 >
   <!-- barra principal -->
   <div
@@ -33,7 +33,7 @@ const announcement = {
   >
     <div class="h-full flex items-center gap-7">
       <!-- logo -->
-      <a href="/" aria-label="Octalink" class="flex items-center">
+      <a href="/" aria-label="Octalink, inicio" class="flex items-center">
         <Logo class="h-[23px] w-auto" />
       </a>
 
@@ -55,62 +55,17 @@ const announcement = {
       </nav>
     </div>
 
-    <!-- acciones -->
-    <div class="flex items-center gap-2">
-      <a
-        href={cta.href}
-        target="_blank"
-        rel="noopener"
-        class="border border-transparent px-3 py-1.5 text-sm/[21px] transition-opacity hover:opacity-55 lg:hidden"
-      >
-        {cta.mobileText}
-      </a>
-      <a
-        href={cta.href}
-        target="_blank"
-        rel="noopener"
-        class="hidden items-center rounded-full border border-transparent bg-ink px-3 py-1.5 text-sm/[21px] text-white outline-2 outline-transparent transition-all duration-250 hover:bg-graphite hover:outline-graphite/50 lg:inline-flex"
-      >
-        {cta.text}
-      </a>
-      <button
-        type="button"
-        data-menu-toggle
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        class="px-3 py-1.5 text-sm/[21px] transition-opacity hover:opacity-55 lg:hidden"
-      >
-        <span class="group-[.open]:hidden">Menú</span>
-        <span class="hidden group-[.open]:inline">Cerrar</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- menú móvil -->
-  <div
-    id="mobile-menu"
-    class="fixed inset-x-0 top-13 h-[calc(100dvh-3.25rem)] bg-smoke hidden group-[.open]:block lg:hidden!"
-  >
-    <nav
-      aria-label="Principal"
-      class="h-full px-5 pt-10 overflow-y-auto"
+    <!-- acción: un solo destino, WhatsApp -->
+    <a
+      href={cta.href}
+      target="_blank"
+      rel="noopener"
+      class="inline-flex items-center rounded-full bg-ink px-3 py-1.5 text-sm/[21px] text-white transition-all duration-250 hover:bg-graphite hover:outline-2 hover:outline-graphite/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
     >
-      <ul class="flex flex-col gap-3">
-        {
-          items.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                data-menu-link
-                class="block w-full py-1.5 text-2xl/[1.5] transition-opacity hover:opacity-55"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+      <span class="lg:hidden">{cta.mobileText}</span>
+      <span class="max-lg:hidden">{cta.text}</span>
+      <span class="sr-only"> (se abre WhatsApp)</span>
+    </a>
   </div>
 </header>
 
@@ -119,8 +74,8 @@ const announcement = {
   href={announcement.link.href}
   class="mt-13 flex h-10 items-center justify-center gap-2 bg-[#e9e9ea] text-sm/[1.4] tracking-[-0.01em] text-graphite transition-colors hover:bg-[#e5e5e6] | max-md:h-auto max-md:flex-col max-md:items-start max-md:px-5 max-md:py-4"
 >
-  <span class="opacity-75">{announcement.text}</span>
-  <span class="inline-flex items-center gap-1 opacity-55">
+  <span>{announcement.text}</span>
+  <span class="inline-flex items-center gap-1 text-ink/70">
     {announcement.link.label}
     <svg
       class="size-4"
@@ -136,31 +91,3 @@ const announcement = {
     </svg>
   </span>
 </a>
-
-<script>
-  const header = document.getElementById("site-header");
-  const toggle = header?.querySelector<HTMLButtonElement>("[data-menu-toggle]");
-
-  // Menú móvil
-  const setOpen = (open: boolean) => {
-    header?.classList.toggle("open", open);
-    toggle?.setAttribute("aria-expanded", String(open));
-    document.documentElement.style.overflow = open ? "hidden" : "";
-  };
-
-  toggle?.addEventListener("click", () =>
-    setOpen(!header?.classList.contains("open")),
-  );
-  header
-    ?.querySelectorAll("[data-menu-link]")
-    .forEach((link) => link.addEventListener("click", () => setOpen(false)));
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && header?.classList.contains("open")) {
-      setOpen(false);
-      toggle?.focus();
-    }
-  });
-  window
-    .matchMedia("(min-width: 64rem)")
-    .addEventListener("change", (event) => event.matches && setOpen(false));
-</script>

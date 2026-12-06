@@ -1,11 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* Provisional: Langdock usa STK Bureau Sans (comercial). Con licencia, cargarla con @font-face y reemplazar aquí */
   --font-sans: "Geist Variable", sans-serif;
-  --font-mono: "Geist Mono Variable", monospace;
-
-  --color-primary: #f45212;
 
   /* Paleta de la referencia (langdock.com) */
   --color-ink: #1a1c21;
@@ -15,8 +11,10 @@
 }
 
 /* Global */
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -28,19 +26,19 @@ body {
 @layer components {
   /* Botones pill (referencia langdock.com, tamaño de hero y secciones) */
   .pill {
-    @apply inline-flex items-center justify-center rounded-full border px-4.5 py-2.5 text-sm/[21px] transition-all duration-250;
+    @apply inline-flex items-center justify-center rounded-full border px-4.5 py-2.5 text-sm/[21px] transition-all duration-250 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink;
   }
 
   .pill-dark {
-    @apply border-transparent bg-ink text-white outline-2 outline-transparent hover:bg-graphite hover:outline-graphite/50;
+    @apply border-transparent bg-ink text-white hover:bg-graphite hover:outline-2 hover:outline-graphite/50;
   }
 
   .pill-outline {
-    @apply border-ink/10 text-ink hover:border-ink/50;
+    @apply border-ink/15 text-ink hover:border-ink/50;
   }
 
   .pill-white {
-    @apply border-transparent bg-white text-ink outline-2 outline-transparent hover:bg-white/85 hover:outline-white/30;
+    @apply border-transparent bg-white text-ink hover:bg-white/85 hover:outline-2 hover:outline-white/30 focus-visible:outline-white;
   }
 }
 

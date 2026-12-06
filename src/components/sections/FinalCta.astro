@@ -1,14 +1,14 @@
 ---
-const tag = "/ ¿Tienes un proyecto? ¿O solo una duda?";
+const tag = "/ Hablemos";
 const title = "Nosotros nos encargamos de la tecnología.";
 const subtitle = "Tú de tu negocio.";
-const note = "Llamada de 15 minutos — sin compromiso.";
+const note = "Siempre te respondemos. Si prefieres, coordinamos una llamada de 15 minutos, sin compromiso.";
 const actions = {
   primary: {
-    text: "Hablar por WhatsApp",
+    text: "Escríbenos por WhatsApp",
     href:
       "https://wa.me/56932393772?text=" +
-      encodeURIComponent("Hola, quiero agendar una llamada de 15 minutos."),
+      encodeURIComponent("Hola, quiero saber más sobre Octalink."),
   },
   secondary: {
     text: "hola@octalink.cl",
@@ -25,12 +25,12 @@ const actions = {
       class="flex flex-col items-center justify-center gap-8 rounded-xl bg-[#d8d5cb] px-10 py-45 text-center | max-sm:px-5 max-sm:py-20"
     >
       <div class="flex flex-col gap-3" data-reveal>
-        <div class="opacity-55">{tag}</div>
+        <div class="text-ink/70">{tag}</div>
         <h2
           class="text-[32px] leading-[1.1] tracking-[-0.04em] text-balance | md:text-[44px]"
         >
           <span class="block">{title}</span>
-          <span class="block text-ink/40">{subtitle}</span>
+          <span class="block text-ink/60">{subtitle}</span>
         </h2>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-3" data-reveal>
@@ -46,7 +46,7 @@ const actions = {
           {actions.secondary.text}
         </a>
       </div>
-      <p class="text-xs opacity-55" data-reveal>{note}</p>
+      <p class="text-sm text-ink/75" data-reveal>{note}</p>
     </div>
   </div>
 </section>

@@ -12,12 +12,37 @@ const faqs = [
   {
     question: "¿Qué incluye la suscripción?",
     answer:
-      "Todo lo necesario para que tu web funcione: diseño y desarrollo del sitio, hosting, dominio .cl, correo corporativo, certificado de seguridad, actualizaciones y soporte por WhatsApp. Sin cobros extra.",
+      "Todo lo necesario para que tu web funcione: diseño del sitio, hosting, dominio .cl, correo con tu dominio, certificado de seguridad, cambios mensuales y soporte por WhatsApp. Sin cobros extra.",
   },
   {
-    question: "¿Por qué una suscripción y no un pago único?",
+    question: "No tengo web, solo redes sociales. ¿Me sirve?",
     answer:
-      "Porque una web no se entrega y se olvida: hay que mantenerla. Con el pago único, cuando algo falla o envejece quedas solo. Con la suscripción, que funcione siempre es responsabilidad nuestra.",
+      "Sí. Partimos de cero: registramos tu dominio .cl, diseñamos tu sitio y creamos tu correo. Tú solo nos cuentas de tu negocio.",
+  },
+  {
+    question: "¿No sale más caro que pagar una web una sola vez?",
+    answer:
+      "Con el pago único pagas la web, pero después pagas aparte hosting, dominio, correo y cada cambio, y cuando algo falla nadie responde. Con nosotros todo eso está incluido en un valor fijo y tu web nunca queda abandonada.",
+  },
+  {
+    question: "¿Cuántos cambios incluye?",
+    answer:
+      "1 al mes en Inicio, 2 en Presencia y 4 en Negocio. Un cambio es modificar algo que ya existe: un texto, una foto, un precio o una promoción. Tus datos de contacto, horarios y redes los actualizamos sin límite. Lo nuevo, como una página o una sección, es una mejora y se cotiza aparte.",
+  },
+  {
+    question: "¿Qué pasa si algo falla?",
+    answer:
+      "Nos escribes por WhatsApp y siempre te respondemos, también el fin de semana. Que tu web funcione es responsabilidad nuestra.",
+  },
+  {
+    question: "¿Y si mi negocio crece?",
+    answer:
+      "Crecemos contigo. Cambias de plan cuando lo necesites, y si necesitas integraciones, automatizaciones o algo a medida, lo vemos con el mismo equipo. No tienes que buscar otro proveedor.",
+  },
+  {
+    question: "¿Quién hace los textos y las fotos?",
+    answer:
+      "Tú nos pasas los textos y las fotos, y nosotros los ordenamos y adaptamos a tu web. Si no tienes, te ayudamos con redacción y fotografía como servicio adicional.",
   },
   {
     question: "Ya tengo una web y un dominio. ¿Qué pasa con ellos?",
@@ -25,24 +50,14 @@ const faqs = [
       "Tu dominio sigue siendo tuyo. Revisamos tu web actual contigo y definimos si conviene mejorarla o rehacerla. En ambos casos nos hacemos cargo de que esté activa, actualizada y funcionando.",
   },
   {
-    question: "No tengo web, solo redes sociales. ¿Me sirve?",
-    answer:
-      "Sí. Partimos de cero: registramos tu dominio .cl, diseñamos tu sitio y creamos tu correo corporativo. Tú solo nos cuentas de tu negocio.",
-  },
-  {
     question: "¿Cuánto demora tener mi sitio listo?",
     answer:
       "Entre 2 y 3 semanas desde que conversamos y tenemos la información de tu empresa.",
   },
   {
-    question: "¿Qué pasa si algo falla o necesito un cambio?",
-    answer:
-      "Nos escribes por WhatsApp, cualquier día y a cualquier hora. Te respondemos en menos de 24 o 48 horas según tu plan, y los cambios los hacemos nosotros.",
-  },
-  {
     question: "¿Hay contrato? ¿Qué pasa si quiero cancelar?",
     answer:
-      "No hay contrato de permanencia. Avisas con 30 días de anticipación y listo: te llevas tu dominio y tu contenido.",
+      "No hay contrato de permanencia. Avisas con 30 días de anticipación y te llevas tu dominio y tu contenido. El diseño es parte del servicio; en Presencia y Negocio puedes comprarlo si quieres quedarte con él.",
   },
 ];
 ---
@@ -53,17 +68,17 @@ const faqs = [
   >
     <!-- encabezado -->
     <div class="flex flex-col items-start gap-8 | md:sticky md:top-24" data-reveal>
-      <div class="text-sm text-ink/60">{tag}</div>
+      <div class="text-sm text-ink/70">{tag}</div>
       <h2
         class="-mt-4 text-[28px] leading-[1.05] font-medium tracking-[-0.045em] text-balance | md:text-[36px]"
       >
-        {title} <span class="text-ink/40">{subtitle}</span>
+        {title} <span class="text-ink/55">{subtitle}</span>
       </h2>
       <a
         href={contact.href}
         target="_blank"
         rel="noopener"
-        class="group/link inline-flex items-center gap-3 text-sm text-graphite/75 transition-colors hover:text-ink"
+        class="group/link inline-flex items-center gap-3 text-sm text-graphite transition-colors hover:text-ink"
       >
         <span
           class="flex size-8 flex-none items-center justify-center rounded-full bg-ink/8"
@@ -71,6 +86,7 @@ const faqs = [
           <ArrowRight
             class="size-5 transition-transform | md:group-hover/link:-rotate-45"
             stroke-width={1.5}
+            aria-hidden="true"
           />
         </span>
         {contact.text}
@@ -104,7 +120,7 @@ const faqs = [
                 />
               </svg>
             </summary>
-            <p class="pt-3 pr-12 opacity-75 | max-md:pr-0">{faq.answer}</p>
+            <p class="pt-3 pr-12 text-ink/80 | max-md:pr-0">{faq.answer}</p>
           </details>
         ))
       }

@@ -4,11 +4,9 @@ import Analytics from "@vercel/analytics/astro";
 import "../styles/global.css";
 
 import "@fontsource-variable/geist";
-import "@fontsource-variable/geist-mono";
 
 import Header from "../components/layout/Header.astro";
 import Footer from "../components/layout/Footer.astro";
-import Intro from "../components/Intro.astro";
 
 interface Props {
   title?: string;
@@ -17,8 +15,8 @@ interface Props {
 }
 
 const {
-  title = "Página web para pymes con hosting y correo | Octalink",
-  description = "Sitio web, hosting, dominio .cl, correo corporativo y soporte por WhatsApp para tu pyme en Chile, por un valor mensual fijo y sin contrato de permanencia.",
+  title = "Página web para pymes en Chile, con hosting y soporte | Octalink",
+  description = "Diseñamos y mantenemos la web de tu pyme: hosting, dominio .cl, correo y soporte por WhatsApp, siempre disponible. Desde $69.000 al mes, sin contrato de permanencia.",
   image = "/og-octalink.jpg",
 } = Astro.props;
 
@@ -30,7 +28,7 @@ const schema = {
   "@id": "https://octalink.cl/#organization",
   name: "Octalink",
   url: "https://octalink.cl/",
-  logo: "https://octalink.cl/apple-touch-icon.png",
+  logo: "https://octalink.cl/logo-512.png",
   image: imageURL,
   description,
   telephone: "+56932393772",
@@ -48,9 +46,8 @@ const schema = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#f4f4f5" />
     <meta name="generator" content={Astro.generator} />
-    <!--  -->
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
@@ -66,7 +63,7 @@ const schema = {
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Octalink: tu presencia digital siempre al día. Somos tu partner tecnológico, desde $129.000 al mes y sin contrato de permanencia"
+      content="Octalink: tu presencia digital siempre al día. Somos tu partner tecnológico, desde $69.000 al mes y sin contrato de permanencia"
     />
     <meta property="og:site_name" content="Octalink" />
     <meta property="og:locale" content="es_CL" />
@@ -82,18 +79,21 @@ const schema = {
       document.documentElement.classList.add("js");
     </script>
   </head>
-  <body class="body bg-smoke text-ink">
-    <Intro />
-    <div class="page-wrapper">
-      <Header />
-      <slot />
-      <Footer />
-    </div>
+  <body class="bg-smoke text-ink">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-60 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+    >
+      Saltar al contenido
+    </a>
+    <Header />
+    <slot />
+    <Footer />
     <Analytics />
     <script>
       // Reveal: los elementos que entran juntos a pantalla se escalonan en orden
       // En la primera pasada se revela todo lo que ya está en pantalla, incluso
-      // en la franja inferior que el rootMargin excluye (p. ej. el video del hero)
+      // en la franja inferior que el rootMargin excluye
       let first = true;
       const observer = new IntersectionObserver(
         (entries) => {
@@ -112,17 +112,9 @@ const schema = {
         },
         { rootMargin: "0px 0px -10% 0px" },
       );
-      const start = () =>
-        document
-          .querySelectorAll("[data-reveal]")
-          .forEach((el) => observer.observe(el));
-      // Con el splash activo (Intro.astro) se espera a que la cortina vaya a subir
-      const root = document.documentElement.classList;
-      if (root.contains("intro") && !root.contains("hero-in")) {
-        document.addEventListener("intro:wake", start, { once: true });
-      } else {
-        start();
-      }
+      document
+        .querySelectorAll("[data-reveal]")
+        .forEach((el) => observer.observe(el));
     </script>
   </body>
 </html>

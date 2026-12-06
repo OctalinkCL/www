@@ -12,9 +12,10 @@ const cases = [
     description:
       "RHL Real Estate publicaba cada propiedad dos veces a mano. Automatizamos el proceso y hoy todo se publica solo. Además, reciben un informe mensual de visitas.",
     metrics: [
-      { value: "100%", label: "Publicación automática" },
-      { value: "Mensual", label: "Informe de visitas" },
+      { value: "1 vez", label: "Se publica cada propiedad (antes, dos a mano)" },
+      { value: "0", label: "Publicaciones repetidas a mano" },
     ],
+    plan: "Plan Negocio + desarrollo a medida",
     domain: "rhlrealestate.cl",
     image: {
       src: "/assets/case_rhl.webp",
@@ -31,6 +32,7 @@ const cases = [
       { value: "+30%", label: "Visitas a la web" },
       { value: "Automática", label: "Carta siempre al día" },
     ],
+    plan: "Plan Presencia",
     domain: "lomoaleman.cl",
     image: {
       src: "/assets/case_lomoaleman.webp",
@@ -38,7 +40,6 @@ const cases = [
     },
   },
 ];
-const projectLabel = "Proyecto a medida";
 const total = String(cases.length).padStart(2, "0");
 ---
 
@@ -53,17 +54,17 @@ const total = String(cases.length).padStart(2, "0");
       data-reveal
     >
       <div class="max-w-225">
-        <div class="mb-4 text-sm text-ink/60">{tag}</div>
+        <div class="mb-4 text-sm text-ink/70">{tag}</div>
         <h2
           class="text-[36px] leading-[1.05] font-medium tracking-[-0.045em] text-balance | md:text-[48px]"
         >
-          {title} <span class="text-ink/40">{subtitle}</span>
+          {title} <span class="text-ink/55">{subtitle}</span>
         </h2>
       </div>
 
       <!-- controles -->
       <div class="flex shrink-0 items-center gap-3">
-        <span class="mr-2 text-sm text-ink/55" aria-live="polite">
+        <span class="mr-2 text-sm text-ink/70" aria-live="polite">
           <span class="text-ink" data-cases-current>01</span> / {total}
         </span>
         <button
@@ -73,7 +74,7 @@ const total = String(cases.length).padStart(2, "0");
           aria-disabled="true"
           data-cases-prev
         >
-          <ArrowLeft class="size-5" stroke-width={1.5} />
+          <ArrowLeft class="size-5" stroke-width={1.5} aria-hidden="true" />
         </button>
         <button
           type="button"
@@ -82,7 +83,7 @@ const total = String(cases.length).padStart(2, "0");
           aria-disabled="false"
           data-cases-next
         >
-          <ArrowRight class="size-5" stroke-width={1.5} />
+          <ArrowRight class="size-5" stroke-width={1.5} aria-hidden="true" />
         </button>
       </div>
     </div>
@@ -100,8 +101,8 @@ const total = String(cases.length).padStart(2, "0");
             <!-- texto -->
             <div class="flex flex-col justify-between gap-10 rounded-xl bg-white p-10 | max-md:p-6">
               <div class="flex flex-col gap-5">
-                <div class="text-sm text-ink/60">
-                  <h3 class="inline text-ink">{item.client}</h3> · {item.industry} · {projectLabel}
+                <div class="text-sm text-ink/70">
+                  <h3 class="inline text-ink">{item.client}</h3> · {item.industry} · {item.plan}
                 </div>
                 <p class="text-[32px] leading-[1.1] tracking-[-0.02em] | max-md:text-2xl">
                   {item.headline}
@@ -112,7 +113,7 @@ const total = String(cases.length).padStart(2, "0");
               <dl class="grid grid-cols-2 gap-5">
                 {item.metrics.map((metric) => (
                   <div class="flex flex-col-reverse justify-end gap-1">
-                    <dt class="text-sm opacity-55">{metric.label}</dt>
+                    <dt class="text-sm opacity-70">{metric.label}</dt>
                     <dd class="text-[38px] leading-[1.1] font-medium tracking-[-0.04em] | max-sm:text-[30px]">
                       {metric.value}
                     </dd>
@@ -135,11 +136,11 @@ const total = String(cases.length).padStart(2, "0");
                 href={`https://${item.domain}`}
                 target="_blank"
                 rel="noopener"
-                class="relative mb-8 inline-flex items-center gap-6 rounded-full bg-black/45 py-2 pr-2 pl-6 text-white backdrop-blur-sm transition-colors hover:bg-black/40"
+                class="relative mb-8 inline-flex items-center gap-6 rounded-full bg-black/70 py-2 pr-2 pl-6 text-white backdrop-blur-sm transition-colors hover:bg-black/80"
               >
-                <span class="text-sm/[1.4] font-medium">{item.domain}</span>
+                <span class="text-sm/[1.4] font-medium">{item.domain}<span class="sr-only"> (se abre en una pestaña nueva)</span></span>
                 <span class="flex size-10 items-center justify-center rounded-full bg-white/20">
-                  <ArrowUpRight class="size-5" stroke-width={1.5} />
+                  <ArrowUpRight class="size-5" stroke-width={1.5} aria-hidden="true" />
                 </span>
               </a>
             </div>
