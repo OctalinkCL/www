@@ -1,190 +1,258 @@
 ---
-import { ArrowRight } from "@lucide/astro";
+import { CircleCheck } from "@lucide/astro";
 
 const whatsapp = "https://wa.me/56932393772?text=";
-const tag = "/ planes y precios";
-const title = "Simple y transparente.";
-const subtitle = "Sin sorpresas.";
+const email = "hola@octalink.cl";
+const tag = "/ Planes y precios";
+const title = "Planes de página web para pymes.";
+const subtitle = "Precio fijo, sin sorpresas.";
 const description =
-  "Dos planes de sitio web para pymes. Web, hosting, dominio, correo y soporte en una sola suscripción — sin cobros extra.";
-const note = "Valores en pesos chilenos, fijos cada mes";
+  "Elige según lo que quieres lograr. Los planes son el punto de partida: en una conversación de 15 minutos los ajustamos a lo que necesitas.";
 const featuredLabel = "Recomendado";
 const plans = [
   {
-    name: "Presencia",
-    price: "$129.000",
-    period: "al mes",
-    description:
-      "Para empresas que necesitan estar en internet de forma profesional, sin complicarse.",
+    id: "plan-inicio",
+    name: "Inicio",
+    goal: "Que te encuentren y te contacten",
+    price: "$69.000",
+    period: "al mes + impuesto",
+    description: "Para independientes y negocios chicos que quieren verse serios.",
     featured: false,
     features: [
-      "Hasta 4 páginas web",
-      "Dominio .cl + Hosting + SSL",
-      "1 correo corporativo",
-      "Soporte por WhatsApp — respuesta en menos de 48 h",
+      "Una página con tus servicios, precios, fotos y contacto",
+      "Plantilla Octalink, adaptada a tu negocio",
+      "1 correo con tu dominio (ej.: hola@tunegocio.cl)",
+      "1 cambio al mes",
     ],
-    cta: "Elegir Presencia",
-    message: "Hola, quiero elegir el Plan Presencia.",
+    cta: "Me interesa Inicio",
+    message: "Hola, me interesa el plan Inicio.",
   },
   {
-    name: "Negocio",
-    price: "$199.000",
-    period: "al mes",
-    description:
-      "Para empresas que muestran sus productos o servicios en la web y necesitan más páginas, correos y respuesta más rápida.",
+    id: "plan-presencia",
+    name: "Presencia",
+    goal: "Mostrar lo que haces y vendes",
+    price: "$129.000",
+    period: "al mes + impuesto",
+    description: "Para pymes que quieren sus productos o servicios a la vista.",
     featured: true,
     features: [
-      "Todo lo del plan Presencia",
-      "Hasta 8 páginas web",
-      "Hasta 3 correos corporativos",
-      "Galería, catálogo y estadísticas",
-      "Soporte por WhatsApp — respuesta en menos de 24 h",
+      "Diseño a medida, hasta 5 secciones",
+      "Hasta 30 productos o servicios con precios y botón de WhatsApp en cada uno",
+      "3 correos con tu dominio",
+      "2 cambios al mes",
+      "Resumen mensual de visitas",
     ],
-    cta: "Elegir Negocio",
-    message: "Hola, quiero elegir el Plan Negocio.",
+    cta: "Me interesa Presencia",
+    message: "Hola, me interesa el plan Presencia.",
   },
+  {
+    id: "plan-negocio",
+    name: "Negocio",
+    goal: "Recibir pedidos y crecer",
+    price: "$199.000",
+    period: "al mes + impuesto",
+    description: "Para empresas que quieren recibir cotizaciones desde su web.",
+    featured: false,
+    features: [
+      "Todo lo de Presencia, hasta 10 secciones",
+      "Catálogo de hasta 100 productos con carro de cotización, o formulario de cotización para servicios",
+      "5 correos con tu dominio",
+      "4 cambios al mes",
+      "Revisión mensual con propuesta de mejoras",
+    ],
+    cta: "Me interesa Negocio",
+    message: "Hola, me interesa el plan Negocio.",
+  },
+];
+// lo común va una sola vez, fuera de las tarjetas
+const allPlans = [
+  "Tu dirección web (ej.: tunegocio.cl) a tu nombre; lo técnico lo pagamos y renovamos nosotros",
+  "Botón de WhatsApp y formulario de contacto",
+  "Contacto, horarios y redes al día, sin límite",
+  "Soporte por WhatsApp: siempre te responde una persona del equipo",
+  "Nos cuentas tu negocio, incluso por audio, y lo armamos",
+  "¿Ya tienes correos o necesitas más cuentas? Los mantenemos o migramos, con cualquier plan",
 ];
 const custom = {
   name: "A medida",
   description:
-    "¿Necesitas más páginas, integraciones o algo distinto? Armamos un plan a la medida de tu empresa.",
-  cta: "Cotizar a medida",
+    "Integraciones, automatizaciones o un catálogo más grande. Te enviamos una propuesta formal por correo, con contrato de servicio.",
+  cta: "Pedir propuesta formal",
+  mailto: `mailto:${email}?subject=${encodeURIComponent("Propuesta formal")}`,
+  call: "o agenda una reunión",
+  secondary: "o escríbenos por WhatsApp",
   message: "Hola, quiero cotizar un plan a medida.",
 };
-const call = {
-  title: "¿No sabes cuál elegir?",
-  description:
-    "Agenda una llamada de 15 minutos. Nos presentamos, entendemos tu negocio y te decimos si podemos ayudarte.",
-  cta: "Agendar llamada",
-  message: "Hola, quiero agendar una llamada de 15 minutos.",
+// agenda de 15 minutos: alternativa a WhatsApp en los momentos de duda
+const calendar = "https://cal.com/octalink/15min";
+const help = {
+  question: "¿No sabes cuál elegir?",
+  write: "Escríbenos",
+  call: "agenda una llamada",
+  message: "Hola, no sé qué plan elegir. ¿Me ayudan?",
 };
-const terms = [
-  "Sin contrato de permanencia — 30 días de aviso para cancelar. Al cancelar, te llevas tu dominio y contenido.",
-  "Los planes Presencia y Negocio no tienen costo de implementación. Los proyectos a medida (integraciones, sistemas o funcionalidades avanzadas) se cotizan aparte según el alcance.",
-];
+const terms = {
+  text: "Sin pago inicial y sin permanencia mínima. Lee las condiciones del servicio",
+  href: "/condiciones",
+};
 ---
 
-<section id="planes" class="bg-neutral-100 lg:scroll-mt-12">
+<section id="planes">
   <div
-    class="container mx-auto px-5 py-24 lg:max-w-330 lg:px-8 min-[1400px]:px-0"
+    class="container mx-auto px-5 py-20 | md:py-24 lg:max-w-330 lg:px-8 lg:py-24 min-[1400px]:px-0"
   >
-    <!-- header -->
-    <div class="grid gap-8 lg:grid-cols-12 lg:gap-9 lg:items-end">
-      <div class="lg:col-span-7" data-reveal>
-        <span class="font-mono text-neutral-600 text-xs uppercase">{tag}</span>
-        <h2 class="text-4xl mt-3 lg:text-5xl lg:mt-10">
-          {title}
-          <span class="block text-neutral-500">{subtitle}</span>
-        </h2>
-      </div>
-      <div class="lg:col-start-9 lg:col-span-4" data-reveal>
-        <p class="text-neutral-600">{description}</p>
-        <span class="block mt-4 font-mono text-neutral-600 text-xs uppercase">
-          {note}
-        </span>
-      </div>
+    <!-- encabezado -->
+    <div class="mb-8 flex max-w-225 flex-col gap-6 | md:mb-12 lg:mb-16" data-reveal>
+      <div class="text-sm text-ink/70">{tag}</div>
+      <h2
+        class="section-title"
+      >
+        {title} <span class="text-ink/55">{subtitle}</span>
+      </h2>
+      <p class="max-w-160 text-lg/[1.4] text-ink/70">{description}</p>
     </div>
 
-    <!-- plans -->
-    <ul class="mt-10 grid gap-3 lg:grid-cols-2 lg:mt-16">
-      {
-        plans.map((plan) => (
-          <li
-            data-reveal
-            class:list={[
-              "p-6 bg-white rounded-xl border flex flex-col lg:p-10",
-              plan.featured ? "border-primary" : "border-neutral-200",
-            ]}
-          >
-            <div class="flex items-center justify-between gap-4 min-h-7">
-              <h3 class="flex items-center gap-2 font-mono text-xs uppercase font-medium">
-                <span class="size-1.5 rounded-full bg-primary" />
-                {plan.name}
-              </h3>
-              {plan.featured && (
-                <span class="font-mono text-xs uppercase bg-primary text-neutral-950 rounded-full px-3 py-1">
-                  {featuredLabel}
-                </span>
-              )}
-            </div>
-
-            <div class="mt-10 text-5xl lg:text-6xl">{plan.price}</div>
-            <div class="mt-3 font-mono text-xs uppercase text-neutral-500">
-              {plan.period}
-            </div>
-
-            <p class="mt-8 text-neutral-600 max-w-md">{plan.description}</p>
-
-            <ul class="mt-8 mb-10 border-t border-neutral-200 pt-8 flex flex-col gap-4">
-              {plan.features.map((feature) => (
-                <li class="flex items-baseline gap-4">
-                  <span class="size-1 shrink-0 rounded-full bg-primary -translate-y-1" />
-                  {feature}
-                </li>
-              ))}
-            </ul>
-
-            <a
-              href={whatsapp + encodeURIComponent(plan.message)}
-              target="_blank"
-              rel="noopener"
+    <div class="flex flex-col gap-6 rounded-2xl bg-[#eee] p-8 | max-sm:bg-transparent max-sm:p-0" data-reveal>
+      <!-- planes: subgrid para alinear las filas entre tarjetas -->
+      <ul class="grid grid-cols-1 gap-3 | md:grid-cols-2 lg:grid-cols-3">
+        {
+          plans.map((plan) => (
+            <li
+              id={plan.id}
               class:list={[
-                "btn mt-auto py-3",
+                "row-span-4 grid grid-rows-subgrid gap-8 rounded-xl border p-6 | max-sm:p-5",
                 plan.featured
-                  ? "bg-primary text-neutral-950 hover:bg-neutral-900 hover:text-white"
-                  : "bg-neutral-900 text-white hover:bg-primary hover:text-neutral-950",
+                  ? "border-mint bg-mint/20 max-md:order-first"
+                  : "border-ink/10 bg-white/50",
               ]}
             >
-              {plan.cta}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+              <div class="flex flex-col gap-1">
+                <p class="mb-2 text-sm text-ink/70">{plan.goal}</p>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-lg/[1.1]">{plan.name}</h3>
+                  {plan.featured && (
+                    <span class="rounded-sm bg-mint p-1.25 text-xs leading-none text-ink">
+                      {featuredLabel}
+                    </span>
+                  )}
+                </div>
+                <p class="mt-1 text-sm/[1.4] text-ink/70">{plan.description}</p>
+              </div>
 
-    <!-- custom -->
-    <div
-      data-reveal
-      class="mt-3 px-6 py-5 bg-white rounded-xl border border-neutral-200 flex flex-col gap-4 lg:px-10 lg:flex-row lg:items-center lg:gap-9"
-    >
-      <h3
-        class="flex items-center gap-2 shrink-0 font-mono text-xs uppercase font-medium"
-      >
-        <span class="size-1.5 rounded-full bg-primary"></span>
-        {custom.name}
-      </h3>
-      <p class="text-neutral-600 lg:flex-1">{custom.description}</p>
-      <a
-        href={whatsapp + encodeURIComponent(custom.message)}
-        target="_blank"
-        rel="noopener"
-        class="shrink-0 inline-flex items-center gap-3 font-mono text-sm font-medium uppercase transition-colors duration-300 hover:text-primary"
-      >
-        {custom.cta}
-        <ArrowRight class="text-primary size-5" stroke-width={1} />
-      </a>
-    </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="text-2xl/[1.1] tracking-[-0.02em] | md:text-[32px]">
+                  {plan.price}
+                </div>
+                <p class="text-xs text-ink/70">{plan.period}</p>
+              </div>
 
-    <!-- call -->
-    <div
-      data-reveal
-      class="mt-10 border-t border-neutral-200 pt-8 grid gap-8 lg:grid-cols-12 lg:gap-9 lg:mt-16"
-    >
-      <div class="lg:col-span-5">
-        <h3 class="text-2xl">{call.title}</h3>
-        <p class="mt-2 text-neutral-600">{call.description}</p>
-        <a
-          href={whatsapp + encodeURIComponent(call.message)}
-          target="_blank"
-          rel="noopener"
-          class="mt-6 inline-flex items-center gap-3 font-mono text-sm font-medium uppercase transition-colors duration-300 hover:text-primary"
-        >
-          {call.cta}
-          <ArrowRight class="text-primary size-5" stroke-width={1} />
-        </a>
+              <ul class="flex flex-col gap-2 self-start">
+                {plan.features.map((feature) => (
+                  <li class="flex items-start gap-2">
+                    <CircleCheck
+                      class="mt-0.5 size-4 flex-none"
+                      stroke-width={1.5}
+                      aria-hidden="true"
+                    />
+                    <span class="text-sm/[1.4] text-ink/80">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href={whatsapp + encodeURIComponent(plan.message)}
+                target="_blank"
+                rel="noopener"
+                class:list={[
+                  "pill self-end",
+                  plan.featured ? "pill-dark" : "pill-outline",
+                ]}
+              >
+                {plan.cta}<span class="sr-only"> (se abre WhatsApp)</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <!-- en todos los planes: una sola lista, en columnas -->
+      <div class="px-6 | max-sm:px-0">
+        <h3 class="mb-3 text-sm text-ink">En todos los planes</h3>
+        <ul class="grid gap-x-8 gap-y-2 text-sm/[1.4] text-ink/80 | md:grid-cols-2 lg:grid-cols-3">
+          {
+            allPlans.map((item) => (
+              <li class="flex items-start gap-2">
+                <CircleCheck
+                  class="mt-0.5 size-4 flex-none"
+                  stroke-width={1.5}
+                  aria-hidden="true"
+                />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
       </div>
-      <div class="flex flex-col gap-3 text-sm text-neutral-600 lg:col-start-9 lg:col-span-4">
-        {terms.map((term) => <p>{term}</p>)}
+
+      <!-- a medida: franja clara, con vía formal para empresas -->
+      <div
+        class="flex flex-wrap items-center justify-between gap-6 rounded-xl border border-ink/10 bg-white/50 p-6 | max-sm:p-5"
+      >
+        <div class="flex max-w-160 flex-col gap-1">
+          <h3 class="text-lg/[1.1]">{custom.name}</h3>
+          <p class="text-sm/[1.4] text-ink/70">{custom.description}</p>
+        </div>
+        <div class="flex flex-col items-start gap-2 | md:items-end">
+          <a href={custom.mailto} class="pill pill-outline">
+            {custom.cta}<span class="sr-only"> (por correo a {email})</span>
+          </a>
+          <a
+            href={calendar}
+            target="_blank"
+            rel="noopener"
+            class="text-sm text-ink/70 underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+          >
+            {custom.call}<span class="sr-only"> (se abre en una pestaña nueva)</span>
+          </a>
+          <a
+            href={whatsapp + encodeURIComponent(custom.message)}
+            target="_blank"
+            rel="noopener"
+            class="text-sm text-ink/70 underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+          >
+            {custom.secondary}<span class="sr-only"> (se abre WhatsApp)</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ayuda y condiciones (las condiciones viven en su propia página) -->
+      <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 text-sm/[1.4] | max-sm:px-0">
+        <p>
+          {help.question}
+          <a
+            href={whatsapp + encodeURIComponent(help.message)}
+            target="_blank"
+            rel="noopener"
+            class="underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
+          >
+            {help.write}<span class="sr-only"> (se abre WhatsApp)</span></a
+          >
+          o
+          <a
+            href={calendar}
+            target="_blank"
+            rel="noopener"
+            class="underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
+          >
+            {help.call}<span class="sr-only"> (se abre en una pestaña nueva)</span></a
+          >.
+        </p>
+        <a
+          href={terms.href}
+          class="text-ink/70 underline decoration-ink/20 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+        >
+          {terms.text}
+        </a>
       </div>
     </div>
   </div>

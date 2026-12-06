@@ -1,145 +1,149 @@
 ---
-import { ArrowLeft, ArrowRight } from "@lucide/astro";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "@lucide/astro";
 
-const tag = "/ CASOS REALES";
+const tag = "/ Casos reales";
 const title = "Empresas que ya dejaron de preocuparse por su web.";
 const subtitle = "Esto es lo que hicimos con ellas.";
 const cases = [
   {
-    client: "RHL Real Estate",
-    industry: "Corretaje de propiedades",
-    headline: "La web trabaja sola.",
-    description:
-      "RHL Real Estate publicaba cada propiedad dos veces a mano. Automatizamos el proceso y hoy todo se publica solo. Además, reciben un informe mensual de visitas.",
-    metrics: [
-      { value: "100%", label: "Publicación automática" },
-      { value: "Mensual", label: "Informe de visitas" },
-    ],
-    domain: "rhlrealestate.cl",
-    image: {
-      src: "/assets/case_rhl.webp",
-      alt: "Sitio web de RHL Real Estate",
-    },
-  },
-  {
     client: "Lomo Alemán",
     industry: "Restaurante",
-    headline: "Ahora sí se usa la web.",
+    headline: "La carta, siempre al día en la web.",
     description:
-      "Lomo Alemán tenía web, pero no le sacaba provecho. Automatizamos su carta para que esté siempre al día y hoy los clientes la consultan ahí. Las visitas aumentaron más de un 30%.",
+      "Lomo Alemán tenía web, pero sus clientes no la usaban. Pusimos su carta en línea y nosotros la mantenemos: hoy es ahí donde la consultan.",
     metrics: [
       { value: "+30%", label: "Visitas a la web" },
-      { value: "Automática", label: "Carta siempre al día" },
+      { value: "Al día", label: "Carta en la web, siempre actualizada" },
     ],
+    plan: "Plan Presencia",
     domain: "lomoaleman.cl",
     image: {
       src: "/assets/case_lomoaleman.webp",
       alt: "Sitio web de Lomo Alemán",
     },
   },
+  {
+    client: "RHL Real Estate",
+    industry: "Corretaje de propiedades",
+    headline: "La web trabaja sola.",
+    description:
+      "RHL Real Estate perdía horas repitiendo el mismo trabajo en cada publicación. Automatizamos el proceso para que su equipo se dedique a vender.",
+    metrics: [
+      { value: "1 vez", label: "Carga por propiedad (antes, dos a mano)" },
+      { value: "Mensual", label: "Informe de visitas" },
+    ],
+    plan: "Plan Negocio + desarrollo a medida",
+    domain: "rhlrealestate.cl",
+    image: {
+      src: "/assets/case_rhl.webp",
+      alt: "Sitio web de RHL Real Estate",
+    },
+  },
 ];
-const projectLabel = "Proyecto a medida";
 const total = String(cases.length).padStart(2, "0");
 ---
 
-<section id="casos" class="bg-white lg:scroll-mt-12">
-  <div class="container mx-auto px-5 py-24 lg:max-w-330 lg:px-8 min-[1400px]:px-0" data-cases>
-    <!-- header -->
-    <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between" data-reveal>
-      <div>
-        <span class="font-mono text-neutral-500 text-xs uppercase">{tag}</span>
-        <h2 class="text-4xl mt-3 max-w-5xl lg:text-5xl lg:mt-10">
-          {title}
-          <span class="text-neutral-500">{subtitle}</span>
+<section id="casos" class="bg-[#f1f0ed]">
+  <div
+    class="container mx-auto px-5 py-20 | md:py-24 lg:max-w-330 lg:px-8 lg:py-40 min-[1400px]:px-0"
+    data-cases
+  >
+    <!-- encabezado -->
+    <div
+      class="mb-8 flex flex-col gap-8 | md:mb-12 lg:mb-16 lg:flex-row lg:items-end lg:justify-between"
+      data-reveal
+    >
+      <div class="max-w-225">
+        <div class="mb-4 text-sm text-ink/70">{tag}</div>
+        <h2
+          class="section-title"
+        >
+          {title} <span class="text-ink/55">{subtitle}</span>
         </h2>
       </div>
 
-      <!-- controls -->
-      <div class="flex items-center gap-4 shrink-0">
-        <span class="font-mono text-xs text-neutral-500" aria-live="polite">
-          <span class="text-neutral-900" data-cases-current>01</span> / {total}
+      <!-- controles -->
+      <div class="flex shrink-0 items-center gap-3">
+        <span class="mr-2 text-sm text-ink/70" aria-hidden="true">
+          <span class="text-ink" data-cases-current>01</span> / {total}
         </span>
+        <span class="sr-only" aria-live="polite" data-cases-status></span>
         <button
           type="button"
-          class="size-11 flex items-center justify-center rounded-full border border-neutral-200 cursor-pointer transition-colors duration-300 hover:border-primary hover:text-primary aria-disabled:opacity-30 aria-disabled:pointer-events-none"
+          class="flex size-10 cursor-pointer items-center justify-center rounded-full bg-ink/4 transition-[color,background-color] duration-200 hover:bg-ink/10 aria-disabled:pointer-events-none aria-disabled:text-ink/35"
           aria-label="Caso anterior"
           aria-disabled="true"
           data-cases-prev
         >
-          <ArrowLeft class="size-5" stroke-width={1} />
+          <ArrowLeft class="size-5" stroke-width={1.5} aria-hidden="true" />
         </button>
         <button
           type="button"
-          class="size-11 flex items-center justify-center rounded-full border border-neutral-200 cursor-pointer transition-colors duration-300 hover:border-primary hover:text-primary aria-disabled:opacity-30 aria-disabled:pointer-events-none"
+          class="flex size-10 cursor-pointer items-center justify-center rounded-full bg-ink/4 transition-[color,background-color] duration-200 hover:bg-ink/10 aria-disabled:pointer-events-none aria-disabled:text-ink/35"
           aria-label="Caso siguiente"
           aria-disabled="false"
           data-cases-next
         >
-          <ArrowRight class="size-5" stroke-width={1} />
+          <ArrowRight class="size-5" stroke-width={1.5} aria-hidden="true" />
         </button>
       </div>
     </div>
 
     <!-- slides -->
     <ul
-      class="mt-10 border-t border-neutral-200 flex overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mt-16"
+      class="flex snap-x snap-mandatory overflow-x-auto motion-safe:scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       data-reveal
       aria-label="Proyectos"
       data-cases-track
     >
       {
-        cases.map((item, index) => (
-          <li class="w-full shrink-0 snap-center pt-10 grid gap-10 lg:grid-cols-12 lg:gap-9 lg:pt-16 lg:items-center">
-            <!-- text -->
-            <div class="flex flex-col lg:col-span-5">
-              <div class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs uppercase">
-                <span class="text-neutral-500">0{index + 1}</span>
-                <h3 class="font-medium">{item.client}</h3>
-                <span class="text-neutral-500">/ {item.industry}</span>
-                <span class="text-neutral-500">/ {projectLabel}</span>
+        cases.map((item) => (
+          <li class="grid w-full shrink-0 snap-center gap-5 | lg:grid-cols-2">
+            <!-- texto -->
+            <div class="flex flex-col justify-between gap-10 rounded-xl bg-white p-10 | max-md:p-6">
+              <div class="flex flex-col gap-5">
+                <div class="text-sm text-ink/70">
+                  <h3 class="inline text-ink">{item.client}</h3> · {item.industry} · {item.plan}
+                </div>
+                <p class="text-[32px] leading-[1.1] tracking-[-0.02em] | max-md:text-2xl">
+                  {item.headline}
+                </p>
+                <p class="max-w-lg opacity-75">{item.description}</p>
               </div>
-              <p class="text-3xl mt-8 lg:text-4xl">{item.headline}</p>
-              <p class="text-neutral-600 mt-4 max-w-lg">{item.description}</p>
 
-              <dl class="mt-10 grid grid-cols-2">
-                {
-                  item.metrics.map((metric) => (
-                    <div class="min-w-0 border-l border-neutral-200 px-4 flex flex-col-reverse justify-end gap-2 sm:px-6">
-                      <dt class="font-mono text-xs uppercase text-neutral-500">
-                        {metric.label}
-                      </dt>
-                      <dd class="text-2xl text-primary sm:text-3xl lg:text-4xl">
-                        {metric.value}
-                      </dd>
-                    </div>
-                  ))
-                }
+              <dl class="grid grid-cols-2 gap-5">
+                {item.metrics.map((metric) => (
+                  <div class="flex flex-col-reverse justify-end gap-1">
+                    <dt class="text-sm opacity-70">{metric.label}</dt>
+                    <dd class="text-[38px] leading-[1.1] font-medium tracking-[-0.04em] | max-sm:text-[30px]">
+                      {metric.value}
+                    </dd>
+                  </div>
+                ))}
               </dl>
             </div>
 
-            <!-- browser -->
-            <div class="rounded-xl overflow-hidden border border-neutral-200 bg-white lg:col-span-7">
-              <div class="flex items-center gap-2 px-4 py-3 border-b border-neutral-200">
-                <span class="size-2.5 rounded-full bg-neutral-200" />
-                <span class="size-2.5 rounded-full bg-neutral-200" />
-                <span class="size-2.5 rounded-full bg-neutral-200" />
-                <a
-                  href={`https://${item.domain}`}
-                  target="_blank"
-                  rel="noopener"
-                  class="ml-3 font-mono text-xs text-neutral-500 transition-colors duration-300 hover:text-neutral-900"
-                >
-                  {item.domain}
-                </a>
-              </div>
+            <!-- captura del sitio -->
+            <div class="relative flex h-131 items-end justify-center overflow-hidden rounded-xl bg-white | max-md:h-auto max-md:aspect-[3/2]">
               <img
                 src={item.image.src}
                 alt={item.image.alt}
-                class="w-full aspect-3/2 object-cover"
+                class="absolute inset-0 size-full object-cover object-top-left"
                 loading="lazy"
                 width={1440}
                 height={960}
               />
+              <a
+                href={`https://${item.domain}`}
+                target="_blank"
+                rel="noopener"
+                class="relative mb-8 inline-flex items-center gap-6 rounded-full bg-white py-2 pr-2 pl-6 text-ink shadow-[0_4px_16px_rgba(26,28,33,0.18)] transition-colors hover:bg-white/90"
+              >
+                <span class="text-sm/[1.4] font-medium">{item.domain}<span class="sr-only"> (se abre en una pestaña nueva)</span></span>
+                <span class="flex size-10 items-center justify-center rounded-full bg-ink/8">
+                  <ArrowUpRight class="size-5" stroke-width={1.5} aria-hidden="true" />
+                </span>
+              </a>
             </div>
           </li>
         ))
@@ -155,6 +159,7 @@ const total = String(cases.length).padStart(2, "0");
     const prev = root.querySelector("[data-cases-prev]") as HTMLButtonElement;
     const next = root.querySelector("[data-cases-next]") as HTMLButtonElement;
     const current = root.querySelector("[data-cases-current]") as HTMLElement;
+    const status = root.querySelector("[data-cases-status]") as HTMLElement;
     const last = track.children.length - 1;
     let target = 0;
 
@@ -167,7 +172,12 @@ const total = String(cases.length).padStart(2, "0");
     // aria-disabled en vez de disabled: el botón no pierde el foco del teclado
     const update = () => {
       const index = getIndex();
-      current.textContent = String(index + 1).padStart(2, "0");
+      const value = String(index + 1).padStart(2, "0");
+      // solo se escribe si cambió: el lector de pantalla lo anuncia una vez
+      if (current.textContent !== value) {
+        current.textContent = value;
+        status.textContent = `Caso ${index + 1} de ${last + 1}`;
+      }
       prev.setAttribute("aria-disabled", String(index <= 0));
       next.setAttribute("aria-disabled", String(index >= last));
     };

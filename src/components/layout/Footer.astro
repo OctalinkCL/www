@@ -1,108 +1,121 @@
 ---
-import LogoIcon from "../LogoIcon.astro";
+import Logo from "../Logo.astro";
 
 const whatsapp =
   "https://wa.me/56932393772?text=" +
-  encodeURIComponent("Hola, quiero iniciar un proyecto con Octalink.");
+  encodeURIComponent("Hola, quiero saber más sobre Octalink.");
+const year = new Date().getFullYear();
 const lists = [
   {
     title: "Método Octalink",
-    href: "#como-funciona",
+    href: "/#como-funciona",
     items: [
-      "Diagnóstico",
+      "Conversamos",
       "Diseño y desarrollo",
       "Lanzamiento",
-      "Soporte continuo",
+      "Acompañamiento continuo",
     ],
   },
   {
     title: "Beneficios",
-    href: "#beneficios",
-    items: ["Soporte directo", "Actualización continua", "Valor fijo", "Sin ataduras"],
+    href: "/#beneficios",
+    items: [
+      "Todo incluido",
+      "Soporte directo",
+      "Actualización continua",
+      "Valor mensual fijo",
+      "Sin ataduras",
+      "Un equipo que se queda contigo",
+    ],
   },
   {
     title: "Planes",
-    href: "#planes",
-    items: ["Presencia", "Negocio", "A medida"],
+    href: "/#planes",
+    items: ["Inicio", "Presencia", "Negocio", "A medida"],
   },
+];
+const contact = [
+  { label: "Correo", text: "hola@octalink.cl", href: "mailto:hola@octalink.cl" },
+  { label: "WhatsApp", text: "Escríbenos", href: whatsapp, external: true },
+  { label: "Teléfono", text: "+56 9 3239 3772", href: "tel:+56932393772" },
+  { label: "Ubicación", text: "Desde el sur de Chile, para todo el país" },
 ];
 ---
 
-<footer class="bg-neutral-900">
+<footer class="border-t border-ink/10 bg-smoke text-ink">
   <div
-    class="container max-w-330 mx-auto text-neutral-400 px-5 pt-20 pb-8 lg:px-8 min-[1400px]:px-0 lg:pt-24"
+    class="container max-w-330 mx-auto px-5 pt-20 pb-8 | lg:px-8 lg:pt-24 min-[1400px]:px-0"
   >
-    <!-- top -->
-    <div class="grid gap-14 lg:grid-cols-[1.2fr_2fr]">
-      <!-- left -->
+    <!-- arriba: marca + enlaces -->
+    <div class="grid gap-14 | lg:grid-cols-[1.2fr_2fr]">
       <div class="max-w-sm">
-        <a href="/" class="flex items-center gap-2 text-white">
-          <LogoIcon class="size-5" />
-          <span class="text-lg">OCTALINK</span>
+        <a href="/" aria-label="Octalink, inicio" class="inline-flex items-center">
+          <Logo class="h-6 w-auto" />
         </a>
-        <p class="mt-6 text-sm">
-          Tu sitio web, hosting, dominio y correo, a cargo de un solo equipo.
-          Diseñamos, lanzamos y mantenemos la web de tu pyme por un valor
-          mensual fijo.
+        <p class="mt-6 text-sm/[1.5] text-ink/70">
+          Tu web, dominio y correo, a cargo de un solo equipo. Diseñamos,
+          lanzamos y mantenemos la web de tu negocio con una suscripción
+          mensual fija.
         </p>
       </div>
-      <!-- right -->
-      <div class="grid gap-10 sm:grid-cols-3">
+
+      <div class="grid gap-10 | sm:grid-cols-3">
         {
           lists.map((list) => (
-            <ul class="text-sm flex flex-col gap-4 text-neutral-300">
-              <li class="font-mono uppercase text-xs text-neutral-400">
-                {list.title}
-              </li>
-              {list.items.map((item, index) => (
-                <li>
-                  <a href={list.href} class="hover:text-white">
-                    {index + 1}. {item}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div>
+              <h2 class="mb-4 text-sm text-ink/70">{list.title}</h2>
+              <ul class="flex flex-col gap-3 text-sm">
+                {list.items.map((item) => (
+                  <li>
+                    <a
+                      href={list.href}
+                      class="transition-opacity hover:opacity-55"
+                    >
+                      {item}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))
         }
       </div>
     </div>
-    <!-- middle -->
-    <div
-      class="mt-16 border-t pt-8 border-neutral-800 text-sm text-neutral-300"
+
+    <!-- contacto -->
+    <ul
+      class="mt-16 grid gap-6 border-t border-ink/10 pt-8 text-sm | sm:grid-cols-2 lg:grid-cols-4"
     >
-      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <li>
-          <p class="text-xs font-mono uppercase text-neutral-400">Correo</p>
-          <a href="mailto:hola@octalink.cl" class="hover:text-white">
-            hola@octalink.cl
-          </a>
-        </li>
-        <li>
-          <p class="text-xs font-mono uppercase text-neutral-400">WhatsApp</p>
-          <a
-            href={whatsapp}
-            target="_blank"
-            rel="noopener"
-            class="hover:text-white"
-          >
-            Iniciar proyecto
-          </a>
-        </li>
-        <li>
-          <p class="text-xs font-mono uppercase text-neutral-400">Teléfono</p>
-          <a href="tel:+56932393772" class="hover:text-white">
-            +56 9 3239 3772
-          </a>
-        </li>
-        <li>
-          <p class="text-xs font-mono uppercase text-neutral-400">Ubicación</p>
-          <p>Santiago - Concepción, Chile</p>
-        </li>
-      </ul>
-    </div>
-    <!-- bottom -->
-    <div class="mt-16 border-t pt-6 border-neutral-800 text-[10px] font-mono">
-      <p>© 2026 OCTALINK. Todos los derechos reservados.</p>
+      {
+        contact.map((item) => (
+          <li class="flex flex-col gap-1">
+            <span class="text-ink/70">{item.label}</span>
+            {item.href ? (
+              <a
+                href={item.href}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener" : undefined}
+                class="self-start transition-opacity hover:opacity-55"
+              >
+                {item.text}
+                {item.external && <span class="sr-only"> (se abre WhatsApp)</span>}
+              </a>
+            ) : (
+              <span>{item.text}</span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- abajo -->
+    <div
+      class="mt-16 flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-ink/10 pt-6 text-xs text-ink/70"
+    >
+      <p>© {year} Octalink. Todos los derechos reservados.</p>
+      <a href="/condiciones" class="transition-opacity hover:opacity-55">
+        Condiciones del servicio
+      </a>
     </div>
   </div>
 </footer>

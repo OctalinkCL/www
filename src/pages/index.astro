@@ -2,26 +2,27 @@
 import Layout from "../layouts/Layout.astro";
 
 import Benefits from "../components/sections/Benefits.astro";
-import Comparison from "../components/sections/Comparison.astro";
 import CaseStudy from "../components/sections/CaseStudy.astro";
 import Pricing from "../components/sections/Pricing.astro";
 import Faq from "../components/sections/Faq.astro";
 import FinalCta from "../components/sections/FinalCta.astro";
 
-// v2
 import SectionHero from "../components/home/Hero.astro";
 import Problem from "../components/sections/Problem.astro";
 import HowItWorks from "../components/sections/HowItWorks.astro";
+import YourCase from "../components/sections/YourCase.astro";
 ---
 
 <Layout>
-  <main>
+  <main id="contenido" class="tracking-[-0.01em]">
     <SectionHero />
+    <YourCase />
     <Problem />
     <HowItWorks />
 
     <Benefits />
-    <Comparison />
+    {/* oculta por ahora: "Por qué Octalink" */}
+    {/* <Comparison /> */}
     <CaseStudy />
     <Pricing />
     <Faq />

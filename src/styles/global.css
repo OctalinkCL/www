@@ -1,15 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Manrope Variable", sans-serif;
-  --font-mono: "Geist Mono Variable", monospace;
+  --font-sans: "Geist Variable", sans-serif;
 
-  --color-primary: #f45212;
+  /* Paleta de la referencia (langdock.com) */
+  --color-ink: #1a1c21;
+  --color-smoke: #f4f4f5;
+  --color-graphite: #2f2f2f;
+  --color-mint: #9fe3c1;
 }
 
 /* Global */
+/* el header fijo mide 52px: anclas y foco no quedan tapados (WCAG 2.4.11) */
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -19,16 +29,26 @@ body {
 
 /* en la capa components para que las utilidades (py-3, colores) puedan sobrescribir */
 @layer components {
-  .btn {
-    @apply font-mono text-sm font-medium uppercase px-5 py-2 flex items-center justify-center rounded-sm transition-all duration-300;
+  /* Títulos de sección: un solo nivel en todo el sitio (el h1 del hero va aparte) */
+  .section-title {
+    @apply text-[32px] leading-[1.05] font-medium tracking-[-0.04em] text-balance md:text-[44px];
   }
 
-  .btn-primary {
-    @apply bg-primary text-neutral-950 hover:bg-white hover:text-black;
+  /* Botones pill (referencia langdock.com, tamaño de hero y secciones) */
+  .pill {
+    @apply inline-flex items-center justify-center rounded-full border px-4.5 py-2.5 text-sm/[21px] transition-all duration-250 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink;
   }
 
-  .btn-white {
-    @apply bg-white text-black hover:bg-primary hover:text-neutral-950;
+  .pill-dark {
+    @apply border-transparent bg-ink text-white hover:bg-graphite hover:outline-2 hover:outline-graphite/50;
+  }
+
+  .pill-outline {
+    @apply border-ink/15 text-ink hover:border-ink/50;
+  }
+
+  .pill-white {
+    @apply border-transparent bg-white text-ink hover:bg-white/85 hover:outline-2 hover:outline-white/30 focus-visible:outline-white;
   }
 }
 
@@ -49,5 +69,57 @@ body {
   .js [data-reveal]:focus-within {
     opacity: 1;
     translate: none;
+  }
+}
+
+/* Animación de entrada de las maquetas (una sola vez, sin loop).
+   Corre cuando la tarjeta con [data-reveal] recibe .is-visible;
+   --d es el retraso de cada pieza. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js [data-anim="in"],
+  .js [data-anim="pop"] {
+    opacity: 0;
+  }
+
+  .js .is-visible [data-anim="in"] {
+    animation: anim-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) forwards;
+  }
+
+  .js .is-visible [data-anim="pop"] {
+    animation: anim-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0ms) forwards;
+  }
+
+  /* parte con colores vivos y se apaga hasta su estilo final */
+  .js .is-visible [data-anim="age"] {
+    animation: anim-age 1.6s ease-in-out var(--d, 0ms) backwards;
+  }
+}
+
+@keyframes anim-in {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@keyframes anim-pop {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes anim-age {
+  from {
+    opacity: 1;
+    filter: none;
   }
 }

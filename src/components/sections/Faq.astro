@@ -1,94 +1,143 @@
 ---
-import { Plus, ArrowRight } from "@lucide/astro";
+import { ArrowRight } from "@lucide/astro";
 
-const tag = "/ preguntas frecuentes";
+const tag = "/ Preguntas frecuentes";
 const title = "Antes de escribirnos.";
 const subtitle = "Lo que casi todos nos preguntan.";
 const contact = {
   text: "¿Otra duda? Escríbenos",
   href: "https://wa.me/56932393772?text=" + encodeURIComponent("Hola, tengo una duda."),
 };
+// las dudas que deciden la compra van primero: en el celular casi nadie llega al final
 const faqs = [
+  {
+    question: "Vendo por Instagram y WhatsApp. ¿Para qué quiero una web?",
+    answer:
+      "Instagram sirve para que te vean; tu web, para que te elijan sin preguntarte lo mismo cada día. Ahí quedan tus productos, precios, horarios y cómo contactarte: en vez de responder cada mensaje, mandas el link. Y es tuya, no depende del algoritmo. Partimos de cero: nos cuentas tu negocio, incluso por audio, y nosotros armamos todo.",
+  },
+  {
+    question: "Trabajo solo. ¿Me sirve?",
+    answer:
+      "Sí. El plan Inicio es para eso: una página clara con lo que haces, fotos de tus trabajos, dónde atiendes y botones para que te llamen o te escriban por WhatsApp.",
+  },
+  {
+    question: "¿La web es mía?",
+    answer:
+      "Funciona como un arriendo con mantención incluida: mientras estés con nosotros, tu web funciona y está al día. Tu dirección web, tus correos, tus textos y tus fotos son tuyos y se van contigo; si te vas, tu web sigue activa 15 días más, sin costo. Si quieres quedarte también con el diseño, en Presencia y Negocio lo compras por 3 mensualidades de tu plan y te entregamos los archivos de tu sitio.",
+  },
+  {
+    question: "¿Cuándo empiezo a pagar? ¿Y si no me gusta?",
+    answer:
+      "No hay pago inicial ni costo de implementación: la primera mensualidad se paga al empezar el trabajo. Antes de publicar tu web te la mostramos y la ajustamos contigo. Firmamos un contrato simple, sin permanencia mínima: si quieres terminar, avisas con 30 días.",
+  },
+  {
+    question: "Ya tengo web, dominio y correos. ¿Qué pasa con ellos?",
+    answer:
+      "Tu dominio queda a tu nombre y su renovación va incluida en tu plan. Revisamos tu web actual contigo y te decimos si conviene mejorarla o rehacerla; mientras tanto, sigue en línea. Nosotros hacemos el traspaso: antes revisamos tu caso, sin costo, y tus correos siguen funcionando durante el cambio. Si están en Google, Microsoft u otro proveedor, los mantenemos o los migramos, como prefieras.",
+  },
   {
     question: "¿Qué incluye la suscripción?",
     answer:
-      "Todo lo necesario para que tu web funcione: diseño y desarrollo del sitio, hosting, dominio .cl, correo corporativo, certificado de seguridad, actualizaciones y soporte por WhatsApp. Sin cobros extra.",
+      "Todo lo necesario para que tu web funcione: el diseño, tu dirección web (ej.: tunegocio.cl), el correo con tu dominio, los cambios del mes y soporte por WhatsApp. Lo técnico, como el alojamiento, la seguridad y las renovaciones, lo pagamos y lo hacemos nosotros. Lo que no está en tu plan te lo cotizamos antes de hacerlo.",
   },
   {
-    question: "¿Por qué una suscripción y no un pago único?",
+    question: "¿Cuántos cambios incluye?",
     answer:
-      "Porque una web no se entrega y se olvida: hay que mantenerla. Con el pago único, cuando algo falla o envejece quedas solo. Con la suscripción, que funcione siempre es responsabilidad nuestra.",
+      "1 al mes en Inicio, 2 en Presencia y 4 en Negocio. Un cambio es modificar o agregar contenido en lo que ya existe: un texto, una foto, un precio, una promoción o un producto nuevo en tu lista. Varios ajustes en una misma sección, pedidos juntos, cuentan como uno, y un producto con sus variantes (tamaños o colores) es un solo producto. Tus datos de contacto, horarios y redes los actualizamos sin límite.",
   },
   {
-    question: "Ya tengo una web y un dominio. ¿Qué pasa con ellos?",
+    question: "¿No sale más caro que pagar una web una sola vez?",
     answer:
-      "Tu dominio sigue siendo tuyo. Revisamos tu web actual contigo y definimos si conviene mejorarla o rehacerla. En ambos casos nos hacemos cargo de que esté activa, actualizada y funcionando.",
+      "Con el pago único pagas la web, pero después pagas aparte alojamiento, dominio, correo y cada cambio, y cuando algo falla nadie responde. Si hoy solo pagas alojamiento y dominio, pagas para que tu web exista; con nosotros, para que funcione y esté al día.",
   },
   {
-    question: "No tengo web, solo redes sociales. ¿Me sirve?",
+    question: "¿Qué pasa si algo falla?",
     answer:
-      "Sí. Partimos de cero: registramos tu dominio .cl, diseñamos tu sitio y creamos tu correo corporativo. Tú solo nos cuentas de tu negocio.",
+      "Nos escribes por WhatsApp y siempre te responde una persona del equipo, también el fin de semana. Además respaldamos tu web periódicamente: que funcione es responsabilidad nuestra.",
   },
   {
-    question: "¿Cuánto demora tener mi sitio listo?",
+    question: "¿Quién hace los textos y las fotos?",
     answer:
-      "Entre 2 y 3 semanas desde que conversamos y tenemos la información de tu empresa.",
+      "Nos cuentas tu negocio, por escrito o por audio de WhatsApp, y nos mandas tus fotos. Nosotros lo ordenamos y lo adaptamos a tu web. Si necesitas textos o fotos profesionales, te los cotizamos antes.",
   },
   {
-    question: "¿Qué pasa si algo falla o necesito un cambio?",
+    question: "¿Y si mi negocio crece?",
     answer:
-      "Nos escribes por WhatsApp, cualquier día y a cualquier hora. Te respondemos en menos de 24 o 48 horas según tu plan, y los cambios los hacemos nosotros.",
+      "Crecemos contigo. Cambias de plan cuando lo necesites, y si necesitas integraciones, automatizaciones o algo a medida, lo vemos con el mismo equipo. No tienes que buscar otro proveedor.",
   },
   {
-    question: "¿Hay contrato? ¿Qué pasa si quiero cancelar?",
+    question: "¿Trabajan con empresas?",
     answer:
-      "No hay contrato de permanencia. Avisas con 30 días de anticipación y listo: te llevas tu dominio y tu contenido.",
+      "Sí. Firmamos un contrato de servicio simple, sin permanencia mínima, y armamos el plan según lo que necesites. Si prefieres una propuesta formal, escríbenos a hola@octalink.cl.",
   },
 ];
 ---
 
-<section id="faq" class="bg-white lg:scroll-mt-12">
+<section id="faq">
   <div
-    class="container grid gap-12 mx-auto px-5 py-24 lg:max-w-330 lg:px-8 min-[1400px]:px-0 lg:grid-cols-3 lg:gap-16"
+    class="container mx-auto grid grid-cols-1 items-start gap-10 px-5 py-20 | md:grid-cols-2 md:gap-5 md:py-24 lg:max-w-330 lg:px-8 lg:py-24 min-[1400px]:px-0"
   >
-    <!-- header -->
-    <div class="lg:sticky lg:top-36 lg:self-start" data-reveal>
-      <span class="font-mono text-neutral-500 text-xs uppercase">{tag}</span>
-      <h2 class="text-4xl mt-3 lg:text-5xl lg:mt-10">
-        {title}
-        <span class="text-neutral-500">{subtitle}</span>
+    <!-- encabezado -->
+    <div class="flex flex-col items-start gap-8 | md:sticky md:top-24" data-reveal>
+      <div class="text-sm text-ink/70">{tag}</div>
+      <h2
+        class="section-title -mt-4"
+      >
+        {title} <span class="text-ink/55">{subtitle}</span>
       </h2>
       <a
         href={contact.href}
         target="_blank"
         rel="noopener"
-        class="mt-8 inline-flex items-center gap-3 font-mono text-sm font-medium uppercase transition-colors duration-300 hover:text-primary"
+        class="group/link inline-flex items-center gap-3 text-sm text-graphite transition-colors hover:text-ink"
       >
-        {contact.text}
-        <ArrowRight class="text-primary size-5" stroke-width={1} />
+        <span
+          class="flex size-8 flex-none items-center justify-center rounded-full bg-ink/8"
+        >
+          <ArrowRight
+            class="size-5 transition-transform | md:group-hover/link:-rotate-45"
+            stroke-width={1.5}
+            aria-hidden="true"
+          />
+        </span>
+        {contact.text}<span class="sr-only"> (se abre WhatsApp)</span>
+      </a>
+      <a
+        href="/condiciones"
+        class="-mt-4 text-sm text-ink/70 underline decoration-ink/20 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+      >
+        Condiciones del servicio
       </a>
     </div>
 
-    <!-- questions -->
-    <div class="lg:col-span-2 border-b border-neutral-200">
+    <!-- preguntas -->
+    <div class="flex flex-col">
       {
-        faqs.map((faq, index) => (
-          <details class="group border-t border-neutral-200" data-faq data-reveal>
-            <summary class="flex items-baseline gap-4 py-8 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden lg:gap-9">
-              <span class="font-mono text-xs text-neutral-500">
-                0{index + 1}
-              </span>
-              <h3 class="flex-1 text-xl transition-colors duration-300 group-hover:text-primary lg:text-2xl">
+        faqs.map((faq) => (
+          <details
+            class="group border-t border-ink/10 py-6 first:border-t-0 first:pt-1"
+            data-faq
+            data-reveal
+          >
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-8 select-none [&::-webkit-details-marker]:hidden">
+              <h3 class="max-w-120 text-base/[1.5] transition-opacity group-hover:opacity-75">
                 {faq.question}
               </h3>
-              <Plus
-                class="size-6 shrink-0 self-center transition-transform duration-300 group-open:rotate-45 group-open:text-primary"
-                stroke-width={1}
-              />
+              <svg
+                viewBox="0 0 7 4"
+                fill="none"
+                class="h-1.5 w-2.5 shrink-0 opacity-55 transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M0.5 0.5L3.5 3.5L6.5 0.5"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
             </summary>
-            <p class="pb-8 pl-8 pr-10 max-w-2xl text-neutral-600 lg:pl-13">
-              {faq.answer}
-            </p>
+            <p class="pt-3 pr-12 text-ink/80 | max-md:pr-0">{faq.answer}</p>
           </details>
         ))
       }

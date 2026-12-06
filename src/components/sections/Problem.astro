@@ -1,47 +1,283 @@
 ---
-const tag = "/ EL PROBLEMA";
-const title =
-  "Pagaste por una web. Nadie te dijo quién se hace cargo de que funcione.";
+const tag = "/ El problema";
+const title = "Tener web es fácil. Lo difícil es que alguien se haga cargo.";
+const intro =
+  "Si vendes por redes, respondes lo mismo todos los días. Si ya tienes web, nadie la cuida. En los dos casos falta lo mismo: alguien que se haga cargo.";
 const items = [
   {
+    key: "responde",
+    title: "¿Quién responde?",
+    description: "Contestas cien veces lo mismo por WhatsApp: precios, horarios y dónde estás.",
+    bg: "bg-[#e2e2e2]",
+  },
+  {
+    key: "ayuda",
     title: "¿Quién ayuda?",
     description: "Nadie contesta cuando algo falla el fin de semana.",
+    bg: "bg-white",
+    wide: true,
   },
   {
-    title: "¿Quién gestiona?",
-    description: "Hosting, dominio y correo con tres proveedores distintos.",
-  },
-  {
+    key: "actualiza",
     title: "¿Quién actualiza?",
-    description: "El diseño envejece y nadie lo actualiza.",
+    description: "La información queda vieja y nadie la cambia.",
+    bg: "bg-white",
+    wide: true,
+  },
+  {
+    key: "gestiona",
+    title: "¿Quién gestiona?",
+    description: "Tu web, tu dirección y tu correo, cada uno pagado a una empresa distinta.",
+    bg: "bg-[#e2e2e2]",
   },
 ];
+
+// maquetas ilustrativas (no son datos reales)
+const questions = [
+  { time: "10:12", text: "Hola, ¿cuánto sale?" },
+  { time: "10:40", text: "¿Atienden el domingo?" },
+  { time: "11:05", text: "¿Dónde están ubicados?" },
+];
+const messages = [
+  { time: "Sáb 22:14", text: "Hola, la web no carga." },
+  { time: "Dom 10:02", text: "¿Alguien me puede ayudar?" },
+  { time: "Lun 09:30", text: "Seguimos sin web y ya es lunes." },
+];
+const services = [
+  { name: "Donde vive tu web", provider: "Empresa A", due: "12 mar" },
+  { name: "Tu dirección .cl", provider: "NIC Chile", due: "3 ago" },
+  { name: "Tu correo", provider: "Empresa B", due: "21 nov" },
+  { name: "Candado de seguridad", provider: null, due: null },
+];
+const shadow =
+  "shadow-[0_1px_2px_rgba(26,28,33,0.06),0_8px_24px_rgba(26,28,33,0.06)]";
 ---
 
 <section>
   <div
-    class="container grid gap-3 mx-auto px-5 py-24 lg:max-w-330 lg:px-8 min-[1400px]:px-0 lg:grid-cols-3"
+    class="container mx-auto px-5 py-20 | md:py-24 lg:max-w-330 lg:px-8 lg:py-24 min-[1400px]:px-0"
   >
-    <!-- tag -->
-    <div class="font-mono text-neutral-500 text-xs" data-reveal>{tag}</div>
-    <!-- description -->
-    <div class="lg:col-span-2 flex flex-col gap-12">
-      <h2 class="text-4xl lg:text-5xl" data-reveal>{title}</h2>
-
-      <div class="grid gap-3 lg:grid-cols-3">
-        <!-- item -->
-        {
-          items.map((item, index) => (
-            <div class="p-6 border border-neutral-200 bg-white rounded-xl flex flex-col min-h-44 lg:min-h-56" data-reveal>
-              <span class="font-mono text-xs text-neutral-500">
-                0{index + 1}
-              </span>
-              <h3 class="mt-auto text-2xl mb-3">{item.title}</h3>
-              <p class="text-neutral-600">{item.description}</p>
-            </div>
-          ))
-        }
-      </div>
+    <div class="mb-8 max-w-225 | md:mb-12 lg:mb-16" data-reveal>
+      <div class="mb-4 text-sm text-ink/70">{tag}</div>
+      <h2
+        class="section-title"
+      >
+        {title}
+      </h2>
+      <p class="mt-6 max-w-160 text-lg/[1.4] text-ink/70">{intro}</p>
     </div>
+
+    <!-- en escritorio, grilla de 5 columnas: cada fila tiene una tarjeta ancha (3)
+         y una angosta (2), alternadas; en las anchas la maqueta va a la derecha -->
+    <ul class="grid grid-cols-1 gap-5 | md:grid-cols-2 lg:grid-cols-5">
+      {
+        items.map((item) => (
+          <li
+            class:list={[
+              "relative flex flex-col overflow-hidden rounded-xl px-10 pt-10 | max-md:px-6 max-md:pt-6 lg:h-108",
+              item.wide ? "lg:col-span-3" : "lg:col-span-2",
+              item.bg,
+            ]}
+            data-reveal
+          >
+            <div
+              class:list={[
+                "mb-10 max-w-80 | lg:mb-8",
+                item.wide && "lg:max-w-[min(20rem,42%)]",
+              ]}
+            >
+              <h3 class="text-xl/[1.2] tracking-[-0.02em]">{item.title}</h3>
+              <p class="mt-2 text-lg/[1.45] text-ink/70">{item.description}</p>
+            </div>
+
+            <div
+              aria-hidden="true"
+              class:list={[
+                "mt-auto text-[13px] leading-snug tracking-[-0.005em]",
+                item.wide &&
+                  "lg:absolute lg:top-10 lg:right-0 lg:bottom-0 lg:mt-0 lg:flex lg:w-[52%] lg:flex-col lg:justify-end",
+              ]}
+            >
+              {item.key === "responde" && (
+                <div
+                  class={`-mr-10 rounded-tl-2xl border-t border-l border-ink/8 bg-white p-5 pr-10 mask-b-from-75% | max-md:-mr-6 max-md:pr-6 ${shadow}`}
+                >
+                  <div class="mb-4 flex items-center justify-between">
+                    <span class="font-medium">Tu negocio</span>
+                    <span
+                      class="rounded-full bg-[#30a46c] px-2 py-0.5 text-[11px] text-white"
+                      data-anim="pop"
+                      style="--d: 2400ms"
+                    >
+                      23 sin leer
+                    </span>
+                  </div>
+                  <div class="flex flex-col gap-3 pb-8">
+                    {questions.map((message, index) => (
+                      <div
+                        class="flex flex-col items-start gap-1"
+                        data-anim="in"
+                        style={`--d: ${500 + index * 600}ms`}
+                      >
+                        <span class="pl-1 text-[11px] text-ink/40">
+                          Cliente · {message.time}
+                        </span>
+                        <p class="max-w-60 rounded-2xl rounded-tl-md border border-ink/8 bg-ink/3 px-3.5 py-2.5">
+                          {message.text}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {item.key === "ayuda" && (
+                <div
+                  class={`-mr-10 rounded-tl-2xl border-t border-l border-ink/8 bg-white p-5 pr-10 mask-b-from-75% | max-md:-mr-6 max-md:pr-6 ${shadow}`}
+                >
+                  <div class="mb-4 flex items-center justify-between">
+                    <span class="font-medium">Soporte de tu web</span>
+                    <span class="text-xs text-ink/40">Últ. vez hace 5 días</span>
+                  </div>
+                  <div class="flex flex-col gap-3">
+                    {messages.map((message, index) => (
+                      <div
+                        class="flex flex-col items-end gap-1"
+                        data-anim="in"
+                        style={`--d: ${500 + index * 700}ms`}
+                      >
+                        <span class="pr-1 text-[11px] text-ink/40">
+                          {message.time}
+                        </span>
+                        <p class="max-w-60 rounded-2xl rounded-tr-md border border-ink/8 bg-ink/3 px-3.5 py-2.5">
+                          {message.text}
+                        </p>
+                        <span
+                          class="pr-1 text-[11px] text-ink/40"
+                          data-anim="in"
+                          style={`--d: ${800 + index * 700}ms`}
+                        >
+                          ✓ Enviado
+                        </span>
+                      </div>
+                    ))}
+                    <div
+                      class="mt-1 flex items-center gap-1.5 pb-8 text-xs text-[#e5484d]"
+                      data-anim="pop"
+                      style="--d: 2700ms"
+                    >
+                      <span class="size-1.5 rounded-full bg-[#e5484d]"></span>
+                      Sin respuesta
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {item.key === "gestiona" && (
+                <div
+                  class={`overflow-hidden rounded-t-xl border-x border-t border-ink/8 bg-white mask-b-from-80% ${shadow}`}
+                >
+                  <table class="w-full text-left">
+                    <thead class="bg-ink/3 text-ink/70">
+                      <tr>
+                        <th class="px-3 py-3 font-normal lg:py-2.5">Qué pagas</th>
+                        <th class="border-l border-ink/8 px-3 py-3 font-normal lg:py-2.5">
+                          A quién
+                        </th>
+                        <th class="border-l border-ink/8 px-3 py-3 font-normal lg:py-2.5">
+                          Vence
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {services.map((service, index) => (
+                        <tr
+                          class="border-t border-ink/8"
+                          data-anim="in"
+                          style={`--d: ${400 + index * 180}ms`}
+                        >
+                          <td class="px-3 py-3.5 lg:py-3">{service.name}</td>
+                          <td class="border-l border-ink/8 px-3 py-3.5 lg:py-3">
+                            {service.provider ?? (
+                              <span class="inline-block text-ink/40" data-anim="pop" style="--d: 1500ms">
+                                Sin asignar
+                              </span>
+                            )}
+                          </td>
+                          <td class="border-l border-ink/8 px-3 py-3.5 lg:py-3 whitespace-nowrap">
+                            {service.due ?? (
+                              <span class="inline-block text-[#e5484d]" data-anim="pop" style="--d: 1700ms">
+                                Vencido
+                              </span>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                      <tr
+                        class="border-t border-ink/8 text-ink/40"
+                        data-anim="in"
+                        style="--d: 1120ms"
+                      >
+                        <td class="px-3 py-3.5 lg:py-3">3 claves</td>
+                        <td class="border-l border-ink/8 px-3 py-3.5 lg:py-3">
+                          3 cobros
+                        </td>
+                        <td class="border-l border-ink/8 px-3 py-3.5 lg:py-3">—</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {item.key === "actualiza" && (
+                <div class="relative mb-10 rounded-xl bg-ink/5 p-6 pb-10 | max-md:mb-6 lg:mr-10">
+                  <div
+                    class={`overflow-hidden rounded-lg bg-white ${shadow}`}
+                    data-anim="in"
+                    style="--d: 400ms"
+                  >
+                    <div class="flex items-center gap-2 border-b border-ink/6 px-3 py-2">
+                      <span class="flex gap-1">
+                        <span class="size-1.5 rounded-full bg-ink/15"></span>
+                        <span class="size-1.5 rounded-full bg-ink/15"></span>
+                        <span class="size-1.5 rounded-full bg-ink/15"></span>
+                      </span>
+                      <span class="mx-auto rounded-full bg-ink/5 px-3 py-0.5 text-[11px] text-ink/50">
+                        tuempresa.cl
+                      </span>
+                    </div>
+                    <div
+                      class="flex flex-col gap-2 p-4 opacity-80 saturate-50"
+                      data-anim="age"
+                      style="--d: 1100ms"
+                    >
+                      <p class="font-serif text-base text-[#2b4fa8] underline">
+                        Bienvenidos a nuestro sitio web
+                      </p>
+                      <div class="h-14 rounded-sm bg-[repeating-linear-gradient(45deg,#1a1c210d_0_6px,transparent_6px_12px)]"></div>
+                      <span class="h-1.5 w-4/5 rounded-full bg-ink/10"></span>
+                      <span class="h-1.5 w-3/5 rounded-full bg-ink/10"></span>
+                      <span class="mt-2 text-center font-serif text-[10px] text-ink/40">
+                        © 2019 Tu Empresa
+                      </span>
+                    </div>
+                  </div>
+                  <div
+                    class="absolute -bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/60 p-1"
+                    data-anim="pop"
+                    style="--d: 2500ms"
+                  >
+                    <div class={`flex items-center gap-2 rounded-full bg-white px-4 py-2 whitespace-nowrap ${shadow}`}>
+                      <span class="size-2 rounded-full bg-[#f5a524]"></span>
+                      Última actualización: hace 3 años
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>

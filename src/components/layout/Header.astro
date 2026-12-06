@@ -1,84 +1,94 @@
 ---
-import LogoIcon from "../LogoIcon.astro";
+import Logo from "../Logo.astro";
 
+// en móvil no hay menú: la página es corta y se recorre con scroll
 const items = [
-  { href: "#", label: "Inicio" },
-  { href: "#como-funciona", label: "Cómo" },
-  { href: "#casos", label: "Casos" },
-  { href: "#planes", label: "Planes" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#como-funciona", label: "Cómo funciona" },
+  { href: "/#casos", label: "Casos" },
+  { href: "/#planes", label: "Planes" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 const cta = {
-  text: "Iniciar proyecto",
-  mobileText: "Hablemos",
+  text: "Escríbenos",
+  mobileText: "WhatsApp",
   href:
     "https://wa.me/56932393772?text=" +
-    encodeURIComponent("Hola, quiero iniciar un proyecto con Octalink."),
+    encodeURIComponent("Hola, quiero saber más sobre Octalink."),
+};
+
+const announcement = {
+  text: "Sin pago inicial. Tu web lista en 2 a 3 semanas.",
+  link: { href: "/#planes", label: "Ver planes" },
 };
 ---
 
 <header
-  id="site-header"
-  class="group fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-in-out | [&.hs]:bg-neutral-950"
+  class="fixed inset-x-0 top-0 z-50 bg-smoke text-ink tracking-[-0.01em]"
 >
-  <!-- header | group-[.hs]:py-3.5 -->
+  <!-- barra principal -->
   <div
-    class="container max-w-330 mx-auto px-5 py-6 transition-all duration-500 ease-in-out | lg:px-8 min-[1400px]:px-0 lg:py-12 lg:group-[.hs]:py-9 flex items-center justify-between"
+    class="container max-w-330 mx-auto px-5 h-13 flex items-center justify-between gap-7 | lg:px-8 min-[1400px]:px-0"
   >
-    <!-- logo | group-[.hs]:text-neutral-800 -->
-    <a href="/" class="flex items-center gap-2 text-white w-45">
-      <!-- | group-[.hs]:size-5 -->
-      <LogoIcon
-        class="size-8 transition-all duration-500 ease-in-out | group-[.hs]:rotate-180 group-[.hs]:text-primary"
-      />
-      <!-- | group-[.hs]:text-2xl -->
-      <span class="text-3xl font-light transition-all duration-500 ease-in-out">
-        OCTALINK
-      </span>
-    </a>
-
-    <!-- navigation -->
-    <nav
-      class="hidden text-neutral-400 font-mono text-xs uppercase gap-10 lg:flex"
-    >
-      {
-        items.map((item) => (
-          <a
-            href={item.href}
-            class="px-2.5 py-1.5 hover:bg-white/10 hover:text-white rounded-sm transition-colors"
-          >
-            {item.label}
-          </a>
-        ))
-      }
-    </nav>
-
-    <!-- cta -->
-    <div>
-      <a
-        href={cta.href}
-        class="btn btn-primary px-3.5 text-xs | lg:w-45 lg:px-5 lg:text-sm"
-        target="_blank"
-        rel="noopener"
-      >
-        <!-- en móvil no hay menú: el botón queda como único acceso directo -->
-        <span class="lg:hidden">{cta.mobileText}</span>
-        <span class="hidden lg:inline">{cta.text}</span>
+    <div class="h-full flex items-center gap-7">
+      <!-- logo -->
+      <a href="/" aria-label="Octalink, inicio" class="flex items-center">
+        <Logo class="h-[23px] w-auto" />
       </a>
+
+      <!-- navegación: al pasar sobre un ítem, los demás se atenúan -->
+      <nav
+        aria-label="Principal"
+        class="group/menu hidden h-full items-stretch lg:flex"
+      >
+        {
+          items.map((item) => (
+            <a
+              href={item.href}
+              class="flex h-full items-center px-2.5 text-sm/[21px] transition-opacity duration-200 group-hover/menu:opacity-40 hover:opacity-100!"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
     </div>
+
+    <!-- acción: un solo destino, WhatsApp -->
+    <a
+      href={cta.href}
+      target="_blank"
+      rel="noopener"
+      aria-label="Escríbenos por WhatsApp"
+      class="inline-flex items-center rounded-full bg-ink px-3 py-1.5 text-sm/[21px] text-white transition-all duration-250 hover:bg-graphite hover:outline-2 hover:outline-graphite/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+    >
+      <span class="lg:hidden">{cta.mobileText}</span>
+      <span class="max-lg:hidden">{cta.text}</span>
+    </a>
   </div>
 </header>
 
-<script>
-  const header = document.getElementById("site-header");
-  const hero = document.getElementById("section-hero");
-  // en pantallas bajas el hero termina antes de los 450px
-  const limit = () =>
-    Math.min(450, (hero?.offsetHeight ?? 450) - (header?.offsetHeight ?? 0));
-  const onScroll = () =>
-    header?.classList.toggle("hs", window.scrollY > limit());
-
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-</script>
+<!-- anuncio: en el flujo de la página, bajo el header fijo; se va con el scroll -->
+<aside aria-label="Anuncio">
+<a
+  href={announcement.link.href}
+  class="mt-13 flex h-10 items-center justify-center gap-2 bg-[#e9e9ea] text-sm/[1.4] tracking-[-0.01em] text-graphite transition-colors hover:bg-[#e5e5e6] | max-md:h-auto max-md:flex-col max-md:items-start max-md:px-5 max-md:py-4"
+>
+  <span>{announcement.text}</span>
+  <span class="inline-flex items-center gap-1 text-ink/70">
+    {announcement.link.label}
+    <svg
+      class="size-4"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3 8h10M9 4l4 4-4 4"></path>
+    </svg>
+  </span>
+</a>
+</aside>
