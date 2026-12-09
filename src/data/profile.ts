@@ -57,93 +57,97 @@ export const heroData = {
 
 export const projectsData: WorkProject[] = [
   {
-    id: "altura",
-    title: "Altura",
+    id: "octalink",
+    title: "Octalink",
     category: "Sitio web",
     description:
-      "Software de reservas y check-in para centros de escalada. El sitio muestra cómo los socios reservan su bloque horario, firman el descargo y entran sin fila.",
-    liveUrl: "https://example.com/altura",
+      "Páginas web para pymes como servicio mensual, con hosting y soporte incluidos. El sitio explica en simple qué incluye cada plan, cómo se trabaja y qué pasa después del lanzamiento.",
+    liveUrl: "https://octalink.cl",
     slidesLabel:
-      "Altura, sitio web para software de reservas. Vistas de portada, funcionalidades, proceso en tres pasos, caso de cliente y planes.",
+      "Octalink, sitio web de páginas web para pymes. Vistas de portada, problema, cómo funciona, casos y planes.",
     slides: [
       {
-        src: "https://placehold.co/1200x1020/f3f4f6/18181b?text=Altura+%C2%B7+01+Portada",
-        alt: "Altura portada con selector de horario",
+        src: "/work/octalink/01-portada.webp",
+        alt: "Octalink portada con propuesta de valor y accesos por tipo de cliente",
       },
       {
-        src: "https://placehold.co/1200x1020/e5e7eb/18181b?text=Altura+%C2%B7+02+Funciones",
-        alt: "Altura sección de funcionalidades",
+        src: "/work/octalink/02-problema.webp",
+        alt: "Octalink sección del problema con ejemplos de chats sin respuesta",
       },
       {
-        src: "https://placehold.co/1200x1020/f3f4f6/18181b?text=Altura+%C2%B7+03+Proceso",
-        alt: "Altura cómo funciona en tres pasos",
+        src: "/work/octalink/03-como-funciona.webp",
+        alt: "Octalink cómo funciona en cuatro pasos",
       },
       {
-        src: "https://placehold.co/1200x1020/e5e7eb/18181b?text=Altura+%C2%B7+04+Casos",
-        alt: "Altura historia de cliente y resultados",
+        src: "/work/octalink/04-casos.webp",
+        alt: "Octalink caso de cliente con resultados",
       },
       {
-        src: "https://placehold.co/1200x1020/f3f4f6/18181b?text=Altura+%C2%B7+05+Planes",
-        alt: "Altura tabla de planes y precios",
+        src: "/work/octalink/05-planes.webp",
+        alt: "Octalink tabla de planes y precios",
       },
     ],
   },
   {
-    id: "bruma",
-    title: "Bruma",
-    category: "Sitio web",
+    id: "qforest",
+    title: "QForest",
+    category: "Plataforma web",
     description:
-      "Analista con IA para equipos de seguridad saturados de alertas. Explica cómo Bruma verifica cada incidente, contiene riesgos reales y respeta reglas del equipo.",
+      "Plataforma para el control de operaciones forestales. Reúne contratos, flota y rendimiento de máquinas, cámaras en streaming desde faena y seguimiento GPS en tiempo real.",
     slidesLabel:
-      "Bruma, sitio web para plataforma de seguridad. Vistas de portada, flujo de alertas, automatización y métricas.",
+      "QForest, plataforma de control forestal. Vistas de gestión de contratos, ficha de máquina, mapa GPS en tiempo real, listado de cámaras y grilla de streaming.",
     slides: [
       {
-        src: "https://placehold.co/1200x1020/14161a/e5e7eb?text=Bruma+%C2%B7+01+Portada",
-        alt: "Bruma portada oscura",
+        src: "/work/qforest/01-contratos.webp",
+        alt: "QForest gestión de contratos con indicadores y listado",
       },
       {
-        src: "https://placehold.co/1200x1020/1d2026/e5e7eb?text=Bruma+%C2%B7+02+Alertas",
-        alt: "Bruma flujo de verificación de alertas",
+        src: "/work/qforest/02-maquina.webp",
+        alt: "QForest ficha de máquina con especificaciones y tracker GPS",
       },
       {
-        src: "https://placehold.co/1200x1020/14161a/e5e7eb?text=Bruma+%C2%B7+03+Reglas",
-        alt: "Bruma panel de automatización",
+        src: "/work/qforest/03-geotrack.webp",
+        alt: "QForest mapa con la flota en tiempo real",
       },
       {
-        src: "https://placehold.co/1200x1020/1d2026/e5e7eb?text=Bruma+%C2%B7+04+M%C3%A9tricas",
-        alt: "Bruma resultados e impacto",
+        src: "/work/qforest/04-vision.webp",
+        alt: "QForest cámaras por contrato con estado en vivo",
+      },
+      {
+        src: "/work/qforest/05-camaras.webp",
+        alt: "QForest grilla de cámaras en streaming",
       },
     ],
   },
   {
-    id: "refugio",
-    title: "Refugio",
+    id: "rhl",
+    title: "RHL Real Estate",
     category: "Sitio web",
     description:
-      "Red de cabañas privadas en el sur para escapadas tranquilas. Permite filtrar por ubicación, revisar comodidades y reservar estadías en pocos clics.",
-    liveUrl: "https://example.com/refugio",
+      "Portal de propiedades para una corredora en Concepción. Está conectado a EasyBroker por API: cada propiedad que el equipo publica o actualiza allí aparece sola en la web, sin publicar dos veces.",
+    liveUrl: "https://www.rhlrealestate.cl",
     slidesLabel:
-      "Refugio, sitio web de cabañas privadas. Vistas de portada, catálogo, detalles de cabaña y reserva.",
+      "RHL Real Estate, portal de propiedades. Vistas de portada con buscador, propiedades destacadas, propiedades exclusivas, listado con filtros y ficha de propiedad.",
     slides: [
       {
-        src: "https://placehold.co/1200x1020/ece8e1/292524?text=Refugio+%C2%B7+01+Portada",
-        alt: "Refugio portada editorial",
+        src: "/work/rhl/01-portada.webp",
+        alt: "RHL Real Estate portada con buscador de propiedades",
       },
       {
-        src: "https://placehold.co/1200x1020/e2ddd3/292524?text=Refugio+%C2%B7+02+Destinos",
-        alt: "Refugio catálogo de ubicaciones",
+        src: "/work/rhl/02-propiedades-home.webp",
+        alt: "RHL Real Estate propiedades destacadas",
       },
       {
-        src: "https://placehold.co/1200x1020/ece8e1/292524?text=Refugio+%C2%B7+03+Caba%C3%B1a",
-        alt: "Refugio ficha de cabaña",
+        src: "/work/rhl/03-exclusivas.webp",
+        alt: "RHL Real Estate carrusel de propiedades exclusivas",
       },
       {
-        src: "https://placehold.co/1200x1020/e2ddd3/292524?text=Refugio+%C2%B7+04+Galer%C3%ADa",
-        alt: "Refugio galería interior",
+        src: "/work/rhl/04-listado.webp",
+        alt: "RHL Real Estate listado de propiedades con filtros",
       },
       {
-        src: "https://placehold.co/1200x1020/ece8e1/292524?text=Refugio+%C2%B7+05+Reserva",
-        alt: "Refugio flujo de reserva",
+        src: "/work/rhl/05-ficha.webp",
+        alt: "RHL Real Estate ficha de propiedad con galería y contacto",
       },
     ],
   },
