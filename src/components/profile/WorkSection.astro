@@ -10,9 +10,9 @@ import WorkCard from "./WorkCard.astro";
 
   <ul class="work-section__list enter">
     {
-      projectsData.map((project) => (
+      projectsData.map((project, index) => (
         <li>
-          <WorkCard project={project} />
+          <WorkCard project={project} priority={index === 0} />
         </li>
       ))
     }

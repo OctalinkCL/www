@@ -1,23 +1,87 @@
 ---
-import { testimonialData } from "../../data/profile";
+import { ArrowLeft, ArrowRight } from "@lucide/astro";
+import { testimonialsData } from "../../data/profile";
+
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
 ---
 
-<section class="testimonial" aria-label="Testimonio">
-  <figure class="testimonial__figure">
-    <blockquote class="testimonial__quote body-large">
-      <p>{testimonialData.quote}</p>
-    </blockquote>
-    <figcaption class="testimonial__author label">
-      <img
-        src={testimonialData.avatar}
-        alt={testimonialData.avatarAlt}
-        width="32"
-        height="32"
-        loading="lazy"
-        decoding="async"
-        class="avatar"
-      />
-      {testimonialData.author}
-    </figcaption>
-  </figure>
+<section
+  class="testimonials"
+  aria-roledescription="carrusel"
+  aria-label={testimonialsData.label}
+  data-testimonials
+>
+  <ul class="testimonials__track" tabindex="0" data-track>
+    {
+      testimonialsData.items.map((item, index) => (
+        <li
+          class="testimonials__slide"
+          aria-roledescription="testimonio"
+          aria-label={`${index + 1} de ${testimonialsData.items.length}`}
+        >
+          <figure class="testimonial__figure">
+            <blockquote class="testimonial__quote body-large">
+              <p>{item.quote}</p>
+            </blockquote>
+            <figcaption class="testimonial__author label">
+              <span class="testimonial__initials" aria-hidden="true">
+                {initials(item.author)}
+              </span>
+              {item.author}, {item.role}
+            </figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="testimonials__controls">
+    <button class="icon-button" type="button" aria-label="Testimonio anterior" data-prev>
+      <ArrowLeft size={18} stroke-width={1.75} aria-hidden="true" />
+    </button>
+    <button class="icon-button" type="button" aria-label="Testimonio siguiente" data-next>
+      <ArrowRight size={18} stroke-width={1.75} aria-hidden="true" />
+    </button>
+  </div>
 </section>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-testimonials]")) {
+    const track = root.querySelector<HTMLElement>("[data-track]");
+    const prev = root.querySelector<HTMLButtonElement>("[data-prev]");
+    const next = root.querySelector<HTMLButtonElement>("[data-next]");
+    if (!track || !prev || !next) continue;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const slides = () => [...track.children] as HTMLElement[];
+
+    const step = () => {
+      const [first, second] = slides();
+      if (!first) return track.clientWidth;
+      return second ? second.offsetLeft - first.offsetLeft : first.offsetWidth;
+    };
+
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+    };
+
+    const go = (dir: 1 | -1) =>
+      track.scrollBy({
+        left: dir * step(),
+        behavior: reduceMotion.matches ? "auto" : "smooth",
+      });
+
+    prev.addEventListener("click", () => go(-1));
+    next.addEventListener("click", () => go(1));
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+</script>

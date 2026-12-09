@@ -28,7 +28,9 @@ const {
     className,
   ]}
 >
-  {label}
+  <span>
+    {label}{external && <span class="visually-hidden"> (se abre en una nueva pestaña)</span>}
+  </span>
   <span class="button__icon" aria-hidden="true">
     <ArrowUpRightIcon class="button__arrow" />
     <ArrowUpRightIcon class="button__arrow button__arrow--next" />

@@ -843,7 +843,11 @@ li {
 }
 
 .work-card__tags {
+  margin: 0;
   color: var(--color-text);
+  /* Es un h3 por semántica: hereda la tipografía body-small del contenedor */
+  font: inherit;
+  text-wrap: pretty;
 }
 
 .work-card__tag {
@@ -1019,6 +1023,11 @@ li {
   inset: -10px;
 }
 
+/* La píldora es blanca en ambos temas: el anillo de foco usa el color del icono para mantener contraste en modo oscuro */
+.sequence__pause:focus-visible {
+  outline-color: oklch(30% 0.01 260);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .sequence__pause:hover {
     background: oklch(50% 0.01 260 / 0.12);
@@ -1155,9 +1164,57 @@ li {
 }
 
 /* Testimonio */
-.testimonial__figure {
+.testimonials {
   display: flex;
   flex-direction: column;
+  gap: var(--space-16);
+}
+
+.testimonials__track {
+  display: flex;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.testimonials__track::-webkit-scrollbar {
+  display: none;
+}
+
+.testimonials__track:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+  border-radius: var(--radius-16);
+}
+
+.testimonials__slide {
+  display: flex;
+  flex: 0 0 88%;
+  scroll-snap-align: start;
+}
+
+.testimonials__controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-4);
+}
+
+.testimonials__controls .icon-button:disabled {
+  background: transparent;
+  opacity: 0.35;
+  cursor: default;
+}
+
+.testimonial__figure {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
   gap: var(--space-32);
   margin: 0;
   padding: var(--space-24);
@@ -1179,6 +1236,20 @@ li {
   align-items: center;
   gap: var(--space-16);
   color: var(--color-text-muted);
+}
+
+.testimonial__initials {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0;
 }
 
 /* Tarjeta CTA final con ola de puntos */

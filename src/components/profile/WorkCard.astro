@@ -5,21 +5,28 @@ import WorkSlideshow from "./WorkSlideshow.astro";
 
 interface Props {
   project: WorkProject;
+  /** Primera tarjeta: su primera imagen se carga con prioridad (candidata a LCP en desktop) */
+  priority?: boolean;
 }
 
-const { project } = Astro.props;
+const { project, priority = false } = Astro.props;
 const hasLink = Boolean(project.liveUrl);
 ---
 
 <div class:list={["work-card", { "work-card--link": hasLink }]}>
-  <WorkSlideshow slides={project.slides} ariaLabel={project.slidesLabel} />
+  <WorkSlideshow
+    slides={project.slides}
+    ariaLabel={project.slidesLabel}
+    title={project.title}
+    priority={priority}
+  />
 
   <div class="work-card__info">
     <div class="work-card__meta body-small">
-      <p class="work-card__tags">
+      <h3 class="work-card__tags">
         <span class="work-card__tag">{project.title} ·</span>{" "}
         <span class="work-card__tag">{project.category}</span>
-      </p>
+      </h3>
 
       {
         project.liveUrl && (
@@ -29,9 +36,8 @@ const hasLink = Boolean(project.liveUrl);
             target="_blank"
             rel="noopener"
           >
-            Ver en vivo
-            <span class="visually-hidden">
-              : {project.title} (se abre en una nueva pestaña)
+            <span>
+              Ver en vivo<span class="visually-hidden">: {project.title} (se abre en una nueva pestaña)</span>
             </span>
             <ArrowUpRightIcon class="work-card__link-icon" />
           </a>

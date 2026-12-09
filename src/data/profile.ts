@@ -32,17 +32,17 @@ export interface ProfileFact {
 }
 
 export const profileMeta = {
-  title: "Juan Andrés Maurelia · Senior Product Designer",
+  title: "Juan Andrés Maurelia · Senior Product Designer UX/UI y Front-End",
   description:
-    "Senior Product Designer con 13 años de experiencia en UX/UI y front-end. Llevo productos digitales desde la investigación con usuarios hasta producción.",
+    "Senior Product Designer UX/UI y front-end en Chile, con 13 años en consumo masivo, industria forestal, salud y medios. De la investigación con usuarios a producción.",
 };
 
 export const heroData = {
-  eyebrow: "JUAN ANDRÉS · Senior Product Designer",
+  eyebrow: "Juan Andrés Maurelia · Senior Product Designer",
   avatar: "/profile/juan-andres.webp",
-  avatarAlt: "Juan Andrés Maurelia",
-  title: "Diseño y construyo sitios web para empresas que superaron su primera versión.",
-  lead: "Una sola persona desde la investigación con usuarios hasta un producto rápido en producción, para que nada se pierda entre diseño y código. 13 años trabajando así en productos de uso diario.",
+  avatarAlt: "",
+  title: "Diseño productos digitales y los llevo hasta producción.",
+  lead: "13 años en UX/UI y front-end para consumo masivo, industria forestal, geoespacial, salud y medios. Investigo con usuarios, diseño la interfaz y escribo el código, así nada se pierde entre diseño y desarrollo.",
   ctaLabel: "Hablemos",
   ctaHref: "#contact",
   availability: "Agendando proyectos para Q1 2027",
@@ -61,7 +61,7 @@ export const projectsData: WorkProject[] = [
     title: "Octalink",
     category: "Sitio web",
     description:
-      "Pymes con su web siempre al día sin preocuparse de la parte técnica: diseño, hosting y soporte en una sola mensualidad. Cofundé Octalink y diseñé y desarrollé el sitio, que explica en simple cada plan y cómo se trabaja.",
+      "Pymes con su web siempre al día, sin preocuparse de lo técnico: diseño, hosting y soporte en una sola mensualidad. Cofundé Octalink y diseñé y desarrollé su sitio, que explica en simple cada plan y cómo se trabaja.",
     liveUrl: "https://octalink.cl",
     slidesLabel:
       "Octalink, sitio web de páginas web para pymes. Vistas de portada, problema, cómo funciona, casos y planes.",
@@ -93,7 +93,7 @@ export const projectsData: WorkProject[] = [
     title: "QForest",
     category: "Plataforma web",
     description:
-      "La operación forestal completa en un solo lugar: contratos, flota y rendimiento de máquinas, cámaras en streaming desde faena y GPS en tiempo real. Diseñé las interfaces y desarrollé el front-end de la plataforma.",
+      "La operación forestal completa en un solo lugar: contratos, flota y rendimiento de máquinas, cámaras de faena en streaming y GPS en tiempo real. Diseñé las interfaces y desarrollé el front-end de la plataforma.",
     slidesLabel:
       "QForest, plataforma de control forestal. Vistas de gestión de contratos, ficha de máquina, mapa GPS en tiempo real, listado de cámaras y grilla de streaming.",
     slides: [
@@ -124,7 +124,7 @@ export const projectsData: WorkProject[] = [
     title: "RHL Real Estate",
     category: "Sitio web",
     description:
-      "La corredora publica cada propiedad una sola vez en EasyBroker y aparece sola en su web, siempre actualizada. Diseñé y desarrollé el portal y su integración por API.",
+      "La corredora publica cada propiedad una sola vez en EasyBroker y aparece sola en su web, siempre actualizada. Diseñé y desarrollé el portal, con buscador y filtros, y su integración por API.",
     liveUrl: "https://www.rhlrealestate.cl",
     slidesLabel:
       "RHL Real Estate, portal de propiedades. Vistas de portada con buscador, propiedades destacadas, propiedades exclusivas, listado con filtros y ficha de propiedad.",
@@ -157,7 +157,7 @@ export const projectsData: WorkProject[] = [
     category: "App y web B2B",
     liveUrl: "https://micarroccu.cl/",
     description:
-      "Un canal de pedidos en web y app que ayudó a aumentar las ventas digitales de CCU. Construí en Figma la librería de componentes sobre el diseño existente y la marca CCU, y con ella diseñé los flujos de pedido, de los wireframes a las pantallas finales.",
+      "Un canal B2B de pedidos en web y app que contribuyó a aumentar las ventas digitales de CCU. Armé en Figma la librería de componentes sobre la marca y el diseño existentes, y con ella diseñé los flujos de pedido, de wireframes a pantallas finales.",
     slidesLabel:
       "MiCarro, portal B2B de pedidos de CCU. Vistas del catálogo web, componentes de botones y cantidades en Figma, pantallas de la app en celular y flujo de pedidos.",
     slides: [
@@ -184,7 +184,7 @@ export const projectsData: WorkProject[] = [
     title: "Automatización de porterías · Arauco",
     category: "Investigación UX",
     description:
-      "Un equipo alineado en un alcance acotado y un MVP para automatizar el ingreso y egreso de camiones en la planta Cholguán. Mapeé el proceso real en portería y diseñé el taller: Scope Canvas, acuerdos de trabajo y prototipado.",
+      "Un equipo alineado en torno a un alcance claro y un MVP para automatizar el ingreso y egreso de camiones en la planta Cholguán. Mapeé el proceso real en portería y diseñé el taller: Scope Canvas, acuerdos de trabajo y prototipado.",
     slidesLabel:
       "Taller de automatización de porterías para Arauco, en FigJam. Vistas ampliadas del mapeo de ingreso de camiones, Scope Canvas, objetivo del taller, acuerdos para la jornada y agenda completa.",
     slides: [
@@ -215,9 +215,9 @@ export const projectsData: WorkProject[] = [
 export const aboutData = {
   title: "Sobre mí",
   paragraphs: [
-    "Soy Juan Andrés Maurelia González, Senior Product Designer con foco en UX/UI y desarrollo front-end.",
-    "Llevo 13 años creando productos digitales para consumo masivo, industria forestal, geoespacial, salud y medios. Combino investigación de usuarios, diseño de interfaces y código, así que puedo llevar una idea desde el descubrimiento hasta producción sin que nada se pierda en el traspaso.",
-    "Integro IA en todo el proceso, de la investigación al código, para entregar más rápido sin bajar la calidad. He liderado equipos de diseño y trabajado con equipos de distintos países.",
+    "Soy Juan Andrés Maurelia González, Senior Product Designer con 13 años de experiencia en UX/UI y desarrollo front-end. Hoy lidero UX/UI y front-end en Heligrafics, entre España y Chile, y soy cofundador de Octalink.",
+    "He diseñado productos digitales para consumo masivo, industria forestal, geoespacial, salud y medios, en proyectos para CCU, Arauco, Canal 13 y BioBioChile, entre otros. Combino investigación de usuarios, diseño de interfaces y código, así que puedo llevar una idea desde el descubrimiento hasta producción sin que nada se pierda en el traspaso.",
+    "He liderado equipos de diseño y trabajado con equipos de distintos países. Integro IA en todo el proceso, de la investigación al código, para entregar más rápido sin bajar la calidad. También creé Relevent, un sistema de control de acceso usado en 4 recintos y más de 400 eventos.",
     "Fuera del trabajo: ciclismo, rugby y HYROX.",
   ],
   facts: [
@@ -240,7 +240,7 @@ export const aboutData = {
     {
       term: "Diseño",
       value:
-        "Investigación de usuarios, arquitectura de información, UI, design systems, prototipado, testing de usabilidad, Figma",
+        "Investigación de usuarios, estrategia de producto, arquitectura de información, UI, design systems, prototipado, testing de usabilidad, Figma",
     },
     {
       term: "Front-end",
@@ -253,7 +253,7 @@ export const aboutData = {
     },
     {
       term: "Gestión",
-      value: "Liderazgo de equipos, metodologías ágiles, gestión de stakeholders",
+      value: "Liderazgo de equipos de diseño, metodologías ágiles, gestión de stakeholders",
     },
     {
       term: "Idiomas",
@@ -270,17 +270,38 @@ export const aboutData = {
   ] satisfies ProfileFact[],
 };
 
-export const testimonialData = {
-  quote:
-    "He trabajado con muchos diseñadores dirigiendo startups, pero trabajar con Juan Andres estuvo a otro nivel. Comunicación clara, ejecución precisa y resultados que se notaron desde el primer día.",
-  author: "Camila Lagos, Estudio Norte",
-  avatar: "https://placehold.co/64x64/242424/f9f9f9?text=CL",
-  avatarAlt: "Camila Lagos",
+export interface Testimonial {
+  quote: string;
+  author: string;
+  role: string;
+}
+
+// TODO: reemplazar por recomendaciones reales (por ejemplo, de LinkedIn) antes de publicar.
+export const testimonialsData = {
+  label: "Testimonios",
+  items: [
+    {
+      quote:
+        "He trabajado con muchos diseñadores dirigiendo startups, pero trabajar con Juan Andres estuvo a otro nivel. Comunicación clara, ejecución precisa y resultados que se notaron desde el primer día.",
+      author: "Camila Lagos",
+      role: "Estudio Norte",
+    },
+    {
+      quote: "Testimonio pendiente: pega aquí una recomendación real.",
+      author: "Nombre Apellido",
+      role: "Cargo · Empresa",
+    },
+    {
+      quote: "Testimonio pendiente: pega aquí una recomendación real.",
+      author: "Nombre Apellido",
+      role: "Cargo · Empresa",
+    },
+  ] satisfies Testimonial[],
 };
 
 export const contactCtaData = {
-  title: "¿Tienes un proyecto en mente?",
-  text: "Cuéntame en qué estás trabajando y dónde necesitas destrabar el diseño o el código.",
+  title: "¿Conversamos?",
+  text: "Si buscas a alguien para tu equipo o necesitas destrabar el diseño o el código de un proyecto, cuéntame en qué estás trabajando.",
   email: "juan.maurelia@gmail.com",
   primary: {
     label: "Escríbeme",
@@ -308,5 +329,5 @@ export const navData = {
 };
 
 export const footerData = {
-  copyright: "© 2026 JUAN ANDRÉS MAURELIA",
+  copyright: "© 2026 Juan Andrés Maurelia",
 };

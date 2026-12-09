@@ -3,7 +3,7 @@ import { navData } from "../../data/profile";
 import ArrowUpRightIcon from "./ArrowUpRightIcon.astro";
 ---
 
-<div class="site-header">
+<header class="site-header">
   <button class="icon-button theme-toggle" type="button" aria-label="Cambiar tema">
     <!-- Sol: visible en modo oscuro para cambiar a claro -->
     <svg
@@ -121,7 +121,7 @@ import ArrowUpRightIcon from "./ArrowUpRightIcon.astro";
       </ul>
     </div>
   </nav>
-</div>
+</header>
 
 <script>
   const root = document.documentElement;
@@ -150,6 +150,30 @@ import ArrowUpRightIcon from "./ArrowUpRightIcon.astro";
   nav?.addEventListener("click", (event) => {
     if (event.target instanceof Element && event.target.closest("a")) {
       nav.hidePopover?.();
+    }
+  });
+
+  // El cajón cubre la página (y toda la pantalla en móvil): al abrir, el foco entra al menú
+  // y Tab circula dentro de él para no quedar sobre contenido tapado. Al cerrar, el popover
+  // devuelve el foco al botón que lo abrió.
+  nav?.addEventListener("toggle", (event) => {
+    if ((event as ToggleEvent).newState === "open") nav.focus();
+  });
+
+  nav?.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+    const focusables = [...nav.querySelectorAll<HTMLElement>("a[href], button:not(:disabled)")];
+    const first = focusables[0];
+    const last = focusables.at(-1);
+    if (!first || !last) return;
+
+    const active = document.activeElement;
+    if (event.shiftKey && (active === first || active === nav)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
     }
   });
 </script>

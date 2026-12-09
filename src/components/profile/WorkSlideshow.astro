@@ -4,9 +4,14 @@ import type { WorkSlide } from "../../data/profile";
 interface Props {
   slides: WorkSlide[];
   ariaLabel: string;
+  /** Nombre del proyecto, para dar contexto al botón de pausa */
+  title: string;
+  /** Solo la primera tarjeta de la página carga su primera imagen con prioridad */
+  priority?: boolean;
 }
 
-const { slides, ariaLabel } = Astro.props;
+const { slides, ariaLabel, title, priority = false } = Astro.props;
+const pauseLabel = `Pausar presentación de ${title}`;
 ---
 
 <div
@@ -18,6 +23,7 @@ const { slides, ariaLabel } = Astro.props;
   {
     slides.map((slide, index) => {
       const isFirst = index === 0;
+      const isPriority = priority && isFirst;
       return (
         <div
           class="work-slideshow__slide"
@@ -28,10 +34,11 @@ const { slides, ariaLabel } = Astro.props;
           <img
             src={slide.src}
             alt={slide.alt}
-            width="1200"
-            height="1020"
-            loading={isFirst ? "eager" : "lazy"}
-            decoding="async"
+            width="1280"
+            height="1088"
+            loading={isPriority ? "eager" : "lazy"}
+            fetchpriority={isPriority ? "high" : undefined}
+            decoding={isPriority ? undefined : "async"}
             class="work-slideshow__image"
           />
         </div>
@@ -52,7 +59,7 @@ const { slides, ariaLabel } = Astro.props;
         <button
           class="sequence__pause"
           type="button"
-          aria-label="Pausar"
+          aria-label={pauseLabel}
           aria-pressed="false"
         >
           <svg
@@ -164,8 +171,8 @@ const { slides, ariaLabel } = Astro.props;
 
     pauseBtn.addEventListener("click", () => {
       userPaused = !userPaused;
+      // Botón de alternancia: el nombre se mantiene fijo y el estado lo comunica aria-pressed
       pauseBtn.setAttribute("aria-pressed", String(userPaused));
-      pauseBtn.setAttribute("aria-label", userPaused ? "Reproducir" : "Pausar");
       if (userPaused) stop();
       else maybeResume();
     });
