@@ -1,0 +1,23 @@
+---
+import { testimonialData } from "../../data/profile";
+---
+
+<section class="testimonial" aria-label="Testimonio">
+  <figure class="testimonial__figure">
+    <blockquote class="testimonial__quote body-large">
+      <p>{testimonialData.quote}</p>
+    </blockquote>
+    <figcaption class="testimonial__author label">
+      <img
+        src={testimonialData.avatar}
+        alt={testimonialData.avatarAlt}
+        width="32"
+        height="32"
+        loading="lazy"
+        decoding="async"
+        class="avatar"
+      />
+      {testimonialData.author}
+    </figcaption>
+  </figure>
+</section>

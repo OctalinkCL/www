@@ -1,0 +1,204 @@
+---
+
+---
+
+<!-- Fondo decorativo de grilla de puntos con foco interactivo al puntero y ondas al hacer clic -->
+<div class="hero-backdrop" aria-hidden="true">
+  <div class="hero-backdrop__grid"></div>
+  <canvas class="hero-backdrop__canvas"></canvas>
+</div>
+
+<script>
+  const backdrop = document.querySelector<HTMLElement>(".hero-backdrop");
+  const canvas = backdrop?.querySelector<HTMLCanvasElement>("canvas");
+  const ctx = canvas?.getContext("2d");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (backdrop && canvas && ctx && !reducedMotion) {
+    backdrop.classList.add("hero-backdrop--canvas");
+
+    const readTokens = () => {
+      const styles = getComputedStyle(backdrop);
+      const num = (prop: string) => parseFloat(styles.getPropertyValue(prop));
+      return {
+        spacing: num("--dot-spacing"),
+        radius: num("--dot-size"),
+        gridOpacity: num("--grid-opacity"),
+        spotOpacity: num("--spot-opacity"),
+        spotRadius: num("--spot-size") / 2,
+        follow: num("--spot-follow"),
+        amplitude: num("--ripple-amplitude"),
+        speed: num("--ripple-speed"),
+        duration: num("--ripple-duration"),
+        color: styles.getPropertyValue("--color-dots").trim(),
+      };
+    };
+
+    let cfg = readTokens();
+    let width = 0;
+    let height = 0;
+    let raf = 0;
+    const ripples: Array<{ x: number; y: number; start: number }> = [];
+    const spot = {
+      x: 0,
+      y: 0,
+      targetX: 0,
+      targetY: 0,
+      strength: 0,
+      targetStrength: 0,
+      placed: false,
+    };
+
+    const draw = (now: number) => {
+      const {
+        spacing,
+        radius,
+        gridOpacity,
+        spotOpacity,
+        spotRadius,
+        amplitude,
+        speed,
+        duration,
+        color,
+      } = cfg;
+      const waveK = (2 * Math.PI) / 50;
+
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        if (now - ripples[i].start > duration) ripples.splice(i, 1);
+      }
+
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = color;
+
+      for (let y = spacing / 2; y < height; y += spacing) {
+        for (let x = spacing / 2; x < width; x += spacing) {
+          let dx = 0;
+          let dy = 0;
+          let rippleGlow = 0;
+
+          for (const ripple of ripples) {
+            const age = now - ripple.start;
+            const decay = 1 - age / duration;
+            const rx = x - ripple.x;
+            const ry = y - ripple.y;
+            const dist = Math.hypot(rx, ry) || 1;
+            const delta = dist - (speed * age) / 1000;
+            const envelope = Math.exp(-(delta * delta) / 3600) * decay * decay;
+            const offset = amplitude * envelope * Math.sin(delta * waveK);
+            dx += (rx / dist) * offset;
+            dy += (ry / dist) * offset;
+            rippleGlow = Math.max(rippleGlow, envelope);
+          }
+
+          const spotGlow =
+            spot.strength > 0.001
+              ? Math.max(0, 1 - Math.hypot(x - spot.x, y - spot.y) / spotRadius) *
+                spot.strength
+              : 0;
+
+          const glow = spotOpacity * Math.max(spotGlow, rippleGlow);
+          ctx.globalAlpha = 1 - (1 - gridOpacity) * (1 - glow);
+          ctx.beginPath();
+          ctx.arc(x + dx, y + dy, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    const tick = (now: number) => {
+      spot.x += (spot.targetX - spot.x) * cfg.follow;
+      spot.y += (spot.targetY - spot.y) * cfg.follow;
+      spot.strength += (spot.targetStrength - spot.strength) * 0.15;
+      draw(now);
+
+      const moving =
+        Math.abs(spot.targetX - spot.x) > 0.1 ||
+        Math.abs(spot.targetY - spot.y) > 0.1 ||
+        Math.abs(spot.targetStrength - spot.strength) > 0.005 ||
+        ripples.length > 0;
+
+      raf = moving ? requestAnimationFrame(tick) : 0;
+    };
+
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    const resize = () => {
+      const dpr = window.devicePixelRatio || 1;
+      width = backdrop.clientWidth;
+      height = backdrop.clientHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw(performance.now());
+    };
+
+    const toLocal = (event: PointerEvent) => {
+      const rect = backdrop.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      return { x, y, inside: y >= 0 && y <= rect.height };
+    };
+
+    if (finePointer) {
+      window.addEventListener(
+        "pointermove",
+        (event) => {
+          if (event.pointerType !== "mouse") return;
+          const { x, y, inside } = toLocal(event);
+          spot.targetX = x;
+          spot.targetY = y;
+          spot.targetStrength = inside ? 1 : 0;
+          if (!spot.placed) {
+            spot.x = x;
+            spot.y = y;
+            spot.placed = true;
+          }
+          schedule();
+        },
+        { passive: true },
+      );
+
+      document.documentElement.addEventListener("pointerleave", () => {
+        spot.targetStrength = 0;
+        schedule();
+      });
+    }
+
+    const isEmptyArea = (target: EventTarget | null) =>
+      target instanceof Element &&
+      !target.closest(
+        "a, button, input, textarea, select, label, p, h1, h2, h3, li, img, svg, form",
+      );
+
+    window.addEventListener("mousedown", (event) => {
+      if (event.detail > 1 && isEmptyArea(event.target)) event.preventDefault();
+    });
+
+    window.addEventListener(
+      "pointerdown",
+      (event) => {
+        if (!isEmptyArea(event.target)) return;
+        const { x, y, inside } = toLocal(event);
+        if (inside) {
+          ripples.push({ x, y, start: performance.now() });
+          if (ripples.length > 5) ripples.shift();
+          schedule();
+        }
+      },
+      { passive: true },
+    );
+
+    new ResizeObserver(resize).observe(backdrop);
+    new MutationObserver(() => {
+      cfg = readTokens();
+      draw(performance.now());
+    }).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+  }
+</script>

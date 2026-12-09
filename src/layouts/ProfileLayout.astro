@@ -1,0 +1,70 @@
+---
+import "@fontsource-variable/geist";
+import geist from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+
+import "../styles/profile.css";
+
+import HeroBackdrop from "../components/profile/HeroBackdrop.astro";
+import ProfileFooter from "../components/profile/ProfileFooter.astro";
+import SiteControls from "../components/profile/SiteControls.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Juan Andres · Diseñador y Desarrollador Web",
+  description = "Réplica de portafolio con Astro y placeholders.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f9f9f9" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
+    <title>{title}</title>
+
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        const BROWSER_COLOR = { light: "#f9f9f9", dark: "#0b0b0b" };
+        const apply = (theme) => {
+          root.dataset.theme = theme;
+          meta?.setAttribute("content", BROWSER_COLOR[theme]);
+        };
+
+        window.profileTheme = {
+          set(theme) {
+            root.classList.add("theme-switching");
+            apply(theme);
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => root.classList.remove("theme-switching")),
+            );
+          },
+        };
+
+        apply("light");
+        root.dataset.themeSwitch = "";
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <HeroBackdrop />
+      <SiteControls />
+
+      <main class="page__main">
+        <slot />
+      </main>
+
+      <ProfileFooter />
+    </div>
+  </body>
+</html>

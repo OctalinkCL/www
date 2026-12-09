@@ -1,0 +1,184 @@
+---
+import type { WorkSlide } from "../../data/profile";
+
+interface Props {
+  slides: WorkSlide[];
+  ariaLabel: string;
+}
+
+const { slides, ariaLabel } = Astro.props;
+---
+
+<div
+  class="work-media work-slideshow"
+  data-slideshow
+  role="group"
+  aria-label={ariaLabel}
+>
+  {
+    slides.map((slide, index) => {
+      const isFirst = index === 0;
+      return (
+        <div
+          class="work-slideshow__slide"
+          data-slide
+          data-state={isFirst ? "active" : "idle"}
+          aria-hidden={isFirst ? undefined : "true"}
+        >
+          <img
+            src={slide.src}
+            alt={slide.alt}
+            width="1200"
+            height="1020"
+            loading={isFirst ? "eager" : "lazy"}
+            decoding="async"
+            class="work-slideshow__image"
+          />
+        </div>
+      );
+    })
+  }
+
+  {
+    slides.length > 1 && (
+      <div class="sequence__controls">
+        <div class="sequence__progress" aria-hidden="true">
+          {slides.map(() => (
+            <span>
+              <i />
+            </span>
+          ))}
+        </div>
+        <button
+          class="sequence__pause"
+          type="button"
+          aria-label="Pausar"
+          aria-pressed="false"
+        >
+          <svg
+            class="sequence__icon-pause"
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <rect x="2.5" y="2" width="2.5" height="8" rx="0.75" />
+            <rect x="7" y="2" width="2.5" height="8" rx="0.75" />
+          </svg>
+          <svg
+            class="sequence__icon-play"
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M3 2.2a.6.6 0 0 1 .9-.5l6 3.8a.6.6 0 0 1 0 1l-6 3.8a.6.6 0 0 1-.9-.5V2.2Z" />
+          </svg>
+        </button>
+      </div>
+    )
+  }
+</div>
+
+<script>
+  const DWELL_MS = 3500;
+  const LEAVE_MS = 700;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function initSlideshow(container: HTMLElement) {
+    if (container.dataset.initialized === "true") return;
+    container.dataset.initialized = "true";
+
+    const slides = [...container.querySelectorAll<HTMLElement>("[data-slide]")];
+    const bars = [...container.querySelectorAll<HTMLElement>(".sequence__progress span")];
+    const pauseBtn = container.querySelector<HTMLButtonElement>(".sequence__pause");
+
+    if (slides.length <= 1 || !pauseBtn) return;
+
+    if (reducedMotion) {
+      container.setAttribute("data-still", "");
+      return;
+    }
+
+    container.style.setProperty("--dwell", `${DWELL_MS}ms`);
+
+    let index = 0;
+    let timer = 0;
+    let inView = false;
+    let userPaused = false;
+    let running = false;
+
+    const syncSlideUI = (activeIndex: number) => {
+      slides.forEach((slide, i) => {
+        slide.toggleAttribute("inert", i !== activeIndex);
+        if (i === activeIndex) slide.removeAttribute("aria-hidden");
+        else slide.setAttribute("aria-hidden", "true");
+      });
+
+      bars.forEach((bar, i) => {
+        bar.toggleAttribute("data-done", i < activeIndex);
+        bar.removeAttribute("data-active");
+      });
+
+      const currentBar = bars[activeIndex];
+      if (currentBar) {
+        void currentBar.offsetWidth;
+        currentBar.setAttribute("data-active", "");
+      }
+    };
+
+    const advance = () => {
+      const prevSlide = slides[index];
+      prevSlide.dataset.state = "leaving";
+      window.setTimeout(() => {
+        if (prevSlide.dataset.state === "leaving") {
+          prevSlide.dataset.state = "idle";
+        }
+      }, LEAVE_MS);
+
+      index = (index + 1) % slides.length;
+      slides[index].dataset.state = "active";
+      start();
+    };
+
+    const start = () => {
+      window.clearTimeout(timer);
+      running = true;
+      container.removeAttribute("data-paused");
+      syncSlideUI(index);
+      timer = window.setTimeout(advance, DWELL_MS);
+    };
+
+    const stop = () => {
+      if (!running) return;
+      running = false;
+      window.clearTimeout(timer);
+      container.setAttribute("data-paused", "");
+    };
+
+    const maybeResume = () => {
+      if (!running && !userPaused && inView) start();
+    };
+
+    pauseBtn.addEventListener("click", () => {
+      userPaused = !userPaused;
+      pauseBtn.setAttribute("aria-pressed", String(userPaused));
+      pauseBtn.setAttribute("aria-label", userPaused ? "Reproducir" : "Pausar");
+      if (userPaused) stop();
+      else maybeResume();
+    });
+
+    new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView) maybeResume();
+        else stop();
+      },
+      { threshold: 0.35 },
+    ).observe(container);
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-slideshow]").forEach(initSlideshow);
+</script>

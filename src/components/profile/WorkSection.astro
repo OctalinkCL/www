@@ -1,0 +1,20 @@
+---
+import { projectsData } from "../../data/profile";
+import WorkCard from "./WorkCard.astro";
+---
+
+<section class="work-section" id="work" aria-labelledby="work-title">
+  <h2 id="work-title" class="work-section__title label enter">
+    Trabajos seleccionados
+  </h2>
+
+  <ul class="work-section__list enter">
+    {
+      projectsData.map((project) => (
+        <li>
+          <WorkCard project={project} />
+        </li>
+      ))
+    }
+  </ul>
+</section>

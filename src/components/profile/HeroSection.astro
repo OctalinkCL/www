@@ -1,0 +1,63 @@
+---
+import {
+  Component,
+  PanelsTopLeft,
+  Sparkles,
+  SquareCode,
+  UserSearch,
+} from "@lucide/astro";
+import { heroData } from "../../data/profile";
+import ActionButton from "./ActionButton.astro";
+
+const iconMap = {
+  "user-search": UserSearch,
+  "panels-top-left": PanelsTopLeft,
+  component: Component,
+  "square-code": SquareCode,
+  sparkles: Sparkles,
+};
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <p class="hero__eyebrow label enter">
+    <img
+      src={heroData.avatar}
+      alt={heroData.avatarAlt}
+      width="24"
+      height="24"
+      loading="eager"
+      decoding="async"
+      class="avatar"
+    />
+    {heroData.eyebrow}
+  </p>
+
+  <div class="hero__intro">
+    <h1 id="hero-title" class="heading-1 enter">{heroData.title}</h1>
+    <p class="hero__lead heading-3 enter">{heroData.lead}</p>
+  </div>
+
+  <div class="hero__actions enter">
+    <ActionButton href={heroData.ctaHref} label={heroData.ctaLabel} />
+    <p class="status-indicator caption">
+      <span class="status-indicator__dot" aria-hidden="true"></span>
+      {heroData.availability}
+    </p>
+  </div>
+
+  <div class="hero__services enter">
+    <ul class="service-list body-small" aria-label="Especialidades">
+      {
+        heroData.capabilities.map(({ icon, label }) => {
+          const Icon = iconMap[icon];
+          return (
+            <li class="service-list__item">
+              <Icon size={16} stroke-width={1.75} class="service-list__icon" aria-hidden="true" />
+              {label}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>

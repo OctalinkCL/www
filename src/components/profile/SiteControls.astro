@@ -1,0 +1,155 @@
+---
+import { navData } from "../../data/profile";
+import ArrowUpRightIcon from "./ArrowUpRightIcon.astro";
+---
+
+<div class="site-header">
+  <button class="icon-button theme-toggle" type="button" aria-label="Cambiar tema">
+    <!-- Sol: visible en modo oscuro para cambiar a claro -->
+    <svg
+      class="theme-toggle__icon theme-toggle__icon--to-light"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+    </svg>
+    <!-- Luna: visible en modo claro para cambiar a oscuro -->
+    <svg
+      class="theme-toggle__icon theme-toggle__icon--to-dark"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+    </svg>
+  </button>
+
+  <button
+    class="icon-button"
+    type="button"
+    popovertarget="site-nav"
+    aria-label="Menú"
+  >
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="M4 8h16M4 16h16"></path>
+    </svg>
+  </button>
+
+  <nav id="site-nav" class="site-nav" popover tabindex="-1" aria-label="Sitio">
+    <div class="site-nav__header">
+      <p class="site-nav__title label">Menú</p>
+      <button
+        class="icon-button"
+        type="button"
+        popovertarget="site-nav"
+        popovertargetaction="hide"
+        aria-label="Cerrar menú"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <ul class="site-nav__pages">
+      {
+        navData.pages.map((page) => (
+          <li>
+            <a
+              class="site-nav__page heading-2"
+              href={page.href}
+              aria-current={page.current ? "page" : undefined}
+            >
+              {page.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="site-nav__elsewhere">
+      <p class="site-nav__title label">Enlaces</p>
+      <ul class="site-nav__links body-large">
+        {
+          navData.elsewhere.map((link) => (
+            <li>
+              <a
+                class="site-nav__link"
+                href={link.href}
+                target="_blank"
+                rel="noopener"
+              >
+                {link.label}
+                <span class="visually-hidden"> (se abre en una nueva pestaña)</span>
+                <ArrowUpRightIcon class="site-nav__link-icon" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const toggleBtn = document.querySelector<HTMLButtonElement>(".theme-toggle");
+
+  const nextTheme = () => (root.dataset.theme === "dark" ? "light" : "dark");
+  const syncLabel = () => {
+    const label =
+      nextTheme() === "light" ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
+    toggleBtn?.setAttribute("aria-label", label);
+    toggleBtn?.setAttribute("title", label);
+  };
+
+  toggleBtn?.addEventListener("click", () => {
+    (window as unknown as { profileTheme?: { set: (t: string, r: boolean) => void } })
+      .profileTheme?.set(nextTheme(), true);
+  });
+
+  new MutationObserver(syncLabel).observe(root, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  syncLabel();
+
+  const nav = document.querySelector<HTMLElement>("#site-nav");
+  nav?.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) {
+      nav.hidePopover?.();
+    }
+  });
+</script>

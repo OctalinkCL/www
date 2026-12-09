@@ -1,0 +1,108 @@
+---
+import { aboutData } from "../../data/profile";
+import ArrowUpRightIcon from "./ArrowUpRightIcon.astro";
+---
+
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="about__intro">
+    <h2 id="about-title" class="about__title label">{aboutData.title}</h2>
+    <div class="about__text body">
+      {aboutData.paragraphs.map((text) => <p>{text}</p>)}
+    </div>
+  </div>
+
+  <dl class="about__facts">
+    {
+      aboutData.facts.map((fact) => (
+        <div class="about__fact">
+          <dt class="about__term label">{fact.term}</dt>
+          <dd class="about__value body">
+            {fact.flags ? (
+              <ul class="about__flags">
+                {fact.flags.map((flag) => (
+                  <li>
+                    <img
+                      class="about__flag"
+                      src={`/flags/${flag.code}.svg`}
+                      alt={flag.label}
+                      title={flag.label}
+                      width="20"
+                      height="20"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </li>
+                ))}
+              </ul>
+            ) : fact.links ? (
+              <ul class="about__links">
+                {fact.links.map((link) => (
+                  <li>
+                    <a
+                      class="about__link"
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      {link.label}
+                      <span class="visually-hidden">
+                        {" "}
+                        (se abre en una nueva pestaña)
+                      </span>
+                      <ArrowUpRightIcon class="about__link-icon" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : fact.timeZone ? (
+              <>
+                {fact.value} ·{" "}
+                <span class="about__local-time" data-local-time={fact.timeZone}>
+                  CLT
+                </span>
+              </>
+            ) : (
+              fact.value
+            )}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<script>
+  const timeNodes = document.querySelectorAll<HTMLElement>("[data-local-time]");
+
+  const updateLocalTime = () => {
+    const now = new Date();
+    for (const node of timeNodes) {
+      const timeZone = node.dataset.localTime;
+      if (!timeZone) continue;
+
+      const timeStr = new Intl.DateTimeFormat("es-CL", {
+        timeZone,
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: false,
+      }).format(now);
+
+      const tzName = new Intl.DateTimeFormat("en-GB", {
+        timeZone,
+        timeZoneName: "short",
+      })
+        .formatToParts(now)
+        .find(({ type }) => type === "timeZoneName")?.value;
+
+      const tzLabel = tzName && !tzName.startsWith("GMT") ? tzName : "CLT";
+      node.textContent = `${tzLabel} · ${timeStr}`;
+    }
+
+    window.setTimeout(
+      updateLocalTime,
+      60000 - (now.getSeconds() * 1000 + now.getMilliseconds()),
+    );
+  };
+
+  if (timeNodes.length) updateLocalTime();
+</script>
