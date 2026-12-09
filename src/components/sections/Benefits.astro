@@ -8,7 +8,7 @@ const benefits = [
   { key: "soporte",      title: "Soporte directo",        description: "Nos escribes por WhatsApp y te responde una persona del equipo, también el fin de semana.", href: "#faq", bg: "bg-[#d5e3d8]" },
   { key: "actualizacion",title: "Actualización continua", description: "Cambios incluidos cada mes. Tus datos de contacto, horarios y redes, siempre al día.",            href: "#como-funciona", bg: "bg-[#dde4fe]" },
   { key: "fijo",         title: "Valor mensual fijo",     description: "El mismo valor todos los meses. Lo adicional siempre se cotiza antes.",        href: "#planes",        bg: "bg-[#d8d5cb]" },
-  { key: "ataduras",     title: "Sin ataduras",           description: "Sin permanencia mínima. Avisas con 30 días y te llevas tu dominio y tu contenido.",       href: "#faq",           bg: "bg-graphite", dark: true },
+  { key: "ataduras",     title: "Reglas claras",          description: "Mínimo 6 meses. Después avisas con 30 días y te llevas tu dominio y tu contenido.",       href: "#faq",           bg: "bg-graphite", dark: true },
   { key: "siempre",      title: "Un equipo que se queda contigo", description: "No desaparecemos después del lanzamiento: seguimos contigo mientras tu negocio crece.", href: "#como-funciona", bg: "bg-[#dde3e2]" },
 ];
 const arrowPath = "M4.3125 10.3535H16.3901M16.3901 10.3535L11.214 15.5296M16.3901 10.3535L11.214 5.17737";
@@ -132,7 +132,7 @@ const card = "shadow-[0_1px_2px_rgba(26,28,33,0.06),0_4px_10px_rgba(26,28,33,0.0
               {b.key === "ataduras" && (
                 <div class="absolute inset-x-10 top-60 bottom-0 overflow-hidden rounded-t-2xl bg-[#1c1d21] p-6 text-[13px] leading-snug text-white | max-sm:inset-x-6 max-sm:p-5">
                   <p class="rounded-xl bg-white/7 px-3.5 py-2.5 text-white/90" data-anim="in" style="--d: 400ms">Quiero cancelar mi suscripción.</p>
-                  <div class="mt-4 text-white/45" data-anim="in" style="--d: 900ms">Sin permanencia mínima</div>
+                  <div class="mt-4 text-white/45" data-anim="in" style="--d: 900ms">Mínimo 6 meses, después cuando quieras</div>
                   {["Aviso con 30 días de anticipación", "Tu dominio sigue siendo tuyo", "Te llevas tu contenido"].map((line, index) => (
                     <div class="mt-2 flex items-center gap-2 text-white/85" data-anim="in" style={`--d: ${1200 + index * 250}ms`}>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 flex-none text-[#3dd68c]"><path d={check} /></svg>
