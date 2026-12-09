@@ -15,12 +15,12 @@ const plans = [
     name: "Inicio",
     goal: "Que te encuentren y te contacten",
     price: "$69.000",
-    period: "al mes + impuesto",
-    description: "Para independientes y negocios chicos que quieren verse serios.",
+    period: "al mes + impuesto · sin costo de implementación",
+    description: "Para independientes y pequeños negocios que quieren dar su primer paso en internet.",
     featured: false,
     features: [
       "Una página con tus servicios, precios, fotos y contacto",
-      "Plantilla Octalink, adaptada a tu negocio",
+      "Diseño Octalink, adaptado a tu negocio",
       "1 correo con tu dominio (ej.: hola@tunegocio.cl)",
       "1 cambio al mes",
     ],
@@ -31,8 +31,8 @@ const plans = [
     id: "plan-presencia",
     name: "Presencia",
     goal: "Mostrar lo que haces y vendes",
-    price: "$129.000",
-    period: "al mes + impuesto",
+    price: "$99.000",
+    period: "al mes + impuesto · sin costo de implementación",
     description: "Para pymes que quieren sus productos o servicios a la vista.",
     featured: true,
     features: [
@@ -49,8 +49,8 @@ const plans = [
     id: "plan-negocio",
     name: "Negocio",
     goal: "Recibir pedidos y crecer",
-    price: "$199.000",
-    period: "al mes + impuesto",
+    price: "$169.000",
+    period: "al mes + impuesto · sin costo de implementación",
     description: "Para empresas que quieren recibir cotizaciones desde su web.",
     featured: false,
     features: [
@@ -58,7 +58,7 @@ const plans = [
       "Catálogo de hasta 100 productos con carro de cotización, o formulario de cotización para servicios",
       "5 correos con tu dominio",
       "4 cambios al mes",
-      "Revisión mensual con propuesta de mejoras",
+      "Reporte mensual de visitas y contactos, con propuesta de mejoras",
     ],
     cta: "Me interesa Negocio",
     message: "Hola, me interesa el plan Negocio.",
@@ -67,6 +67,7 @@ const plans = [
 // lo común va una sola vez, fuera de las tarjetas
 const allPlans = [
   "Tu dirección web (ej.: tunegocio.cl) a tu nombre; lo técnico lo pagamos y renovamos nosotros",
+  "Hosting, seguridad y respaldos: vigilamos que tu web esté siempre en línea",
   "Botón de WhatsApp y formulario de contacto",
   "Contacto, horarios y redes al día, sin límite",
   "Soporte por WhatsApp: siempre te responde una persona del equipo",
@@ -92,7 +93,7 @@ const help = {
   message: "Hola, no sé qué plan elegir. ¿Me ayudan?",
 };
 const terms = {
-  text: "Sin pago inicial y sin permanencia mínima. Lee las condiciones del servicio",
+  text: "Mínimo 6 meses. Ver condiciones",
   href: "/condiciones",
 };
 ---
@@ -175,10 +176,20 @@ const terms = {
         }
       </ul>
 
-      <!-- en todos los planes: una sola lista, en columnas -->
-      <div class="px-6 | max-sm:px-0">
-        <h3 class="mb-3 text-sm text-ink">En todos los planes</h3>
-        <ul class="grid gap-x-8 gap-y-2 text-sm/[1.4] text-ink/80 | md:grid-cols-2 lg:grid-cols-3">
+      <!-- en todos los planes: acordeón, cerrado por defecto -->
+      <details class="group px-6 | max-sm:px-0">
+        <summary class="flex cursor-pointer list-none items-center gap-3 select-none [&::-webkit-details-marker]:hidden">
+          <h3 class="text-sm text-ink transition-opacity group-hover:opacity-75">En todos los planes</h3>
+          <svg
+            viewBox="0 0 7 4"
+            fill="none"
+            class="h-1.5 w-2.5 shrink-0 opacity-55 transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none"
+            aria-hidden="true"
+          >
+            <path d="M0.5 0.5L3.5 3.5L6.5 0.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </summary>
+        <ul class="mt-4 grid gap-x-8 gap-y-2 text-sm/[1.4] text-ink/80 | md:grid-cols-2 lg:grid-cols-3">
           {
             allPlans.map((item) => (
               <li class="flex items-start gap-2">
@@ -192,7 +203,7 @@ const terms = {
             ))
           }
         </ul>
-      </div>
+      </details>
 
       <!-- a medida: franja clara, con vía formal para empresas -->
       <div
