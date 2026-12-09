@@ -1,0 +1,38 @@
+---
+import ArrowUpRightIcon from "./ArrowUpRightIcon.astro";
+
+interface Props {
+  href: string;
+  label: string;
+  external?: boolean;
+  variant?: "primary" | "secondary";
+  class?: string;
+}
+
+const {
+  href,
+  label,
+  external = false,
+  variant = "primary",
+  class: className,
+} = Astro.props;
+---
+
+<a
+  href={href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener" : undefined}
+  class:list={[
+    "button body-small",
+    { "button--secondary": variant === "secondary" },
+    className,
+  ]}
+>
+  <span>
+    {label}{external && <span class="visually-hidden"> (se abre en una nueva pestaña)</span>}
+  </span>
+  <span class="button__icon" aria-hidden="true">
+    <ArrowUpRightIcon class="button__arrow" />
+    <ArrowUpRightIcon class="button__arrow button__arrow--next" />
+  </span>
+</a>

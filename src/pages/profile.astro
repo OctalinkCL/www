@@ -1,0 +1,45 @@
+---
+import AboutSection from "../components/profile/AboutSection.astro";
+import ContactCtaSection from "../components/profile/ContactCtaSection.astro";
+import HeroSection from "../components/profile/HeroSection.astro";
+// import TestimonialSection from "../components/profile/TestimonialSection.astro";
+import WorkSection from "../components/profile/WorkSection.astro";
+import { profileMeta, projectsData } from "../data/profile";
+import ProfileLayout from "../layouts/ProfileLayout.astro";
+
+// Imagen social: reutiliza una captura existente (1280×1088) hasta tener una OG dedicada de 1200×630
+const ogImageSrc = "/work/octalink/01-portada.webp";
+const ogImage = {
+  src: ogImageSrc,
+  alt:
+    projectsData.flatMap((project) => project.slides).find((slide) => slide.src === ogImageSrc)
+      ?.alt ?? profileMeta.title,
+  width: 1280,
+  height: 1088,
+  type: "image/webp",
+};
+---
+
+<ProfileLayout title={profileMeta.title} description={profileMeta.description} image={ogImage}>
+  <div class="column">
+    <HeroSection />
+  </div>
+
+  <div class="column column--after-hero">
+    <WorkSection />
+  </div>
+
+  <div class="column">
+    <AboutSection />
+  </div>
+
+  {/* Oculto hasta tener recomendaciones reales.
+  <div class="column">
+    <TestimonialSection />
+  </div>
+  */}
+
+  <div class="column">
+    <ContactCtaSection />
+  </div>
+</ProfileLayout>
