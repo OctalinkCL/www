@@ -61,7 +61,7 @@ export const projectsData: WorkProject[] = [
     title: "Octalink",
     category: "Sitio web",
     description:
-      "Páginas web para pymes como servicio mensual, con hosting y soporte incluidos. El sitio explica en simple qué incluye cada plan, cómo se trabaja y qué pasa después del lanzamiento.",
+      "Pymes con su web siempre al día sin preocuparse de la parte técnica: diseño, hosting y soporte en una sola mensualidad. Cofundé Octalink y diseñé y desarrollé el sitio, que explica en simple cada plan y cómo se trabaja.",
     liveUrl: "https://octalink.cl",
     slidesLabel:
       "Octalink, sitio web de páginas web para pymes. Vistas de portada, problema, cómo funciona, casos y planes.",
@@ -93,7 +93,7 @@ export const projectsData: WorkProject[] = [
     title: "QForest",
     category: "Plataforma web",
     description:
-      "Plataforma para el control de operaciones forestales. Reúne contratos, flota y rendimiento de máquinas, cámaras en streaming desde faena y seguimiento GPS en tiempo real.",
+      "La operación forestal completa en un solo lugar: contratos, flota y rendimiento de máquinas, cámaras en streaming desde faena y GPS en tiempo real. Diseñé las interfaces y desarrollé el front-end de la plataforma.",
     slidesLabel:
       "QForest, plataforma de control forestal. Vistas de gestión de contratos, ficha de máquina, mapa GPS en tiempo real, listado de cámaras y grilla de streaming.",
     slides: [
@@ -124,7 +124,7 @@ export const projectsData: WorkProject[] = [
     title: "RHL Real Estate",
     category: "Sitio web",
     description:
-      "Portal de propiedades para una corredora en Concepción. Está conectado a EasyBroker por API: cada propiedad que el equipo publica o actualiza allí aparece sola en la web, sin publicar dos veces.",
+      "La corredora publica cada propiedad una sola vez en EasyBroker y aparece sola en su web, siempre actualizada. Diseñé y desarrollé el portal y su integración por API.",
     liveUrl: "https://www.rhlrealestate.cl",
     slidesLabel:
       "RHL Real Estate, portal de propiedades. Vistas de portada con buscador, propiedades destacadas, propiedades exclusivas, listado con filtros y ficha de propiedad.",
@@ -152,58 +152,61 @@ export const projectsData: WorkProject[] = [
     ],
   },
   {
-    id: "nexo",
-    title: "Nexo",
-    category: "Sitio web",
+    id: "micarro",
+    title: "MiCarro · CCU",
+    category: "App y web B2B",
+    liveUrl: "https://micarroccu.cl/",
     description:
-      "Espacio de trabajo para equipos que reparten tareas entre demasiadas herramientas. Recorre funciones clave, puesta en marcha en tres pasos, precios e integraciones.",
-    liveUrl: "https://example.com/nexo",
+      "Un canal de pedidos en web y app que ayudó a aumentar las ventas digitales de CCU. Construí en Figma la librería de componentes sobre el diseño existente y la marca CCU, y con ella diseñé los flujos de pedido, de los wireframes a las pantallas finales.",
     slidesLabel:
-      "Nexo, sitio web para app de productividad. Vistas de portada, funciones, integraciones y precios.",
+      "MiCarro, portal B2B de pedidos de CCU. Vistas del catálogo web, componentes de botones y cantidades en Figma, pantallas de la app en celular y flujo de pedidos.",
     slides: [
       {
-        src: "https://placehold.co/1200x1020/18181b/f4f4f5?text=Nexo+%C2%B7+01+Portada",
-        alt: "Nexo portada de producto",
+        src: "/work/micarro/05-web.webp",
+        alt: "MiCarro catálogo web de productos con filtros",
       },
       {
-        src: "https://placehold.co/1200x1020/27272a/f4f4f5?text=Nexo+%C2%B7+02+Funciones",
-        alt: "Nexo funciones principales",
+        src: "/work/micarro/02-botones.webp",
+        alt: "MiCarro variantes de botones y selector de cantidad",
       },
       {
-        src: "https://placehold.co/1200x1020/18181b/f4f4f5?text=Nexo+%C2%B7+03+Setup",
-        alt: "Nexo configuración rápida",
+        src: "/work/micarro/03-app.webp",
+        alt: "MiCarro app en dos celulares: inicio con productos recomendados y listado de pedidos",
       },
       {
-        src: "https://placehold.co/1200x1020/27272a/f4f4f5?text=Nexo+%C2%B7+04+Integraciones",
-        alt: "Nexo ecosistema de integraciones",
+        src: "/work/micarro/04-pedidos.webp",
+        alt: "MiCarro flujo de historial, detalle y facturas de pedidos",
       },
     ],
   },
   {
-    id: "pulso",
-    title: "Pulso",
-    category: "Sitio web",
+    id: "taller-porterias",
+    title: "Automatización de porterías · Arauco",
+    category: "Investigación UX",
     description:
-      "Agencia de crecimiento digital enfocada en métricas medibles. La página abre con resultados de campañas, proceso en cuatro pasos y testimonios de clientes.",
-    liveUrl: "https://example.com/pulso",
+      "Un equipo alineado en un alcance acotado y un MVP para automatizar el ingreso y egreso de camiones en la planta Cholguán. Mapeé el proceso real en portería y diseñé el taller: Scope Canvas, acuerdos de trabajo y prototipado.",
     slidesLabel:
-      "Pulso, sitio web para agencia digital. Vistas de portada, resultados, proceso y testimonios.",
+      "Taller de automatización de porterías para Arauco, en FigJam. Vistas ampliadas del mapeo de ingreso de camiones, Scope Canvas, objetivo del taller, acuerdos para la jornada y agenda completa.",
     slides: [
       {
-        src: "https://placehold.co/1200x1020/1f2937/f9fafb?text=Pulso+%C2%B7+01+Portada",
-        alt: "Pulso portada principal",
+        src: "/work/taller/01-mapeo.webp",
+        alt: "Tablero del taller con ampliación del mapeo de ingreso de camiones en seis pasos",
       },
       {
-        src: "https://placehold.co/1200x1020/111827/f9fafb?text=Pulso+%C2%B7+02+Resultados",
-        alt: "Pulso casos con métricas",
+        src: "/work/taller/02-scope.webp",
+        alt: "Ampliación del Scope Canvas con necesidades, propósito, objetivos, acciones y métricas",
       },
       {
-        src: "https://placehold.co/1200x1020/1f2937/f9fafb?text=Pulso+%C2%B7+03+Proceso",
-        alt: "Pulso metodología de trabajo",
+        src: "/work/taller/03-objetivo.webp",
+        alt: "Ampliación del objetivo del taller: alcance delimitado y un MVP",
       },
       {
-        src: "https://placehold.co/1200x1020/111827/f9fafb?text=Pulso+%C2%B7+04+Testimonios",
-        alt: "Pulso reseñas de clientes",
+        src: "/work/taller/04-acuerdos.webp",
+        alt: "Ampliación de los acuerdos para la jornada, en tarjetas con íconos",
+      },
+      {
+        src: "/work/taller/05-agenda.webp",
+        alt: "Agenda del taller: presentación, alcance, break, prototipado y cierre en 175 minutos",
       },
     ],
   },
