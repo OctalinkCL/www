@@ -215,7 +215,7 @@ export const projectsData: WorkProject[] = [
 export const aboutData = {
   title: "Sobre mí",
   paragraphs: [
-    "Soy Juan Andrés Maurelia González, Senior Product Designer con 13 años de experiencia en UX/UI y desarrollo front-end. Hoy lidero UX/UI y front-end en Heligrafics, entre España y Chile, y soy cofundador de Octalink.",
+    "Soy Juan Andrés Maurelia González, Senior Product Designer con 13 años de experiencia en UX/UI y desarrollo front-end. Hoy lidero UX/UI y front-end en Heligrafics, entre España y Chile, y soy fundador de Octalink.",
     "He diseñado productos digitales para consumo masivo, industria forestal, geoespacial, salud y medios, en proyectos para CCU, Arauco, Canal 13 y BioBioChile, entre otros. Combino investigación de usuarios, diseño de interfaces y código, así que puedo llevar una idea desde el descubrimiento hasta producción sin que nada se pierda en el traspaso.",
     "He liderado equipos de diseño y trabajado con equipos de distintos países. Integro IA en todo el proceso, de la investigación al código, para entregar más rápido sin bajar la calidad. También creé Relevent, un sistema de control de acceso usado en 4 recintos y más de 400 eventos.",
     "Fuera del trabajo: ciclismo, rugby y HYROX.",
@@ -282,9 +282,9 @@ export const testimonialsData = {
   items: [
     {
       quote:
-        "He trabajado con muchos diseñadores dirigiendo startups, pero trabajar con Juan Andres estuvo a otro nivel. Comunicación clara, ejecución precisa y resultados que se notaron desde el primer día.",
-      author: "Camila Lagos",
-      role: "Estudio Norte",
+        "He trabajado con muchos diseñadores a lo largo de mi trayectoria dirigiendo startups, y trabajar con Juan Andrés ha sido una experiencia de otro nivel. Se destaca por su comunicación clara, su rapidez en las entregas, su compromiso y, sobre todo, por la precisión con la que lleva cada idea a la ejecución desde el primer día. Sin dudas, recomiendo su trabajo. Es un gran profesional, con quien da gusto trabajar y en quien se puede confiar.",
+      author: "Marina De Bernardi",
+      role: "Directora de Finanzas y fundadora · RHL Real Estate",
     },
     {
       quote: "Testimonio pendiente: pega aquí una recomendación real.",

@@ -4,98 +4,152 @@ import { CircleCheck } from "@lucide/astro";
 const whatsapp = "https://wa.me/56932393772?text=";
 const email = "hola@octalink.cl";
 const tag = "/ Planes y precios";
-const title = "Planes de página web para pymes.";
-const subtitle = "Precio fijo, sin sorpresas.";
+const title = "Planes para tu web y tus correos.";
+const subtitle = "Sin inversión inicial. Precio fijo.";
 const description =
   "Elige según lo que quieres lograr. Los planes son el punto de partida: en una conversación de 15 minutos los ajustamos a lo que necesitas.";
 const featuredLabel = "Recomendado";
-const plans = [
+const periodLabel = "al mes + imp.";
+const noneLabel = "No incluye";
+
+// primera columna: el mensaje principal (referencia: celda de oferta de shadcnstudio.com/pricing)
+const highlight = {
+  amount: "$0",
+  label: "de inversión inicial",
+  text: "Una web normalmente cuesta entre $150.000 y $600.000 por adelantado. Aquí no cobramos implementación: empiezas pagando solo tu primera mensualidad.",
+};
+
+// filas de la comparación; cada plan tiene un valor por fila (null = no incluye)
+const rows = [
+  { id: "design", label: "Diseño" },
+  { id: "sections", label: "Secciones" },
+  { id: "products", label: "Productos o servicios" },
+  { id: "emails", label: "Correos con tu dominio" },
+  { id: "changes", label: "Cambios al mes" },
+  { id: "reports", label: "Reportes" },
+  { id: "integrations", label: "Integraciones y automatizaciones" },
+] as const;
+
+type RowId = (typeof rows)[number]["id"];
+
+type Plan = {
+  id: string;
+  name: string;
+  goal: string;
+  description: string;
+  featured: boolean;
+  price?: string;
+  values: Record<RowId, string | null>;
+  cta: { label: string; href: string; srLabel: string };
+};
+
+const wa = (message: string) => whatsapp + encodeURIComponent(message);
+
+const plans: Plan[] = [
   {
     id: "plan-inicio",
     name: "Inicio",
     goal: "Que te encuentren y te contacten",
-    price: "$69.000",
-    period: "al mes + impuesto · sin costo de implementación",
+    price: "$49.000",
     description: "Para independientes y pequeños negocios que quieren dar su primer paso en internet.",
     featured: false,
-    features: [
-      "Una página con tus servicios, precios, fotos y contacto",
-      "Diseño Octalink, adaptado a tu negocio",
-      "1 correo con tu dominio (ej.: hola@tunegocio.cl)",
-      "1 cambio al mes",
-    ],
-    cta: "Me interesa Inicio",
-    message: "Hola, me interesa el plan Inicio.",
+    values: {
+      design: "A medida",
+      sections: "1 página con tus servicios, fotos y contacto",
+      products: "Lista simple de precios, con botón de WhatsApp",
+      emails: "1",
+      changes: "1",
+      reports: null,
+      integrations: null,
+    },
+    cta: { label: "Me interesa Inicio", href: wa("Hola, me interesa el plan Inicio."), srLabel: " (se abre WhatsApp)" },
   },
   {
     id: "plan-presencia",
     name: "Presencia",
     goal: "Mostrar lo que haces y vendes",
     price: "$99.000",
-    period: "al mes + impuesto · sin costo de implementación",
     description: "Para pymes que quieren sus productos o servicios a la vista.",
     featured: true,
-    features: [
-      "Diseño a medida, hasta 5 secciones",
-      "Hasta 30 productos o servicios con precios y botón de WhatsApp en cada uno",
-      "3 correos con tu dominio",
-      "2 cambios al mes",
-      "Resumen mensual de visitas",
-    ],
-    cta: "Me interesa Presencia",
-    message: "Hola, me interesa el plan Presencia.",
+    values: {
+      design: "A medida",
+      sections: "Hasta 5",
+      products: "Hasta 30, con precio y botón de WhatsApp en cada uno",
+      emails: "3",
+      changes: "2",
+      reports: "Resumen mensual de visitas",
+      integrations: null,
+    },
+    cta: { label: "Me interesa Presencia", href: wa("Hola, me interesa el plan Presencia."), srLabel: " (se abre WhatsApp)" },
   },
   {
     id: "plan-negocio",
     name: "Negocio",
     goal: "Recibir pedidos y crecer",
     price: "$169.000",
-    period: "al mes + impuesto · sin costo de implementación",
     description: "Para empresas que quieren recibir cotizaciones desde su web.",
     featured: false,
-    features: [
-      "Todo lo de Presencia, hasta 10 secciones",
-      "Catálogo de hasta 100 productos con carro de cotización, o formulario de cotización para servicios",
-      "5 correos con tu dominio",
-      "4 cambios al mes",
-      "Reporte mensual de visitas y contactos, con propuesta de mejoras",
-    ],
-    cta: "Me interesa Negocio",
-    message: "Hola, me interesa el plan Negocio.",
+    values: {
+      design: "A medida",
+      sections: "Hasta 10",
+      products: "Catálogo de hasta 100 con carro de cotización, o formulario de cotización para servicios",
+      emails: "5",
+      changes: "4",
+      reports: "Visitas y contactos, con propuesta de mejoras",
+      integrations: null,
+    },
+    cta: { label: "Me interesa Negocio", href: wa("Hola, me interesa el plan Negocio."), srLabel: " (se abre WhatsApp)" },
+  },
+  {
+    id: "plan-a-medida",
+    name: "A medida",
+    goal: "Conectar la web con tu operación",
+    description: "Para empresas que necesitan integraciones, automatizaciones o un catálogo más grande.",
+    featured: false,
+    values: {
+      design: "A medida",
+      sections: "Las que necesites",
+      products: "Catálogo sin límite fijo",
+      emails: "Los que necesites",
+      changes: "A convenir",
+      reports: "A medida",
+      integrations: "Según tu operación",
+    },
+    cta: {
+      label: "Pedir propuesta formal",
+      href: `mailto:${email}?subject=${encodeURIComponent("Propuesta formal")}`,
+      srLabel: ` (por correo a ${email})`,
+    },
   },
 ];
-// lo común va una sola vez, fuera de las tarjetas
+const customPrice = { title: "Propuesta formal", note: "por correo, con contrato de servicio" };
+
+// lo común va una sola vez, fuera de la tabla
 const allPlans = [
   "Tu dirección web (ej.: tunegocio.cl) a tu nombre; lo técnico lo pagamos y renovamos nosotros",
   "Hosting, seguridad y respaldos: vigilamos que tu web esté siempre en línea",
   "Botón de WhatsApp y formulario de contacto",
   "Contacto, horarios y redes al día, sin límite",
-  "Soporte por WhatsApp: siempre te responde una persona del equipo",
+  "Soporte 24/7 por WhatsApp: te responde una persona del equipo",
   "Nos cuentas tu negocio, incluso por audio, y lo armamos",
   "¿Ya tienes correos o necesitas más cuentas? Los mantenemos o migramos, con cualquier plan",
 ];
-const custom = {
-  name: "A medida",
-  description:
-    "Integraciones, automatizaciones o un catálogo más grande. Te enviamos una propuesta formal por correo, con contrato de servicio.",
-  cta: "Pedir propuesta formal",
-  mailto: `mailto:${email}?subject=${encodeURIComponent("Propuesta formal")}`,
-  call: "o agenda una reunión",
-  secondary: "o escríbenos por WhatsApp",
-  message: "Hola, quiero cotizar un plan a medida.",
-};
-// agenda de 15 minutos: alternativa a WhatsApp en los momentos de duda
-const calendar = "https://cal.com/octalink/15min";
 const help = {
   question: "¿No sabes cuál elegir?",
   write: "Escríbenos",
-  call: "agenda una llamada",
   message: "Hola, no sé qué plan elegir. ¿Me ayudan?",
 };
 const terms = {
   text: "Mínimo 6 meses. Ver condiciones",
   href: "/condiciones",
 };
+
+// desde lg: una tabla (columnas unidas, filas alineadas con subgrid); antes de lg: tarjetas apiladas.
+// 3 filas de encabezado (meta, nombre, precio) + una por cada fila de comparación;
+// la meta va en su propia fila para que los nombres queden alineados aunque cambie el largo
+const column =
+  "flex flex-col rounded-xl border | lg:row-span-10 lg:grid lg:grid-rows-subgrid lg:gap-0 lg:rounded-none lg:border-0";
+const cell = "border-t border-ink/10 px-6 py-3 | max-sm:px-5";
 ---
 
 <section id="planes">
@@ -105,34 +159,53 @@ const terms = {
     <!-- encabezado -->
     <div class="mb-8 flex max-w-225 flex-col gap-6 | md:mb-12 lg:mb-16" data-reveal>
       <div class="text-sm text-ink/70">{tag}</div>
-      <h2
-        class="section-title"
-      >
-        {title} <span class="text-ink/55">{subtitle}</span>
+      <h2 class="section-title">
+        {title} <span class="text-ink/65">{subtitle}</span>
       </h2>
       <p class="max-w-160 text-lg/[1.4] text-ink/70">{description}</p>
     </div>
 
     <div class="flex flex-col gap-6 rounded-2xl bg-[#eee] p-8 | max-sm:bg-transparent max-sm:p-0" data-reveal>
-      <!-- planes: subgrid para alinear las filas entre tarjetas -->
-      <ul class="grid grid-cols-1 gap-3 | md:grid-cols-2 lg:grid-cols-3">
+      <!-- planes -->
+      <div
+        class="grid grid-cols-1 gap-3 | md:grid-cols-2 lg:mt-7 lg:grid-cols-[minmax(0,1.15fr)_repeat(4,minmax(0,1fr))] lg:gap-0 lg:rounded-xl lg:border lg:border-ink/10 lg:bg-white"
+      >
+        <!-- sin inversión inicial + nombres de las filas -->
+        <div class:list={[column, "border-ink/10 bg-white/50 | max-lg:order-first md:col-span-2 lg:col-span-1 lg:bg-transparent"]}>
+          <div class="flex flex-col gap-3 p-6 | max-sm:p-5 lg:row-span-3">
+            <p class="flex flex-wrap items-baseline gap-x-2">
+              <span class="text-5xl/none tracking-[-0.04em] | md:text-6xl/none">{highlight.amount}</span>
+              <span class="text-lg/[1.1]">{highlight.label}</span>
+            </p>
+            <p class="max-w-120 text-sm/[1.4] text-ink/70">{highlight.text}</p>
+          </div>
+          {
+            rows.map((row) => (
+              <div class:list={[cell, "text-sm/[1.4] text-ink/70 | max-lg:hidden"]} aria-hidden="true">
+                {row.label}
+              </div>
+            ))
+          }
+        </div>
+
         {
           plans.map((plan) => (
-            <li
+            <div
               id={plan.id}
               class:list={[
-                "row-span-4 grid grid-rows-subgrid gap-8 rounded-xl border p-6 | max-sm:p-5",
+                column,
+                "relative lg:border-l lg:border-ink/10",
                 plan.featured
-                  ? "border-mint bg-mint/20 max-md:order-first"
-                  : "border-ink/10 bg-white/50",
+                  ? "border-mint bg-mint/20 | max-lg:order-[-1] lg:ring-1 lg:ring-ink lg:ring-inset"
+                  : "border-ink/10 bg-white/50 | lg:bg-transparent",
               ]}
             >
-              <div class="flex flex-col gap-1">
-                <p class="mb-2 text-sm text-ink/70">{plan.goal}</p>
+              <p class="px-6 pt-6 pb-3 text-sm text-ink/70 | max-sm:px-5 max-sm:pt-5">{plan.goal}</p>
+              <div class="flex flex-col gap-1 px-6 | max-sm:px-5">
                 <div class="flex items-center gap-2">
                   <h3 class="text-lg/[1.1]">{plan.name}</h3>
                   {plan.featured && (
-                    <span class="rounded-sm bg-mint p-1.25 text-xs leading-none text-ink">
+                    <span class="rounded-sm bg-mint p-1.25 text-xs leading-none text-ink | lg:absolute lg:inset-x-0 lg:bottom-full lg:rounded-t-lg lg:rounded-b-none lg:bg-ink lg:py-2 lg:text-center lg:text-white">
                       {featuredLabel}
                     </span>
                   )}
@@ -140,41 +213,47 @@ const terms = {
                 <p class="mt-1 text-sm/[1.4] text-ink/70">{plan.description}</p>
               </div>
 
-              <div class="flex flex-col gap-1.5">
-                <div class="text-2xl/[1.1] tracking-[-0.02em] | md:text-[32px]">
-                  {plan.price}
-                </div>
-                <p class="text-xs text-ink/70">{plan.period}</p>
+              <div class="flex flex-col items-start gap-1.5 px-6 pt-6 pb-6 | max-sm:px-5">
+                {plan.price ? (
+                  <>
+                    <div class="text-2xl/[1.1] tracking-[-0.02em] | md:text-[32px]">{plan.price}</div>
+                    <p class="text-xs text-ink/70">{periodLabel}</p>
+                  </>
+                ) : (
+                  <>
+                    <div class="text-lg/[1.1] | md:text-xl/[1.1]">{customPrice.title}</div>
+                    <p class="text-xs text-ink/70">{customPrice.note}</p>
+                  </>
+                )}
+                <a
+                  href={plan.cta.href}
+                  {...(plan.cta.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+                  class:list={["pill mt-4", plan.featured ? "pill-dark" : "pill-outline"]}
+                >
+                  {plan.cta.label}<span class="sr-only">{plan.cta.srLabel}</span>
+                </a>
               </div>
 
-              <ul class="flex flex-col gap-2 self-start">
-                {plan.features.map((feature) => (
-                  <li class="flex items-start gap-2">
-                    <CircleCheck
-                      class="mt-0.5 size-4 flex-none"
-                      stroke-width={1.5}
-                      aria-hidden="true"
-                    />
-                    <span class="text-sm/[1.4] text-ink/80">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <a
-                href={whatsapp + encodeURIComponent(plan.message)}
-                target="_blank"
-                rel="noopener"
-                class:list={[
-                  "pill self-end",
-                  plan.featured ? "pill-dark" : "pill-outline",
-                ]}
-              >
-                {plan.cta}<span class="sr-only"> (se abre WhatsApp)</span>
-              </a>
-            </li>
+              {rows.map((row) => {
+                const value = plan.values[row.id];
+                return (
+                  <div class:list={[cell, "flex flex-col gap-0.5 text-sm/[1.4]", !value && "max-lg:hidden"]}>
+                    <span class="text-xs text-ink/65 | lg:sr-only">{row.label}</span>
+                    {value ? (
+                      <span>{value}</span>
+                    ) : (
+                      <span class="text-ink/30">
+                        <span aria-hidden="true">—</span>
+                        <span class="sr-only">{noneLabel}</span>
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           ))
         }
-      </ul>
+      </div>
 
       <!-- en todos los planes: acordeón, cerrado por defecto -->
       <details class="group px-6 | max-sm:px-0">
@@ -205,43 +284,12 @@ const terms = {
         </ul>
       </details>
 
-      <!-- a medida: franja clara, con vía formal para empresas -->
-      <div
-        class="flex flex-wrap items-center justify-between gap-6 rounded-xl border border-ink/10 bg-white/50 p-6 | max-sm:p-5"
-      >
-        <div class="flex max-w-160 flex-col gap-1">
-          <h3 class="text-lg/[1.1]">{custom.name}</h3>
-          <p class="text-sm/[1.4] text-ink/70">{custom.description}</p>
-        </div>
-        <div class="flex flex-col items-start gap-2 | md:items-end">
-          <a href={custom.mailto} class="pill pill-outline">
-            {custom.cta}<span class="sr-only"> (por correo a {email})</span>
-          </a>
-          <a
-            href={calendar}
-            target="_blank"
-            rel="noopener"
-            class="text-sm text-ink/70 underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
-          >
-            {custom.call}<span class="sr-only"> (se abre en una pestaña nueva)</span>
-          </a>
-          <a
-            href={whatsapp + encodeURIComponent(custom.message)}
-            target="_blank"
-            rel="noopener"
-            class="text-sm text-ink/70 underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
-          >
-            {custom.secondary}<span class="sr-only"> (se abre WhatsApp)</span>
-          </a>
-        </div>
-      </div>
-
       <!-- ayuda y condiciones (las condiciones viven en su propia página) -->
       <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 text-sm/[1.4] | max-sm:px-0">
         <p>
           {help.question}
           <a
-            href={whatsapp + encodeURIComponent(help.message)}
+            href={wa(help.message)}
             target="_blank"
             rel="noopener"
             class="underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
@@ -249,14 +297,7 @@ const terms = {
             {help.write}<span class="sr-only"> (se abre WhatsApp)</span></a
           >
           o
-          <a
-            href={calendar}
-            target="_blank"
-            rel="noopener"
-            class="underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
-          >
-            {help.call}<span class="sr-only"> (se abre en una pestaña nueva)</span></a
-          >.
+          <a href="#agenda" class="underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink">hablemos 15 minutos</a>.
         </p>
         <a
           href={terms.href}

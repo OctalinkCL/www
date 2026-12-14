@@ -10,18 +10,21 @@ const cases = [
     text: "Una página para que te encuentren y te escriban directo.",
     link: "Plan Inicio",
     href: "#plan-inicio",
+    tint: "bg-sage/55 hover:bg-sage/80",
   },
   {
     title: "Vendo por redes",
     text: "Mandas un link con tus productos y precios, en vez de responder lo mismo todo el día.",
     link: "Plan Presencia",
     href: "#plan-presencia",
+    tint: "bg-sky/55 hover:bg-sky/80",
   },
   {
     title: "Ya tengo web",
     text: "Hacemos el traspaso. Tu dominio y tus correos siguen funcionando.",
     link: "Cómo es el traspaso",
     href: "/condiciones#traspaso",
+    tint: "bg-sand/60 hover:bg-sand/90",
   },
   {
     title: "Soy empresa",
@@ -29,6 +32,7 @@ const cases = [
     link: "Pedir propuesta",
     href: `mailto:${email}?subject=${encodeURIComponent("Propuesta formal")}`,
     note: ` (por correo a ${email})`,
+    tint: "bg-white/70 hover:bg-white",
   },
 ];
 ---
@@ -46,7 +50,7 @@ const cases = [
           <li data-reveal>
             <a
               href={item.href}
-              class="group/case flex h-full flex-col gap-2 rounded-xl border border-ink/10 bg-white/50 p-5 transition-colors hover:border-ink/20 hover:bg-white/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink | max-sm:flex-row max-sm:items-center max-sm:gap-4 max-sm:p-4"
+              class:list={["group/case flex h-full flex-col gap-2 rounded-xl border border-ink/8 p-5 transition-colors hover:border-ink/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink | max-sm:flex-row max-sm:items-center max-sm:gap-4 max-sm:p-4", item.tint]}
             >
               <div class="flex flex-col gap-2 | max-sm:gap-1">
                 <h3 class="text-lg/[1.2] tracking-[-0.02em] | max-sm:text-base/[1.3]">{item.title}</h3>

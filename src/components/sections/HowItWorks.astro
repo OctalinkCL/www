@@ -21,7 +21,7 @@ const steps = [
   {
     number: "04",
     title: "Acompañamiento continuo",
-    description: "Siempre disponibles por WhatsApp. Hacemos tus cambios y te proponemos mejoras mientras tu negocio crece.",
+    description: "Soporte 24/7 por WhatsApp. Hacemos tus cambios y te proponemos mejoras mientras tu negocio crece.",
   },
 ];
 ---
@@ -34,7 +34,7 @@ const steps = [
     <div class="mb-8 max-w-225 | md:mb-12 lg:mb-16" data-reveal>
       <div class="mb-4 text-sm text-ink/70">{tag}</div>
       <h2 class="section-title">
-        {title} <span class="text-ink/55">{subtitle}</span>
+        {title} <span class="text-ink/65">{subtitle}</span>
       </h2>
     </div>
 
@@ -47,10 +47,10 @@ const steps = [
               aria-hidden="true"
               class="flex h-15 w-full items-end bg-[repeating-linear-gradient(to_right,#1a1c2126_0_2px,transparent_2px_8px)] | max-sm:h-auto max-sm:w-15 max-sm:shrink-0 max-sm:flex-col max-sm:items-stretch max-sm:bg-[repeating-linear-gradient(to_bottom,#1a1c2126_0_2px,transparent_2px_8px)]"
             >
-              <div class="h-18 w-0.5 rounded-full bg-ink | max-sm:h-0.5 max-sm:w-18" />
+              <div class="h-18 w-0.5 rounded-full bg-leaf | max-sm:h-0.5 max-sm:w-18" />
             </div>
             <div class="pr-8 | max-sm:-mt-2 max-sm:pb-8">
-              <div class="mb-1 text-xs opacity-70">{step.number}</div>
+              <div class="mb-1 text-xs font-medium text-forest">{step.number}</div>
               <h3 class="text-sm">{step.title}</h3>
               <p class="mt-0.5 text-sm opacity-70">
                 {step.description}
