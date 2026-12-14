@@ -1,8 +1,8 @@
 ---
 const tag = "/ El problema";
-const title = "Tener web es fácil. Lo difícil es que alguien se haga cargo.";
+const title = "Lo digital es fácil de tener. Lo difícil es que alguien se haga cargo.";
 const intro =
-  "Si vendes por redes, respondes lo mismo todos los días. Si ya tienes web, nadie la cuida. En los dos casos falta lo mismo: alguien que se haga cargo.";
+  "Tu web, tu correo, tu dominio y tus redes, cada uno por su lado y nadie a cargo. Eso es lo que resolvemos.";
 const items = [
   {
     key: "responde",
@@ -15,19 +15,11 @@ const items = [
     title: "¿Quién ayuda?",
     description: "Nadie contesta cuando algo falla el fin de semana.",
     bg: "bg-white",
-    wide: true,
   },
   {
     key: "actualiza",
     title: "¿Quién actualiza?",
     description: "La información queda vieja y nadie la cambia.",
-    bg: "bg-white",
-    wide: true,
-  },
-  {
-    key: "gestiona",
-    title: "¿Quién gestiona?",
-    description: "Tu web, tu dirección y tu correo, cada uno pagado a una empresa distinta.",
     bg: "bg-[#e2e2e2]",
   },
 ];
@@ -39,15 +31,9 @@ const questions = [
   { time: "11:05", text: "¿Dónde están ubicados?" },
 ];
 const messages = [
-  { time: "Sáb 22:14", text: "Hola, la web no carga." },
+  { time: "Sáb 22:14", text: "Hola, no me llegan los correos." },
   { time: "Dom 10:02", text: "¿Alguien me puede ayudar?" },
-  { time: "Lun 09:30", text: "Seguimos sin web y ya es lunes." },
-];
-const services = [
-  { name: "Donde vive tu web", provider: "Empresa A", due: "12 mar" },
-  { name: "Tu dirección .cl", provider: "NIC Chile", due: "3 ago" },
-  { name: "Tu correo", provider: "Empresa B", due: "21 nov" },
-  { name: "Candado de seguridad", provider: null, due: null },
+  { time: "Lun 09:30", text: "Seguimos sin correo y ya es lunes." },
 ];
 const shadow =
   "shadow-[0_1px_2px_rgba(26,28,33,0.06),0_8px_24px_rgba(26,28,33,0.06)]";
@@ -67,36 +53,26 @@ const shadow =
       <p class="mt-6 max-w-160 text-lg/[1.4] text-ink/70">{intro}</p>
     </div>
 
-    <!-- en escritorio, grilla de 5 columnas: cada fila tiene una tarjeta ancha (3)
-         y una angosta (2), alternadas; en las anchas la maqueta va a la derecha -->
-    <ul class="grid grid-cols-1 gap-5 | md:grid-cols-2 lg:grid-cols-5">
+    <!-- en escritorio, 3 tarjetas en una fila; en tablet la tercera ocupa el ancho -->
+    <ul class="grid grid-cols-1 gap-5 | md:grid-cols-2 lg:grid-cols-3">
       {
         items.map((item) => (
           <li
             class:list={[
-              "relative flex flex-col overflow-hidden rounded-xl px-10 pt-10 | max-md:px-6 max-md:pt-6 lg:h-108",
-              item.wide ? "lg:col-span-3" : "lg:col-span-2",
+              "relative flex flex-col overflow-hidden rounded-xl px-10 pt-10 | max-md:px-6 max-md:pt-6 lg:h-100",
+              item.key === "actualiza" && "md:max-lg:col-span-2",
               item.bg,
             ]}
             data-reveal
           >
-            <div
-              class:list={[
-                "mb-10 max-w-80 | lg:mb-8",
-                item.wide && "lg:max-w-[min(20rem,42%)]",
-              ]}
-            >
+            <div class="mb-10 max-w-80 | lg:mb-8">
               <h3 class="text-xl/[1.2] tracking-[-0.02em]">{item.title}</h3>
               <p class="mt-2 text-lg/[1.45] text-ink/70">{item.description}</p>
             </div>
 
             <div
               aria-hidden="true"
-              class:list={[
-                "mt-auto text-[13px] leading-snug tracking-[-0.005em]",
-                item.wide &&
-                  "lg:absolute lg:top-10 lg:right-0 lg:bottom-0 lg:mt-0 lg:flex lg:w-[52%] lg:flex-col lg:justify-end",
-              ]}
+              class="mt-auto text-[13px] leading-snug tracking-[-0.005em]"
             >
               {item.key === "responde" && (
                 <div
@@ -136,7 +112,7 @@ const shadow =
                   class={`-mr-10 rounded-tl-2xl border-t border-l border-ink/8 bg-white p-5 pr-10 mask-b-from-75% | max-md:-mr-6 max-md:pr-6 ${shadow}`}
                 >
                   <div class="mb-4 flex items-center justify-between">
-                    <span class="font-medium">Soporte de tu web</span>
+                    <span class="font-medium">Soporte técnico</span>
                     <span class="text-xs text-ink/40">Últ. vez hace 5 días</span>
                   </div>
                   <div class="flex flex-col gap-3">
@@ -173,64 +149,8 @@ const shadow =
                 </div>
               )}
 
-              {item.key === "gestiona" && (
-                <div
-                  class={`overflow-hidden rounded-t-xl border-x border-t border-ink/8 bg-white mask-b-from-80% ${shadow}`}
-                >
-                  <table class="w-full text-left">
-                    <thead class="bg-ink/3 text-ink/70">
-                      <tr>
-                        <th class="px-3 py-3 font-normal lg:py-2.5">Qué pagas</th>
-                        <th class="border-l border-ink/8 px-3 py-3 font-normal lg:py-2.5">
-                          A quién
-                        </th>
-                        <th class="border-l border-ink/8 px-3 py-3 font-normal lg:py-2.5">
-                          Vence
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {services.map((service, index) => (
-                        <tr
-                          class="border-t border-ink/8"
-                          data-anim="in"
-                          style={`--d: ${400 + index * 180}ms`}
-                        >
-                          <td class="px-3 py-3.5 lg:py-3">{service.name}</td>
-                          <td class="border-l border-ink/8 px-3 py-3.5 lg:py-3">
-                            {service.provider ?? (
-                              <span class="inline-block text-ink/40" data-anim="pop" style="--d: 1500ms">
-                                Sin asignar
-                              </span>
-                            )}
-                          </td>
-                          <td class="border-l border-ink/8 px-3 py-3.5 lg:py-3 whitespace-nowrap">
-                            {service.due ?? (
-                              <span class="inline-block text-[#e5484d]" data-anim="pop" style="--d: 1700ms">
-                                Vencido
-                              </span>
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                      <tr
-                        class="border-t border-ink/8 text-ink/40"
-                        data-anim="in"
-                        style="--d: 1120ms"
-                      >
-                        <td class="px-3 py-3.5 lg:py-3">3 claves</td>
-                        <td class="border-l border-ink/8 px-3 py-3.5 lg:py-3">
-                          3 cobros
-                        </td>
-                        <td class="border-l border-ink/8 px-3 py-3.5 lg:py-3">—</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              )}
-
               {item.key === "actualiza" && (
-                <div class="relative mb-10 rounded-xl bg-ink/5 p-6 pb-10 | max-md:mb-6 lg:mr-10">
+                <div class="relative mb-6 rounded-xl bg-white/60 p-6 pb-8">
                   <div
                     class={`overflow-hidden rounded-lg bg-white ${shadow}`}
                     data-anim="in"
@@ -254,7 +174,6 @@ const shadow =
                       <p class="font-serif text-base text-[#2b4fa8] underline">
                         Bienvenidos a nuestro sitio web
                       </p>
-                      <div class="h-14 rounded-sm bg-[repeating-linear-gradient(45deg,#1a1c210d_0_6px,transparent_6px_12px)]"></div>
                       <span class="h-1.5 w-4/5 rounded-full bg-ink/10"></span>
                       <span class="h-1.5 w-3/5 rounded-full bg-ink/10"></span>
                       <span class="mt-2 text-center font-serif text-[10px] text-ink/40">
@@ -263,7 +182,7 @@ const shadow =
                     </div>
                   </div>
                   <div
-                    class="absolute -bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/60 p-1"
+                    class="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-white/60 p-1"
                     data-anim="pop"
                     style="--d: 2500ms"
                   >
