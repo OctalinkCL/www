@@ -3,21 +3,28 @@
 const whatsapp =
   "https://wa.me/56932393772?text=" +
   encodeURIComponent("Hola, quiero saber más sobre Octalink.");
-const eyebrow = "Páginas web para pymes, independientes y empresas · Desde $69.000 al mes";
+const eyebrow = "Páginas web para pymes, independientes y empresas · Desde $49.000 al mes";
 const trust = [
   "Lista en 2 a 3 semanas",
   "Sin pago inicial",
-  "Siempre te respondemos",
+  "Soporte 24/7",
 ];
 ---
 
 <section
-  class="bg-smoke px-5 pt-20 pb-20 tracking-[-0.01em] text-ink | md:px-10 md:pt-28 md:pb-16"
+  class="relative overflow-hidden bg-smoke px-5 pt-20 pb-20 tracking-[-0.01em] text-ink | md:px-10 md:pt-28 md:pb-16"
 >
+  <!-- halo de color: decorativo -->
   <div
-    class="mx-auto max-w-270 text-center | max-md:mx-0 max-md:text-left max-sm:max-w-80"
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_60%_at_25%_0%,color-mix(in_oklab,var(--color-mint)_45%,transparent),transparent_70%),radial-gradient(40%_55%_at_80%_10%,color-mix(in_oklab,var(--color-sky)_90%,transparent),transparent_70%)]"
+  ></div>
+  <div
+    class="relative mx-auto max-w-270 text-center | max-md:mx-0 max-md:text-left max-sm:max-w-80"
   >
-    <p class="mb-5 text-sm text-ink/70" data-reveal>{eyebrow}</p>
+    <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-ink/8 bg-white/70 px-3 py-1 text-sm text-ink/75" data-reveal>
+      <span class="size-1.5 flex-none rounded-full bg-leaf" aria-hidden="true"></span>{eyebrow}
+    </p>
     <h1
       class="mb-4 text-[40px] leading-[1.05] font-medium tracking-[-0.045em] | md:text-[54px] lg:text-[64px]"
       data-reveal
@@ -55,7 +62,7 @@ const trust = [
               stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
-              class="size-4 text-ink"
+              class="size-4 text-leaf"
               aria-hidden="true"
             >
               <path d="M5 12l5 5l10 -10" />

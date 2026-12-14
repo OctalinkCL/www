@@ -282,9 +282,9 @@ export const testimonialsData = {
   items: [
     {
       quote:
-        "He trabajado con muchos diseñadores dirigiendo startups, pero trabajar con Juan Andres estuvo a otro nivel. Comunicación clara, ejecución precisa y resultados que se notaron desde el primer día.",
-      author: "Camila Lagos",
-      role: "Estudio Norte",
+        "He trabajado con muchos diseñadores a lo largo de mi trayectoria dirigiendo startups, y trabajar con Juan Andrés ha sido una experiencia de otro nivel. Se destaca por su comunicación clara, su rapidez en las entregas, su compromiso y, sobre todo, por la precisión con la que lleva cada idea a la ejecución desde el primer día. Sin dudas, recomiendo su trabajo. Es un gran profesional, con quien da gusto trabajar y en quien se puede confiar.",
+      author: "Marina De Bernardi",
+      role: "Directora de Finanzas y fundadora · RHL Real Estate",
     },
     {
       quote: "Testimonio pendiente: pega aquí una recomendación real.",

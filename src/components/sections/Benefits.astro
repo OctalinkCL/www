@@ -5,7 +5,7 @@ const subtitle = "Que funcione, que crezca con tu negocio y que deje de ser una 
 
 const benefits = [
   { key: "incluido",     title: "Todo incluido",          description: "Tu web, dominio, correo, cambios y soporte en una sola suscripción.", href: "#planes",        bg: "bg-[#4d473c]", dark: true },
-  { key: "soporte",      title: "Soporte directo",        description: "Nos escribes por WhatsApp y te responde una persona del equipo, también el fin de semana.", href: "#faq", bg: "bg-[#d5e3d8]" },
+  { key: "soporte",      title: "Soporte directo",        description: "Nos escribes por WhatsApp y te responde una persona del equipo, 24/7.", href: "#faq", bg: "bg-[#d5e3d8]" },
   { key: "actualizacion",title: "Actualización continua", description: "Cambios incluidos cada mes. Tus datos de contacto, horarios y redes, siempre al día.",            href: "#como-funciona", bg: "bg-[#dde4fe]" },
   { key: "fijo",         title: "Valor mensual fijo",     description: "El mismo valor todos los meses. Lo adicional siempre se cotiza antes.",        href: "#planes",        bg: "bg-[#d8d5cb]" },
   { key: "ataduras",     title: "Reglas claras",          description: "Mínimo 6 meses. Después avisas con 30 días y te llevas tu dominio y tu contenido.",       href: "#faq",           bg: "bg-graphite", dark: true },
@@ -24,7 +24,7 @@ const card = "shadow-[0_1px_2px_rgba(26,28,33,0.06),0_4px_10px_rgba(26,28,33,0.0
       <div class="mb-4 text-sm text-ink/70">{tag}</div>
       <h2 class="section-title max-w-225">
         <span>{title}</span>
-        <span class="text-ink/55">{subtitle}</span>
+        <span class="text-ink/65">{subtitle}</span>
       </h2>
     </div>
 
@@ -86,12 +86,12 @@ const card = "shadow-[0_1px_2px_rgba(26,28,33,0.06),0_4px_10px_rgba(26,28,33,0.0
                   </div>
                   <div class="relative flex w-full flex-col gap-2 text-sm leading-snug">
                     <div class="flex flex-col items-start gap-1" data-anim="in" style="--d: 800ms">
-                      <span class="pl-1 text-xs text-ink/55">Tú</span>
+                      <span class="pl-1 text-xs text-ink/65">Tú</span>
                       <p class="max-w-64 rounded-2xl rounded-tl-md bg-white px-3.5 py-2.5 text-ink">¿Qué pasa si algo falla o necesito un cambio?</p>
                     </div>
                     <div class="flex flex-col items-end gap-1" data-anim="in" style="--d: 1600ms">
-                      <span class="pr-1 text-xs text-ink/55">Octalink</span>
-                      <p class="max-w-64 rounded-2xl rounded-tr-md bg-[#2f6a46] px-3.5 py-2.5 text-white">Nos escribes y siempre te respondemos. Los cambios los hacemos nosotros.</p>
+                      <span class="pr-1 text-xs text-ink/65">Octalink</span>
+                      <p class="max-w-64 rounded-2xl rounded-tr-md bg-[#2f6a46] px-3.5 py-2.5 text-white">Nos escribes y te respondemos 24/7. Los cambios los hacemos nosotros.</p>
                     </div>
                   </div>
                 </div>
@@ -104,9 +104,9 @@ const card = "shadow-[0_1px_2px_rgba(26,28,33,0.06),0_4px_10px_rgba(26,28,33,0.0
                       <div class="flex items-center gap-2">
                         <span class="size-5 flex-none rounded-[5px] bg-ink/6"></span>
                         <span class="min-w-0 flex-1 truncate font-medium">{page}</span>
-                        <span class="flex items-center gap-1.5 text-xs text-ink/55"><span class="size-1.5 rounded-full bg-[#30a46c]"></span>Publicado</span>
+                        <span class="flex items-center gap-1.5 text-xs text-ink/65"><span class="size-1.5 rounded-full bg-[#30a46c]"></span>Publicado</span>
                       </div>
-                      <span class="truncate text-xs text-ink/55">Actualizado por Octalink</span>
+                      <span class="truncate text-xs text-ink/65">Actualizado por Octalink</span>
                     </div>
                   ))}
                 </div>
@@ -115,14 +115,14 @@ const card = "shadow-[0_1px_2px_rgba(26,28,33,0.06),0_4px_10px_rgba(26,28,33,0.0
               {b.key === "fijo" && (
                 <div class="mb-10 flex flex-col items-center gap-5 px-10 text-ink | max-sm:mb-8 max-sm:px-6">
                   <div class="flex flex-col items-center" data-anim="in" style="--d: 400ms">
-                    <span class="text-[30px] leading-none font-medium tabular-nums">$69.000</span>
-                    <span class="mt-1.5 text-xs text-ink/55">Plan Inicio · al mes</span>
+                    <span class="text-[30px] leading-none font-medium tabular-nums">$49.000</span>
+                    <span class="mt-1.5 text-xs text-ink/65">Plan Inicio · al mes</span>
                   </div>
                   <div class={`w-full rounded-xl bg-white p-1.5 text-[13px] ${card}`}>
                     {["Enero", "Febrero", "Marzo", "Abril"].map((month, index) => (
                       <div class="flex items-center gap-2.5 rounded-lg px-2.5 py-2" data-anim="in" style={`--d: ${800 + index * 180}ms`}>
                         <span class="min-w-0 flex-1 truncate">{month}</span>
-                        <span class="tabular-nums">$69.000</span>
+                        <span class="tabular-nums">$49.000</span>
                       </div>
                     ))}
                   </div>

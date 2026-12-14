@@ -13,7 +13,7 @@ const items = [
   {
     topic: "Precio",
     agency: "Un pago grande por adelantado, y cada cambio aparte",
-    us: "Valor mensual fijo desde $69.000, sin pago inicial",
+    us: "Valor mensual fijo desde $49.000, sin pago inicial",
   },
   {
     topic: "Relación",
@@ -45,7 +45,7 @@ const cols =
       <div class="text-sm text-ink/60">{tag}</div>
       <h2 class="text-2xl/[1.1] tracking-[-0.02em] | md:text-[32px]">
         <span>{title}</span><br class="max-md:hidden" />
-        <span class="text-ink/55">{subtitle}</span>
+        <span class="text-ink/65">{subtitle}</span>
       </h2>
     </div>
 
@@ -60,7 +60,7 @@ const cols =
         <!-- encabezado -->
         <div class:list={["sticky top-13 z-1 bg-[#eee]", cols]}>
           <div class="hidden | md:block"></div>
-          <div class="px-6 pt-5 pb-3 text-sm/[1.4] font-medium text-ink/55 | max-sm:px-3">
+          <div class="px-6 pt-5 pb-3 text-sm/[1.4] font-medium text-ink/65 | max-sm:px-3">
             {labels.agency}
           </div>
           <div class="flex items-center gap-2 rounded-t-xl border-x border-t border-ink bg-white px-6 pt-5 pb-3 text-sm/[1.4] font-medium | max-sm:px-3">
@@ -76,7 +76,7 @@ const cols =
               <div class="col-span-2 border-t border-ink/6 px-6 pt-5 text-xs/[1.5] opacity-75 | max-sm:px-3 md:col-span-1 md:py-5">
                 {item.topic}
               </div>
-              <p class="border-ink/6 px-6 pt-1.5 pb-5 text-sm/[1.5] text-ink/55 line-through decoration-ink/20 | max-sm:px-3 md:border-t md:py-5 md:text-base/[1.5]">
+              <p class="border-ink/6 px-6 pt-1.5 pb-5 text-sm/[1.5] text-ink/65 line-through decoration-ink/20 | max-sm:px-3 md:border-t md:py-5 md:text-base/[1.5]">
                 {item.agency}
               </p>
               <p class="border-ink/6 px-6 pt-1.5 pb-5 text-sm/[1.5] font-medium | max-sm:px-3 md:border-t md:py-5 md:text-base/[1.5]">
