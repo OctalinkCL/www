@@ -17,8 +17,8 @@ interface Props {
 }
 
 const {
-  title = "Página web para pymes en Chile, con hosting y soporte | Octalink",
-  description = "Diseñamos y mantenemos la web de tu pyme: hosting, dominio .cl, correo y soporte 24/7 por WhatsApp. Desde $49.000 al mes, sin pago inicial.",
+  title = "Web y correo para tu negocio, con soporte 24/7 | Octalink",
+  description = "Creamos y mantenemos tu web y tus correos, y te asesoramos en las herramientas que tu negocio necesita. Soporte 24/7 por WhatsApp. Desde $49.000 al mes + imp., sin pago inicial.",
   image = "/og-octalink.jpg",
 } = Astro.props;
 
@@ -36,6 +36,13 @@ const schema = {
   telephone: "+56932393772",
   email: "hola@octalink.cl",
   areaServed: { "@type": "Country", name: "Chile" },
+  // solo ciudad: no hay oficina de atención (no publicar calle)
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Concepción",
+    addressRegion: "Biobío",
+    addressCountry: "CL",
+  },
 };
 ---
 
@@ -66,7 +73,7 @@ const schema = {
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Octalink, páginas web para pymes, independientes y empresas. Tú llevas el negocio, nosotros llevamos la tecnología. Desde $49.000 al mes, sin pago inicial."
+      content="Octalink, web y correo para tu negocio. Tú llevas el negocio, nosotros llevamos la tecnología. Desde $49.000 al mes + imp., sin pago inicial."
     />
     <meta property="og:site_name" content="Octalink" />
     <meta property="og:locale" content="es_CL" />

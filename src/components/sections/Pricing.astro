@@ -6,7 +6,7 @@ const email = "hola@octalink.cl";
 // agenda de 15 minutos: alternativa a WhatsApp en los momentos de duda
 const calendar = "https://cal.com/octalink/15min";
 const tag = "/ Planes y precios";
-const title = "Planes de página web para pymes.";
+const title = "Planes para tu web y tus correos.";
 const subtitle = "Sin inversión inicial. Precio fijo.";
 const description =
   "Elige según lo que quieres lograr. Los planes son el punto de partida: en una conversación de 15 minutos los ajustamos a lo que necesitas.";
@@ -57,9 +57,9 @@ const plans: Plan[] = [
     description: "Para independientes y pequeños negocios que quieren dar su primer paso en internet.",
     featured: false,
     values: {
-      design: "Plantilla Octalink, adaptada a tu negocio",
+      design: "A medida",
       sections: "1 página con tus servicios, fotos y contacto",
-      products: "Lista simple de precios",
+      products: "Lista simple de precios, con botón de WhatsApp",
       emails: "1",
       changes: "1",
       reports: null,
@@ -123,10 +123,6 @@ const plans: Plan[] = [
       href: `mailto:${email}?subject=${encodeURIComponent("Propuesta formal")}`,
       srLabel: ` (por correo a ${email})`,
     },
-    links: [
-      { label: "o agenda una reunión", href: calendar, srLabel: " (se abre en una pestaña nueva)" },
-      { label: "o escríbenos por WhatsApp", href: wa("Hola, quiero cotizar un plan a medida."), srLabel: " (se abre WhatsApp)" },
-    ],
   },
 ];
 const customPrice = { title: "Propuesta formal", note: "por correo, con contrato de servicio" };
